@@ -24,7 +24,7 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
           </dl>
           <div class="plan__cta">
             <a class={`btn ${p.featured ? 'btn--hook' : 'btn--primary'}`} href={FREE_AD_PATH}>Start with a free test ad</a>
-            {BOOKING_URL && <a class="text-link plan__call" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>}
+            {BOOKING_URL && <a class="btn btn--line plan__call" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>}
           </div>
         </li>
       ))}

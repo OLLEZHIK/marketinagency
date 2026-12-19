@@ -147,3 +147,9 @@ Five palettes from the owner's colour study can be tried on the live site withou
 ## Palette chosen: forest and pink (19 December 2026)
 
 The owner picked "forest and pink". It is now the default and the trial switcher is gone: ink #0E241E (dark grounds and text), pink #F4C2D1 (hook block and final CTA band, dark text), lime #E2F154 (buttons, hook bars, pins, small marks only). Small accent text and focus rings on white use the forest colour. Favicon, OG image and the storyboard progress bars follow.
+
+## No decorative underlines
+- Coloured underlines on links read as a template tell, so the site uses none.
+- Standalone links ("See the work", "See all work", 404, thanks, "Or email…", booking) are outline buttons (`btn btn--line`, white on dark sections).
+- Links inside sentences are bold with no underline. Header and footer links change colour on hover.
+- Work filters are bordered 8px tabs; the selected one is filled ink.
