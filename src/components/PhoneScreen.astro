@@ -1,0 +1,105 @@
+---
+/**
+ * The inside of a phone frame: the video if its files exist in
+ * public/media (checked at build time), otherwise a placeholder panel.
+ */
+import { resolveMedia } from '../lib/media';
+
+interface Props {
+  id: string;
+  file: string;
+  brand: string;
+  product: string;
+  /** Small line on the placeholder, e.g. "Product hero · 15 s" */
+  meta?: string;
+  tone?: 'plum' | 'ink';
+  /** First hero video only: preload="metadata". */
+  eager?: boolean;
+  /** Accessible description of the video. */
+  label: string;
+  hidden?: boolean;
+  attrs?: Record<string, string>;
+}
+
+const { id, file, brand, product, meta, tone = 'plum', eager = false, label, hidden = false, attrs = {} } = Astro.props;
+const media = resolveMedia({ id, file });
+---
+<div class={`screen screen--${tone}`} hidden={hidden} {...attrs}>
+  {media.src ? (
+    <div class="screen__media" data-video-wrap>
+      <video
+        src={media.src}
+        poster={media.poster ?? undefined}
+        muted
+        loop
+        playsinline
+        preload={eager ? 'metadata' : 'none'}
+        aria-label={label}
+        data-autoplay
+      ></video>
+      <button class="screen__play" type="button" data-play aria-label={`Play video: ${label}`} hidden>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="screen__sound" type="button" data-sound aria-pressed="false" aria-label={`Unmute: ${label}`}>
+        <svg class="i-muted" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <svg class="i-sound" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      </button>
+    </div>
+  ) : (
+    <div class="screen__placeholder" role="img" aria-label={`${label}. Video coming soon.`}>
+      <span class="ph__top">{meta ?? 'Spec ad'}</span>
+      <span class="ph__brand">{brand}</span>
+      <span class="ph__product">{product}</span>
+      <span class="ph__bottom">
+        <span class="ph__parts" aria-hidden="true"><i>Hook</i><i>Body</i><i>CTA</i></span>
+        <span class="ph__soon">Video coming soon</span>
+      </span>
+    </div>
+  )}
+</div>
+
+<style>
+  .screen { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; container-type: inline-size; }
+  .screen[hidden] { display: none; }
+  .screen--plum { background: var(--plum); }
+  .screen--ink { background: var(--ink); }
+  .screen__media, .screen__media video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .screen__media video { object-fit: cover; cursor: pointer; }
+
+  .screen__sound {
+    position: absolute; right: 12px; bottom: 12px;
+    width: 40px; height: 40px; border-radius: 999px; border: 0;
+    display: grid; place-items: center;
+    background: rgb(23 19 26 / 0.72); color: var(--paper); cursor: pointer;
+  }
+  .screen__sound .i-sound { display: none; }
+  .screen__sound[aria-pressed='true'] .i-sound { display: block; }
+  .screen__sound[aria-pressed='true'] .i-muted { display: none; }
+
+  .screen__play {
+    position: absolute; inset: 0; margin: auto; width: 68px; height: 68px;
+    border-radius: 999px; border: 0; display: grid; place-items: center;
+    background: var(--paper); color: var(--ink); cursor: pointer;
+  }
+  .screen__play[hidden] { display: none; }
+
+  .screen__placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    padding: 9% 9% 8%; color: var(--paper);
+  }
+  .ph__top { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-dim); }
+  .ph__brand {
+    margin-top: auto;
+    font-family: var(--font-head); font-weight: 800; letter-spacing: -0.04em; line-height: 0.9;
+    font-size: 17cqi;
+  }
+  .ph__product { margin-top: 0.5rem; font-size: max(0.8rem, 4.6cqi); line-height: 1.3; color: var(--paper-dim); max-width: 18ch; }
+  .ph__bottom { margin-top: auto; display: grid; gap: 0.6rem; }
+  .ph__parts { display: grid; grid-template-columns: 2fr 5fr 2fr; gap: 3px; }
+  .ph__parts i {
+    font-style: normal; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding-top: 6px; border-top: 2px solid var(--paper-dim); color: var(--paper-dim);
+  }
+  .ph__parts i:first-child { border-color: var(--coral); color: var(--paper); }
+  .ph__soon { font-size: 0.72rem; color: var(--paper-dim); }
+</style>

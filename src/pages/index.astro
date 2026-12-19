@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Problems from '../components/Problems.astro';
+import HookSwitcher from '../components/HookSwitcher.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Steps from '../components/Steps.astro';
+import Included from '../components/Included.astro';
+import Pricing from '../components/Pricing.astro';
+import Promises from '../components/Promises.astro';
+import NotJustAds from '../components/NotJustAds.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+---
+<Base
+  title="Plimvy — AI video ads for e-commerce brands"
+  description="AI video ads for Meta and TikTok, made from your real product. Every ad ships with three hooks to test. Get a free 10-second ad in 48 hours, then clear monthly pricing."
+  jsonLd
+>
+  <Hero />
+  <Problems />
+  <HookSwitcher />
+  <WorkGrid limit={6} />
+  <Steps />
+  <Included />
+  <Pricing />
+  <Promises />
+  <NotJustAds />
+  <FAQ />
+  <CTA />
+</Base>

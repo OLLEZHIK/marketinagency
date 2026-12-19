@@ -1,0 +1,57 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, companyLine } from '../config';
+const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
+const details = companyLine();
+---
+<Legal title="Terms of service — Plimvy" description="Plain-English service terms for Plimvy AI video ads: what an ad is, delivery, revisions, billing, cancellation and usage rights." heading="Terms of service">
+  <p>These terms cover the video work {BRAND} makes for you. “We” means {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. “You” means the business ordering the work. We’ve kept them short and plain. If anything is unclear, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before you order.</p>
+
+  <h2>1. What we make</h2>
+  <p>An “ad” is one creative concept, 15 to 30 seconds long, delivered with three visually different opening hooks and in three aspect ratios (9:16, 4:5 and 1:1). We also deliver the hook, body and call to action as separate files. Every ad is generated with AI from the product photos and information you give us; there are no human actors or shoots.</p>
+  <p>The free 10-second ad is a sample. It is free, you are not obliged to buy anything, and you may use it.</p>
+
+  <h2>2. Delivery</h2>
+  <ul>
+    <li>Free sample: within 48 hours (business days) of receiving what we need.</li>
+    <li>Pilot: within 5 business days of payment and receiving your product materials.</li>
+    <li>Monthly plans: on a fixed delivery date each month, agreed when you start.</li>
+  </ul>
+  <p><strong>Late batches.</strong> If a paid batch arrives after its agreed date for reasons on our side, we add 2 extra ads to that batch at no charge. Delays caused by late materials or approvals from you move the date by the same amount.</p>
+
+  <h2>3. Revisions</h2>
+  <p>Each ad includes one round of revisions on script and edit, requested within 7 days of delivery. A new concept, a new product or a change to the brief after approval counts as a new ad.</p>
+
+  <h2>4. Payment, billing and cancellation</h2>
+  <ul>
+    <li>Prices are in USD (EUR on request), shown on our website, and exclude VAT where VAT applies.</li>
+    <li>The pilot is paid up front. Monthly plans are billed in advance each month, by card or by bank transfer against an invoice.</li>
+    <li>You can cancel a monthly plan at any time by email. Cancellation takes effect at the end of the current paid month; we don’t charge again after that.</li>
+    <li>We email you 3 days before each renewal.</li>
+    <li>Unused ads in a month do not carry over unless we agree in writing.</li>
+  </ul>
+
+  <h2>5. Usage rights</h2>
+  <p>Once an ad is paid for, you receive full, worldwide rights to use, edit and publish it for paid and organic purposes, with no time limit. Music and AI voiceovers we include are licensed for advertising use. Until payment, the work remains ours. We may show your ads in our portfolio only with your written permission.</p>
+
+  <h2>6. Your materials and your claims</h2>
+  <p>You confirm that you have the right to give us the product photos, logos and other materials you send. You are responsible for the claims your ads make (for example health, performance or pricing claims) and for approving them before you run them. Tell us anything you cannot claim; we follow your instructions.</p>
+
+  <h2>7. AI disclosure and labelling</h2>
+  <p>All ads are AI-generated. Our AI presenters demonstrate your product; they never pretend to be real customers or give testimonials. Platforms such as Meta and TikTok may require you to label AI-generated content; we tell you where a label is likely needed, and you are responsible for applying it when you publish.</p>
+
+  <h2>8. No performance guarantee</h2>
+  <p>We promise well-made creative, delivered on time. We do not guarantee results such as return on ad spend, sales, views or reach. Results also depend on your offer, website, budget and media buying, which we do not control. We do not run or manage your ads.</p>
+
+  <h2>9. Liability</h2>
+  <p>Our total liability for any claim connected with our work is limited to the fees you paid us in the 3 months before the claim. We are not liable for indirect losses such as lost profit or lost ad spend. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+  <h2>10. Governing law</h2>
+  <p>These terms are governed by the laws of Estonia. Disputes go to the courts of Estonia, unless mandatory law gives you another option.</p>
+
+  <h2>11. Changes</h2>
+  <p>We may update these terms. Changes apply to new orders and to monthly plans from the next billing month, and we will email active clients about material changes.</p>
+
+  <h2>Contact</h2>
+  <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{details && <><br />{details}</>}</p>
+</Legal>

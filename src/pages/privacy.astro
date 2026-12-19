@@ -1,0 +1,42 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, companyLine } from '../config';
+const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
+const details = companyLine();
+---
+<Legal title="Privacy policy — Plimvy" description="How Plimvy handles personal data under the GDPR: what we collect, why, who processes it, and your rights. No cookies, no ad trackers." heading="Privacy policy">
+  <p>This policy explains what personal data {BRAND} collects and what we do with it. The data controller is {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>No cookies and no ad trackers on this website, so there is no cookie banner.</li>
+    <li>We only collect what you send us to request a free ad, book a call or work with us.</li>
+    <li>We don’t sell your data or use it for anything except talking to you about our work.</li>
+  </ul>
+
+  <h2>What we collect and why</h2>
+  <ul>
+    <li><strong>Free ad requests.</strong> Your name, work email, brand website, product URL, what the ad should say, ad platforms, ad spend range and your consent. We use it to make your free ad and reply to you. Legal basis: your consent and steps taken at your request before a contract (GDPR Art. 6(1)(a) and (b)).</li>
+    <li><strong>Call bookings.</strong> Your name, email and the time you choose. Used to hold the call. Legal basis: steps at your request (Art. 6(1)(b)).</li>
+    <li><strong>Emails and client work.</strong> What you send us, including product materials and invoicing details. Used to deliver the work, invoice and keep records. Legal basis: contract and legal obligation (Art. 6(1)(b) and (c)).</li>
+    <li><strong>Website analytics.</strong> Cloudflare Web Analytics counts page views without cookies and without identifying you. Legal basis: our legitimate interest in knowing which pages are useful (Art. 6(1)(f)).</li>
+  </ul>
+
+  <h2>Who processes data for us</h2>
+  <ul>
+    <li><strong>Tally</strong> (Tally BV, Belgium): runs the free ad request form.</li>
+    <li><strong>Cal.com</strong>: handles call bookings; calls take place on Google Meet.</li>
+    <li><strong>Our email provider</strong>: stores the emails we exchange.</li>
+    <li><strong>Cloudflare</strong>: hosts this website and provides cookieless analytics.</li>
+  </ul>
+  <p>Some of these providers may process data outside the EU/EEA. Where they do, they rely on safeguards recognised by the GDPR, such as the EU Standard Contractual Clauses or the EU–US Data Privacy Framework.</p>
+
+  <h2>How long we keep it</h2>
+  <p>Free ad requests and booking details: up to 12 months after our last contact, unless you become a client. Client records and invoices: as long as Estonian accounting law requires (currently 7 years). You can ask us to delete your data earlier where the law allows.</p>
+
+  <h2>Your rights</h2>
+  <p>Under the GDPR you can ask us to access, correct, delete or export your data, to restrict or object to how we use it, and to withdraw consent at any time. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will reply within one month. You can also complain to the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, <a href="https://www.aki.ee/en" rel="noopener">aki.ee</a>) or to the authority in your country.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we will update the date at the top of this page.</p>
+</Legal>

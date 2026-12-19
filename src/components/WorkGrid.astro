@@ -1,0 +1,102 @@
+---
+import PhoneVideo from './PhoneVideo.astro';
+import { work, NICHES } from '../data/work';
+
+interface Props {
+  /** Show only the first N items (home: 6). Omit for all. */
+  limit?: number;
+  headingLevel?: 'h1' | 'h2';
+}
+const { limit, headingLevel = 'h2' } = Astro.props;
+const items = limit ? work.slice(0, limit) : work;
+const H = headingLevel;
+const filters = ['All', ...NICHES];
+---
+<section class="section work" id="work" aria-labelledby="work-title" data-work>
+  <div class="container">
+    <div class="work__head">
+      <div class="work__titles">
+        <H id="work-title">Recent work</H>
+        <p class="muted work__note">Spec ads — concepts we made for brands we invented, to show what we’d make for yours.</p>
+      </div>
+      <div class="work__filters" role="group" aria-label="Filter by category">
+        {filters.map((f, i) => (
+          <button type="button" class="chip" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
+        ))}
+      </div>
+    </div>
+    <ul class="work__grid">
+      {items.map((w) => (
+        <li class="work__item" data-niche={w.niche}>
+          <PhoneVideo id={w.id} file={w.file} brand={w.brand} product={w.product} meta={`${w.format} · ${w.seconds} s`} tone={w.tone} />
+          <div class="work__caption">
+            <p class="work__brand">{w.brand} <span class="muted">· {w.niche}</span></p>
+            <p class="work__product">{w.product}</p>
+            <p class="work__format">{w.format} · {w.seconds} s</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="work__empty muted" hidden data-work-empty>Nothing here yet.</p>
+    {limit && (
+      <p class="work__more"><a class="text-link" href="/work">See all work →</a></p>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-work]').forEach((root) => {
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-niche]'));
+    const empty = root.querySelector<HTMLElement>('[data-work-empty]');
+    chips.forEach((c) => c.addEventListener('click', () => {
+      const f = c.dataset.filter!;
+      chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
+      let shown = 0;
+      items.forEach((it) => {
+        const on = f === 'All' || it.dataset.niche === f;
+        it.hidden = !on;
+        if (on) shown++;
+        if (!on) it.querySelector('video')?.pause();
+      });
+      if (empty) empty.hidden = shown > 0;
+    }));
+  });
+</script>
+
+<style>
+  .work__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .work__titles { display: grid; gap: 0.75rem; max-width: 40rem; }
+  .work__titles :is(h1, h2) { font-size: var(--step-3); }
+  .work__note { font-size: 0.98rem; }
+  .work__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    min-height: 40px; padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--line); background: transparent; font-weight: 500; font-size: 0.95rem;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  .work__grid {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3rem) clamp(1rem, 2.4vw, 2rem);
+  }
+  .work__item[hidden] { display: none; }
+  .work__item :global(.phone) { max-width: 330px; }
+  .work__caption { padding-top: 1rem; display: grid; gap: 0.1rem; }
+  .work__brand { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--plum); letter-spacing: -0.02em; }
+  .work__brand .muted { font-family: var(--font-body); font-weight: 500; font-size: 0.9rem; letter-spacing: 0; }
+  .work__product { font-size: 0.95rem; }
+  .work__format { font-size: 0.88rem; color: var(--muted); }
+  .work__more { margin-top: 2.5rem; }
+
+  @media (max-width: 1000px) { .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .work__grid {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem;
+      margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-bottom: 1rem;
+      scroll-padding-inline: var(--gutter);
+    }
+    .work__item { flex: 0 0 72vw; max-width: 300px; scroll-snap-align: start; }
+  }
+</style>

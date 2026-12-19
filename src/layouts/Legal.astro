@@ -1,0 +1,28 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; heading: string }
+const { title, description, heading } = Astro.props;
+const updated = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={title} description={description} headComment="Draft — have it reviewed before relying on it.">
+  <article class="section legal">
+    <div class="container legal__inner">
+      <header class="legal__head">
+        <h1>{heading}</h1>
+        <p class="muted">Last updated: {updated}</p>
+      </header>
+      <div class="legal__body"><slot /></div>
+    </div>
+  </article>
+</Base>
+<style>
+  .legal { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .legal__inner { max-width: calc(46rem + 2 * var(--gutter)); }
+  .legal__head { display: grid; gap: 1rem; margin-bottom: 3rem; }
+  .legal__head h1 { font-size: var(--step-3); }
+  .legal__body :global(h2) { font-size: var(--step-1); margin: 2.5rem 0 0.75rem; color: var(--plum); }
+  .legal__body :global(p), .legal__body :global(li) { max-width: 68ch; }
+  .legal__body :global(p + p) { margin-top: 0.9rem; }
+  .legal__body :global(ul) { padding-left: 1.2rem; display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+  .legal__body :global(a) { text-decoration-color: var(--coral); text-underline-offset: 0.2em; }
+</style>

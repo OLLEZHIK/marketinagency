@@ -1,0 +1,41 @@
+---
+import { faq } from '../data/faq';
+import { CONTACT_EMAIL } from '../config';
+---
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container grid-12">
+    <div class="faq__head">
+      <h2 id="faq-title">FAQ</h2>
+      <p class="muted">Something else? <a class="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    </div>
+    <div class="faq">
+      {faq.map((f) => (
+        <details>
+          <summary>
+            <span>{f.q}</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__head { grid-column: 1 / span 4; display: grid; gap: 1rem; align-content: start; }
+  .faq { grid-column: 5 / span 8; border-bottom: 1px solid var(--line); }
+  details { border-top: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding-block: 1.2rem; font-family: var(--font-head); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.015em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; color: var(--plum); transition: transform 200ms var(--ease); }
+  details[open] summary svg { transform: rotate(45deg); }
+  details p { padding-bottom: 1.4rem; max-width: 62ch; color: var(--ink); }
+  @media (max-width: 1000px) {
+    .faq__head, .faq { grid-column: 1 / -1; }
+    .faq__head { margin-bottom: 2rem; }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import PhoneScreen from './PhoneScreen.astro';
+
+interface Props {
+  id: string;
+  file: string;
+  brand: string;
+  product: string;
+  meta?: string;
+  tone?: 'plum' | 'ink';
+  eager?: boolean;
+  class?: string;
+}
+const { class: cls = '', ...rest } = Astro.props;
+const label = `${rest.brand}, ${rest.product}${rest.meta ? ` — ${rest.meta}` : ''}`;
+---
+<div class={`phone ${cls}`}>
+  <PhoneScreen {...rest} label={label} />
+</div>
+
+<style is:global>
+  .phone {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    border-radius: var(--radius-phone);
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+</style>

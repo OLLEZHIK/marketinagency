@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import { FREE_AD_FORM_URL, FREE_AD_MAILTO_SUBJECT, CONTACT_EMAIL, BOOKING_URL, mailto } from '../config';
+
+/*
+ * Tally form (created by the owner) should have these fields, in this order:
+ *   1. Name
+ *   2. Work email
+ *   3. Brand website
+ *   4. Product URL
+ *   5. What should the ad say? (optional)
+ *   6. Ad platforms (Meta, TikTok, other)
+ *   7. Monthly ad spend range
+ *   8. Consent checkbox (agree to be contacted about the free ad; link to /privacy)
+ * Paste the form's share link (https://tally.so/r/XXXX) into FREE_AD_FORM_URL in src/config.ts.
+ */
+const toEmbed = (u: string) => {
+  const url = new URL(u.replace('/r/', '/embed/'));
+  for (const [k, v] of Object.entries({ alignLeft: '1', hideTitle: '1', transparentBackground: '1', dynamicHeight: '1' })) {
+    url.searchParams.set(k, v);
+  }
+  return url.href;
+};
+const embedSrc = FREE_AD_FORM_URL ? toEmbed(FREE_AD_FORM_URL) : null;
+
+const body = [
+  'Hi Plimvy,',
+  '',
+  'I’d like a free 10-second ad.',
+  '',
+  'Name:',
+  'Brand website:',
+  'Product URL:',
+  'What should the ad say (optional):',
+  'Ad platforms (Meta / TikTok / other):',
+  'Monthly ad spend range:',
+  'Anything we can’t claim:',
+].join('\n');
+const mailHref = mailto(FREE_AD_MAILTO_SUBJECT, body);
+const include = [
+  'Your brand website',
+  'The product URL (one product is enough)',
+  'What the ad should say, if you know (optional)',
+  'Where you run ads: Meta, TikTok or both',
+  'Your monthly ad spend range',
+  'Anything you can’t claim in ads',
+];
+const next = [
+  { t: 'We reply within one business day.', d: 'With any questions, or a yes and a delivery time.' },
+  { t: 'The ad lands in your inbox within 48 h.', d: 'Business days. A 10-second ad of your real product, yours to keep.' },
+  { t: 'You decide.', d: 'Start a pilot, go monthly, or don’t. No follow-up chasing.' },
+];
+---
+<Base
+  title="Get a free 10-second ad — Plimvy"
+  description="Send a product link and get a free 10-second AI video ad of your real product within 48 hours. No payment, no card, no call needed."
+>
+  <section class="section free">
+    <div class="container grid-12 free__grid">
+      <div class="free__main">
+        <p class="eyebrow">Free, no strings</p>
+        <h1>Get a free 10-second ad</h1>
+        <p class="lead">We’ll make a short ad of your real product within 48 hours (business days). No payment, no card, no call needed.</p>
+
+        {embedSrc ? (
+          <div class="free__form">
+            <iframe
+              data-tally-src={embedSrc}
+              src={embedSrc}
+              loading="lazy"
+              width="100%"
+              height="620"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+              title="Free 10-second ad request form"
+            ></iframe>
+            <script is:inline async src="https://tally.so/widgets/embed.js" onload="window.Tally && window.Tally.loadEmbeds()"></script>
+          </div>
+        ) : (
+          <div class="free__fallback">
+            <a class="btn btn--primary btn--lg" href={mailHref}>Email us your product link</a>
+            <p class="muted">Opens your email app, addressed to <a class="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Please include:</p>
+            <ul class="free__include">
+              {include.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        )}
+        {BOOKING_URL && (
+          <p class="free__call muted">Rather talk first? <a class="text-link" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>.</p>
+        )}
+      </div>
+
+      <aside class="free__next" aria-labelledby="next-title">
+        <h2 id="next-title">What happens next</h2>
+        <ol>
+          {next.map((n, i) => (
+            <li>
+              <span class="free__n" aria-hidden="true">{i + 1}</span>
+              <div><strong>{n.t}</strong><p class="muted">{n.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .free { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .free__grid { row-gap: 3.5rem; }
+  .free__main { grid-column: 1 / span 7; display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+  .free__form { width: 100%; }
+  .free__form iframe { width: 100%; border: 0; min-height: 520px; }
+  .free__fallback { display: grid; gap: 1rem; justify-items: start; margin-top: 0.5rem; }
+  .free__include { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+  .free__include li::marker { color: var(--plum); }
+  .free__next { grid-column: 9 / span 4; align-self: start; padding: 2rem; border: 1.5px solid var(--line); border-radius: 22px; }
+  .free__next h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
+  .free__next ol { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+  .free__next li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.75rem; }
+  .free__n { font-family: var(--font-head); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--plum); }
+  .free__next p { font-size: 0.95rem; margin-top: 0.2rem; }
+  @media (max-width: 1000px) {
+    .free__main, .free__next { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import { resolveMedia } from '../lib/media';
+// hasSample: a sample is linked when its video file exists in public/media.
+const mascot = resolveMedia({ id: 'whiskit', file: 'whiskit_mascot_9x16' });
+const items = [
+  { t: 'Product explainers', d: 'What it does and why it’s different, in under a minute.', sample: null },
+  { t: 'How-to tutorials', d: 'Set-up, care and use, shown step by step.', sample: null },
+  { t: 'AI brand characters', d: 'A recurring mascot or presenter that is yours alone.', sample: mascot.src ? '/work' : null },
+  { t: 'Social content', d: 'Short organic posts that keep your feed moving between campaigns.', sample: null },
+];
+---
+<section class="section" aria-labelledby="more-title">
+  <div class="container grid-12">
+    <div class="more__head">
+      <h2 id="more-title">Not just ads</h2>
+      <p class="lead">Ads are where we start. The same studio makes product explainers, how-to tutorials, AI brand characters and social content.</p>
+    </div>
+    <ul class="more">
+      {items.map((i) => (
+        <li>
+          <h3>{i.t}</h3>
+          <p class="muted">{i.d}</p>
+          {i.sample ? <a class="text-link" href={i.sample}>See a sample</a> : <span class="more__soon">Coming soon</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .more__head { grid-column: 1 / span 5; display: grid; gap: 1.25rem; align-content: start; }
+  .more { grid-column: 7 / span 6; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .more li { display: grid; gap: 0.4rem; align-content: start; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .more h3 { color: var(--ink); }
+  .more__soon { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 1000px) {
+    .more__head, .more { grid-column: 1 / -1; }
+    .more__head { margin-bottom: 2rem; }
+  }
+  @media (max-width: 560px) { .more { grid-template-columns: 1fr; } }
+</style>

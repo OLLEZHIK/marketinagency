@@ -1,0 +1,80 @@
+/**
+ * Site-wide settings. Every price, link, email and company detail on the
+ * site comes from this file. Edit here; no component changes needed.
+ *
+ * A value of '' (empty string) means "not set yet". Components hide or
+ * fall back gracefully for unset values (see README.md).
+ */
+
+export const BRAND = 'Plimvy';
+export const DOMAIN = 'plimvy.com';
+export const SITE_URL = `https://${DOMAIN}`;
+export const CONTACT_EMAIL = 'hello@plimvy.com';
+
+/** Tally form URL, e.g. 'https://tally.so/r/abc123'. Empty → mailto fallback. */
+export const FREE_AD_FORM_URL = '';
+
+/** Cal.com link for a 15-min call (Google Meet). Empty → "Book a call" buttons are hidden. */
+export const BOOKING_URL = '';
+
+export const CURRENCY = { code: 'USD', symbol: '$' } as const;
+
+/** Prices in whole CURRENCY units. Per-ad prices are computed from these. */
+export const PRICES = {
+  pilot: 600, // one-off, 3 ads
+  starter: 1400, // per month, 10 ads
+  growth: 1960, // per month, 20 ads
+} as const;
+
+/** Ads included in each plan (used to compute the per-ad price). */
+export const ADS_PER_PLAN = {
+  pilot: 3,
+  starter: 10,
+  growth: 20,
+} as const;
+
+/** Company details for the footer, terms and privacy. Empty → line is omitted. */
+export const COMPANY_LEGAL_NAME = ''; // TODO: Estonian OÜ name
+export const COMPANY_REG_CODE = ''; // TODO
+export const COMPANY_ADDRESS = ''; // TODO
+
+/**
+ * Where videos and posters are served from. '/media' = files in public/media.
+ * Later: 'https://media.plimvy.com' (R2). For a remote base, the build cannot
+ * check files exist, so set MEDIA_REMOTE_AVAILABLE to the ids/slugs uploaded,
+ * or leave it as 'all' to assume every file is there.
+ */
+export const MEDIA_BASE_URL = '/media';
+export const MEDIA_REMOTE_AVAILABLE: 'all' | string[] = 'all';
+
+/** Cloudflare Web Analytics token. Empty → no analytics script. */
+export const CF_ANALYTICS_TOKEN = '';
+
+/** Mailto fallback used while FREE_AD_FORM_URL is empty. */
+export const FREE_AD_MAILTO_SUBJECT = 'Free 10-second ad';
+
+// ---- Derived helpers (no need to edit) ----
+
+export const formatPrice = (n: number) =>
+  `${CURRENCY.symbol}${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+
+export const mailto = (subject?: string, body?: string) => {
+  const params = new URLSearchParams();
+  if (subject) params.set('subject', subject);
+  if (body) params.set('body', body);
+  const q = params.toString().replace(/\+/g, '%20');
+  return `mailto:${CONTACT_EMAIL}${q ? `?${q}` : ''}`;
+};
+
+/** Primary CTA destination for the free ad. */
+export const FREE_AD_PATH = '/free-ad';
+
+export const companyLine = () =>
+  [
+    COMPANY_LEGAL_NAME,
+    COMPANY_REG_CODE && `registry code ${COMPANY_REG_CODE}`,
+    COMPANY_ADDRESS,
+    (COMPANY_LEGAL_NAME || COMPANY_ADDRESS) && 'Estonia',
+  ]
+    .filter(Boolean)
+    .join(', ');
