@@ -87,3 +87,10 @@ Re-run after real videos are added and after the first production deploy (PageSp
 - Custom domains are declared in `wrangler.jsonc` (`routes` with `custom_domain: true`), so the first Git-integration deploy attaches them. The separate www Redirect Rule from the earlier README is no longer needed.
 - Deploys go through Cloudflare's Git integration because no API token was provided to this build environment.
 - Privacy page updated: Cloudflare (D1, EU) stores form requests.
+
+## Go-live (19 December 2026)
+
+- First deploy attached the domains after the two leftover Spaceship parking `A` records (`54.149.79.189`, `34.216.117.25`) were deleted from the zone.
+- The zone's "Always Use HTTPS" setting is off, so the Worker redirects `http://` → `https://` itself, in the same hop as www → apex.
+- Live check: all pages 200, unknown paths 404 with the custom page, `www` → apex 301, `GET /api/free-ad` 405, cross-origin POST 403. A real form submission from the live site was saved to D1, then deleted.
+- The domain has **no MX/SPF/DKIM/DMARC** records yet, so `hello@plimvy.com` can't receive mail. Needs setting up (e.g. Cloudflare Email Routing → forward to the owner's inbox).

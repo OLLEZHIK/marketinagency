@@ -82,7 +82,7 @@ Optional: set a private salt for the IP hashes: `npx wrangler secret put IP_SALT
 Production is a Cloudflare **Worker with static assets**, configured in `wrangler.jsonc`:
 - the Worker script is `worker/index.ts`, and the static files are Astro's `dist/`
 - the D1 binding is `DB` → `plimvy-leads`
-- custom domains: `plimvy.com` and `www.plimvy.com`, with www 301-redirected to the apex by the Worker
+- custom domains: `plimvy.com` and `www.plimvy.com`; the Worker 301-redirects www and plain http to `https://plimvy.com`
 - `404.html` is served for unknown pages
 
 Deploys run through Cloudflare's Git integration (Workers Builds): every push to `main` builds and deploys, and other branches get a preview URL on workers.dev.

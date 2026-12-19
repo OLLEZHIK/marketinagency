@@ -1,6 +1,6 @@
 /**
  * plimvy.com Worker.
- * - www.plimvy.com → 301 to plimvy.com
+ * - http:// and www.plimvy.com → 301 to https://plimvy.com
  * - POST /api/free-ad → validates and stores the request in D1 (table `leads`)
  * - everything else → static site (dist/, Astro build)
  */
@@ -32,7 +32,10 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.hostname === `www.${APEX}`) {
+    // http → https and www → apex, in one hop
+    const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    if (!isLocal && (url.protocol === 'http:' || url.hostname === `www.${APEX}`)) {
+      url.protocol = 'https:';
       url.hostname = APEX;
       return Response.redirect(url.toString(), 301);
     }
