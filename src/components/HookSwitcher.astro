@@ -3,57 +3,42 @@ import PhoneScreen from './PhoneScreen.astro';
 import { hooks, hookProduct } from '../data/hooks';
 ---
 <section class="hooks on-dark" aria-labelledby="hooks-title">
-  <div class="container hooks__grid">
+  <div class="container hooks__grid" data-hooks>
     <div class="hooks__copy">
       <h2 id="hooks-title">One product. Three ways in.</h2>
-      <p class="hooks__text">The first two seconds decide whether anyone sees the rest. So we build every ad from swappable parts: a hook, a body and a call to action. You get three openings per ad and keep the winner.</p>
-
-      <div class="tl" data-hooks>
-        <div class="tl__head" aria-hidden="true">
-          <span>Hook, 0–2 s</span><span>Body</span><span>CTA</span>
-        </div>
-        <div class="tl__rows">
-          <div class="tl__tabs" role="tablist" aria-label={`${hookProduct.brand} ad: choose an opening`}>
-            {hooks.map((h, i) => (
-              <button
-                type="button" role="tab" id={`hook-tab-${i}`} aria-controls={`hook-panel-${i}`}
-                aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
-              >
-                <strong>{h.label}</strong>
-                <span>{h.type}</span>
-              </button>
-            ))}
-          </div>
-          <div class="tl__body" aria-hidden="true"><span>Same body for all three</span></div>
-          <div class="tl__cta" aria-hidden="true"><span>Offer</span></div>
-        </div>
-        <p class="tl__note">Meta treats look-alike ads as one, so our hooks differ in scene, angle or action, not just the caption.</p>
-      </div>
+      <p class="hooks__text">The first 2 seconds decide if anyone watches. Every ad comes with three openings.</p>
     </div>
 
-    <div class="hooks__demo">
-      <div class="phone hooks__phone">
-        {hooks.map((h, i) => (
-          <PhoneScreen
-            id={hookProduct.id} file={h.file} scene={h.scene} caption={h.caption}
-            label={`${hookProduct.brand} ad, ${h.label}: ${h.type}`}
-            hidden={i !== 0}
-            attrs={{ role: 'tabpanel', id: `hook-panel-${i}`, 'aria-labelledby': `hook-tab-${i}` }}
-          />
-        ))}
-      </div>
-      <p class="hooks__desc" aria-live="polite" data-hook-desc>{hooks[0].description}</p>
+    <div class="hooks__tabs" role="tablist" aria-label={`${hookProduct.brand} ad: choose an opening`}>
+      {hooks.map((h, i) => (
+        <button
+          type="button" role="tab" id={`hook-tab-${i}`} aria-controls={`hook-panel-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+        >
+          <strong>{h.label}</strong>
+          <span>{h.type}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="phone hooks__phone">
+      {hooks.map((h, i) => (
+        <PhoneScreen
+          id={hookProduct.id} file={h.file} scene={h.scene} caption={h.caption}
+          label={`${hookProduct.brand} ad, ${h.label}: ${h.type}. ${h.description}`}
+          hidden={i !== 0}
+          attrs={{ role: 'tabpanel', id: `hook-panel-${i}`, 'aria-labelledby': `hook-tab-${i}` }}
+        />
+      ))}
     </div>
   </div>
 </section>
 
 <script>
   import { restart } from '../lib/video';
-  import { hooks } from '../data/hooks';
   const root = document.querySelector<HTMLElement>('[data-hooks]');
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[id^="hook-panel-"]'));
-  const desc = document.querySelector<HTMLElement>('[data-hook-desc]');
-  if (root && desc) {
+  if (root) {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const select = (i: number, focus = false) => {
       tabs.forEach((t, j) => {
@@ -65,7 +50,6 @@ import { hooks, hookProduct } from '../data/hooks';
       });
       const v = panels[i].querySelector('video');
       if (v) restart(v);
-      desc.textContent = hooks[i].description;
       if (focus) tabs[i].focus();
     };
     tabs.forEach((t, i) => {
@@ -86,42 +70,43 @@ import { hooks, hookProduct } from '../data/hooks';
 <style>
   .hooks { background: var(--plum-deep); color: #fff; padding-block: var(--section); }
   .hooks h2 { color: #fff; }
-  .hooks__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: center; }
-  .hooks__copy { display: grid; gap: 1.5rem; }
-  .hooks__text { font-size: var(--step-1); line-height: 1.45; max-width: 36rem; color: #f1ebf4; }
+  .hooks__grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas: 'copy phone' 'tabs phone';
+    gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start;
+  }
+  .hooks__copy { grid-area: copy; display: grid; gap: 1rem; align-self: end; }
+  .hooks__text { font-size: var(--step-1); line-height: 1.45; max-width: 30rem; color: #f1ebf4; }
 
-  .tl { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
-  .tl__head, .tl__rows { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 3fr) minmax(0, 1fr); gap: 6px; }
-  .tl__head span { font-size: var(--step--1); color: var(--on-dark-dim); font-weight: 550; }
-  .tl__tabs { display: grid; gap: 6px; }
-  .tl__tabs button {
+  .hooks__tabs { grid-area: tabs; display: grid; gap: 8px; max-width: 26rem; }
+  .hooks__tabs button {
     display: grid; gap: 0.1rem; text-align: left; cursor: pointer;
-    min-height: 60px; padding: 0.6rem 0.8rem; border-radius: 6px;
+    min-height: 64px; padding: 0.7rem 1rem; border-radius: 8px;
     border: 2px solid rgb(255 255 255 / 0.22); background: transparent; color: #fff;
     transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  .tl__tabs button strong { font-weight: 700; font-size: 0.98rem; }
-  .tl__tabs button span { font-size: 0.86rem; color: var(--on-dark-dim); }
-  .tl__tabs button:hover { border-color: rgb(255 255 255 / 0.5); }
-  .tl__tabs button[aria-selected='true'] { background: var(--hook); border-color: var(--hook); color: var(--ink); }
-  .tl__tabs button[aria-selected='true'] span { color: #4a3f12; }
-  .tl__body, .tl__cta {
-    border-radius: 6px; display: flex; align-items: flex-end; padding: 0.7rem 0.8rem;
-    font-size: 0.86rem; color: #fff; font-weight: 550;
-  }
-  .tl__body { background: #5a2f6d; }
-  .tl__cta { background: #6e4381; }
-  .tl__note { font-size: 0.92rem; color: var(--on-dark-dim); max-width: 34rem; margin-top: 0.4rem; }
+  .hooks__tabs button strong { font-weight: 700; font-size: 1rem; }
+  .hooks__tabs button span { font-size: 0.88rem; color: var(--on-dark-dim); }
+  .hooks__tabs button:hover { border-color: rgb(255 255 255 / 0.5); }
+  .hooks__tabs button[aria-selected='true'] { background: var(--hook); border-color: var(--hook); color: var(--ink); }
+  .hooks__tabs button[aria-selected='true'] span { color: #4a3f12; }
 
-  .hooks__demo { display: grid; gap: 1rem; justify-items: center; }
-  .hooks__phone { width: min(330px, 64vw); border-color: #0f0713; }
-  .hooks__desc { color: var(--on-dark-dim); font-size: 0.95rem; text-align: center; max-width: 30ch; min-height: 3em; }
+  .hooks__phone { grid-area: phone; width: 100%; border-color: #0f0713; }
 
+  /* Phones and tablets: tabs beside the video, so both fit on one screen. */
   @media (max-width: 1000px) {
-    .hooks__grid { grid-template-columns: minmax(0, 1fr); }
+    .hooks__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+      grid-template-areas: 'copy copy' 'tabs phone';
+      gap: 1.5rem 1rem; align-items: center;
+    }
+    .hooks__phone { max-width: 300px; justify-self: end; }
   }
   @media (max-width: 520px) {
-    .tl__head, .tl__rows { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.4fr) minmax(0, 0.9fr); }
-    .tl__body span { font-size: 0.78rem; }
+    .hooks__text { font-size: 1.02rem; }
+    .hooks__tabs button { min-height: 58px; padding: 0.55rem 0.75rem; }
+    .hooks__tabs button strong { font-size: 0.95rem; }
+    .hooks__tabs button span { font-size: 0.8rem; }
+    .hooks__phone { border-width: 4px; border-radius: 20px; }
   }
 </style>

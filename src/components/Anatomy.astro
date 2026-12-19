@@ -3,10 +3,10 @@ import PhoneVideo from './PhoneVideo.astro';
 import { work } from '../data/work';
 const ad = work[0];
 const parts = [
-  { t: 'Hook, first 2 seconds', d: 'Three visually different versions per ad.', x: 15, y: 91 },
-  { t: 'Your real product, 15–30 s', d: 'Cut in 9:16, plus 4:5 and 1:1.', x: 78, y: 60 },
-  { t: 'Captions burned in', d: 'Works on mute, where most people watch.', x: 88, y: 19 },
-  { t: 'AI voiceover and music', d: 'Licensed for ads, no expiry.' },
+  { t: 'Hook', d: '3 versions per ad', x: 15, y: 91 },
+  { t: 'Your product, 15–30 s', d: '9:16, 4:5, 1:1', x: 78, y: 60 },
+  { t: 'Captions', d: 'Works on mute', x: 88, y: 19 },
+  { t: 'Voiceover and music', d: 'Licensed for ads' },
 ];
 const files = ['dewlin_c01_H01_9x16.mp4', 'dewlin_c01_H02_9x16.mp4', 'dewlin_c01_H03_9x16.mp4', 'dewlin_c01_H01_4x5.mp4', 'dewlin_c01_body.mp4', 'dewlin_c01_cta.mp4'];
 ---
@@ -24,12 +24,11 @@ const files = ['dewlin_c01_H01_9x16.mp4', 'dewlin_c01_H02_9x16.mp4', 'dewlin_c01
         {parts.map((p) => <li><strong>{p.t}</strong><span>{p.d}</span></li>)}
       </ol>
       <div class="anat__files">
-        <h3>In your delivery folder</h3>
+        <h3>In your folder</h3>
         <ul class="files">
           {files.map((f) => <li>{f}</li>)}
         </ul>
-        <p>Hook, body and CTA also come as separate files, so your media buyer can recombine them. Every file is named by concept, hook and format.</p>
-        <p>Ready for platform AI labels. Our AI presenters demonstrate your product; they never claim to be customers.</p>
+        <p>Hook, body and CTA also come as separate files.</p>
       </div>
     </div>
   </div>

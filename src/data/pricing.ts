@@ -31,6 +31,6 @@ export const plans: Plan[] = [
     key: 'growth', name: 'Growth', price: formatPrice(PRICES.growth), period: '/ month',
     ads: `${ADS_PER_PLAN.growth} ads / month`, perAd: perAd('growth'), hooks: '3 per ad', formats: '9:16, 4:5, 1:1',
     delivery: 'Monthly, fixed date',
-    extras: 'Free new hooks for your 3 weakest ads each month, based on your numbers', featured: false,
+    extras: 'New hooks for your 3 weakest ads, free', featured: false,
   },
 ];

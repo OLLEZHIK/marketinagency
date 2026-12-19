@@ -3,20 +3,12 @@ import Serum from './art/Serum.astro';
 import PhoneVideo from './PhoneVideo.astro';
 import { work } from '../data/work';
 const ad = work.find((w) => w.scene === 'dewlin-presenter')!;
-const checks = [
-  'Same bottle, label and colour as your photos',
-  'Every frame checked against your product shots',
-  'Warped hands, melted text and plastic skin get regenerated',
-];
 ---
 <section class="section proof" aria-labelledby="proof-title">
   <div class="container proof__grid">
     <div class="proof__copy">
       <h2 id="proof-title">Your product, not a lookalike.</h2>
-      <p class="lead">Most AI ads quietly swap your product for something close enough. We build every shot from your real product photos, so the bottle in the ad is the bottle in your store.</p>
-      <ul class="proof__checks">
-        {checks.map((c) => <li>{c}</li>)}
-      </ul>
+      <p class="lead">Every shot is built from your product photos.</p>
     </div>
     <figure class="proof__pair">
       <div class="proof__photo">
@@ -39,8 +31,6 @@ const checks = [
   .proof { background: var(--mist); }
   .proof__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: center; }
   .proof__copy { display: grid; gap: 1.4rem; }
-  .proof__checks { list-style: none; padding: 0; display: grid; border-top: 2px solid var(--ink); }
-  .proof__checks li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-weight: 550; }
   .proof__pair { display: grid; grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr); align-items: center; gap: clamp(0.75rem, 2vw, 1.5rem); }
   .proof__photo svg { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); background: #fff; }
   .proof__photo, .proof__ad { display: grid; gap: 0.75rem; }

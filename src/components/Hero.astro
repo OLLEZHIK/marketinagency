@@ -2,23 +2,17 @@
 import PhoneVideo from './PhoneVideo.astro';
 import { heroItems } from '../data/work';
 import { FREE_AD_PATH } from '../config';
-const trust = ['Your real product, not a lookalike', '9:16, 4:5 and 1:1 cuts', 'Captions burned in', 'Delivered in 5 business days'];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__copy">
-      <h1 id="hero-title">Video ads that stop the scroll. See yours before you pay.</h1>
-      <p class="lead">We turn your real product into AI video ads for Meta and TikTok, each with three different hooks to test. Send a product link and get a free 10-second ad in 48 hours.</p>
+      <h1 id="hero-title">Video ads that stop the scroll.</h1>
+      <p class="lead">AI video ads of your real product for Meta and TikTok.<br /> The first one is free.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get my free 10-second ad</a>
+        <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get my free ad</a>
         <a class="text-link" href="#work">See the work</a>
       </div>
     </div>
-    <ul class="hero__trust" aria-label="What you get">
-      {trust.map((t) => (
-        <li><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>
-      ))}
-    </ul>
     <div class="hero__phones">
       {heroItems.map((w, i) => (
         <PhoneVideo
@@ -33,19 +27,11 @@ const trust = ['Your real product, not a lookalike', '9:16, 4:5 and 1:1 cuts', '
 
 <style>
   .hero { padding-block: clamp(1.75rem, 5vw, 4.5rem) var(--section); }
-  .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: 'copy phones' 'trust phones'; gap: 1.75rem clamp(2rem, 4vw, 4rem); align-items: center; }
-  .hero__copy { grid-area: copy; align-self: end; }
-  .hero__trust { grid-area: trust; align-self: start; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: 'copy phones'; gap: 1.75rem clamp(2rem, 4vw, 4rem); align-items: center; }
+  .hero__copy { grid-area: copy; }
   .hero__phones { grid-area: phones; }
   .hero__copy { display: grid; gap: 1.4rem; justify-items: start; }
   .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.25rem; }
-  .hero__trust {
-    list-style: none; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0.5rem 1.75rem;
-    font-size: var(--step--1); color: var(--grey);
-  }
-  .hero__trust li { display: flex; gap: 0.45rem; align-items: center; }
-  .hero__trust svg { color: var(--plum); flex: none; }
 
   .hero__phones { position: relative; height: clamp(460px, 44vw, 600px); }
   .hero__phones :global(.hero__phone) { position: absolute; width: 50%; }
@@ -54,7 +40,7 @@ const trust = ['Your real product, not a lookalike', '9:16, 4:5 and 1:1 cuts', '
   .hero__phones :global(.hero__phone--3) { left: 50%; top: 15%; z-index: 2; transform: rotate(4deg); }
 
   @media (max-width: 1000px) {
-    .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'phones' 'trust'; }
+    .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'phones'; }
     .hero__phones { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 560px; }
     .hero__phones :global(.hero__phone) { position: relative; inset: auto; width: 100%; transform: none; }
     .hero__phones :global(.phone) { border-width: 3px; border-radius: 16px; }
@@ -63,7 +49,6 @@ const trust = ['Your real product, not a lookalike', '9:16, 4:5 and 1:1 cuts', '
     .hero h1 { font-size: 2.15rem; }
     .hero .lead { font-size: 1.05rem; }
     .hero__copy { gap: 1.1rem; }
-    .hero__trust { grid-template-columns: minmax(0, 1fr); }
     .hero__grid { gap: 1.75rem; }
   }
 </style>

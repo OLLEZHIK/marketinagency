@@ -112,3 +112,10 @@ The first version read as generated: cream background, Bricolage + plum/coral, c
 ## Email (19 December 2026)
 
 Cloudflare Email Routing forwards hello@plimvy.com to the owner's Gmail. MX `route1-3.mx.cloudflare.net` and SPF `include:_spf.mx.cloudflare.net` are in place; nothing else was changed in DNS.
+
+## Shorter copy, slots, favicon (19 December 2026)
+
+- Copy cut across the site on the owner's request: hero is one headline and one two-line lead (the trust checklist is gone), section intros are one line, Anatomy, Steps and Promises lost their explanations, pricing heading is just "Pricing". Nav dropped "How it works" (still in the footer).
+- Hook switcher: tabs sit beside the video on phones and tablets, so the choice and the result fit on one screen (checked at 360×740, 375×667, 390×844, 768×1024). The timeline bars, the Meta note and the caption under the phone were removed; the hook description moved into the frame's accessible label.
+- Work on phones: a 2-column grid instead of a horizontal carousel.
+- Favicon: a solid yellow "p" whose bowl is a play button, on plum. `public/apple-touch-icon.png` (180 px) is rendered from it.

@@ -27,9 +27,9 @@ const toEmbed = (u: string) => {
 const embedSrc = FREE_AD_FORM_URL ? toEmbed(FREE_AD_FORM_URL) : null;
 
 const next = [
-  { t: 'We reply within one business day.', d: 'With any questions, or a yes and a delivery time.' },
-  { t: 'The ad lands in your inbox within 48 h.', d: 'Business days. A 10-second ad of your real product, yours to keep.' },
-  { t: 'You decide.', d: 'Start a pilot, go monthly, or don’t. No follow-up chasing.' },
+  { t: 'We reply within one business day.', d: '' },
+  { t: 'Your ad arrives within 48 hours.', d: 'Yours to keep.' },
+  { t: 'You decide.', d: 'No follow-up chasing.' },
 ];
 ---
 <Base
@@ -39,8 +39,8 @@ const next = [
   <section class="section free">
     <div class="container free__grid">
       <div class="free__main">
-                <h1>Get a free <span class="nowrap">10-second</span> ad</h1>
-        <p class="lead">We’ll make a short ad of your real product within 48 hours (business days). No payment, no card, no call needed.</p>
+        <h1>Get a free <span class="nowrap">10-second</span> ad</h1>
+        <p class="lead">Ready in 48 hours. No payment, no card.</p>
 
         {embedSrc ? (
           <div class="free__form">
@@ -71,7 +71,7 @@ const next = [
           {next.map((n, i) => (
             <li>
               <span class="free__n" aria-hidden="true">{i + 1}</span>
-              <div><strong>{n.t}</strong><p class="muted">{n.d}</p></div>
+              <div><strong>{n.t}</strong>{n.d && <p class="muted">{n.d}</p>}</div>
             </li>
           ))}
         </ol>

@@ -2,7 +2,6 @@
 import { FREE_AD_PATH } from '../config';
 const nav = [
   { href: '/#work', label: 'Work' },
-  { href: '/#how', label: 'How it works' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },
 ];
@@ -35,7 +34,7 @@ const nav = [
       <ul>
         {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
       </ul>
-      <a class="btn btn--primary btn--lg" href={FREE_AD_PATH} data-menu-link>Get my free 10-second ad</a>
+      <a class="btn btn--primary btn--lg" href={FREE_AD_PATH} data-menu-link>Get my free ad</a>
     </nav>
   </div>
 </header>
