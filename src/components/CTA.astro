@@ -1,15 +1,20 @@
 ---
 import { FREE_AD_PATH } from '../config';
 ---
-<section class="cta on-dark" aria-labelledby="cta-title">
+<section class="cta" aria-labelledby="cta-title">
   <div class="container cta__inner">
-    <h2 id="cta-title">Your first ad is free.</h2>
-    <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get my free ad</a>
+    <div class="cta__copy">
+      <h2 id="cta-title">Your first ad is free.</h2>
+      <p>Send a product link. A 10-second test ad lands in your inbox within 48 hours.</p>
+    </div>
+    <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
   </div>
 </section>
 
 <style>
-  .cta { background: var(--plum); color: #fff; padding-block: clamp(3.5rem, 7vw, 6rem); }
-  .cta__inner { display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: end; justify-content: space-between; }
-  .cta h2 { color: #fff; font-size: var(--step-3); max-width: 20ch; }
+  .cta { background: var(--hook); color: var(--ink); padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .cta__inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem 3rem; }
+  .cta__copy { display: grid; gap: 0.9rem; }
+  .cta h2 { font-size: var(--step-4); max-width: 14ch; }
+  .cta p { font-size: var(--step-1); max-width: 34ch; }
 </style>

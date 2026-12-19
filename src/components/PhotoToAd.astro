@@ -9,6 +9,11 @@ const ad = work.find((w) => w.scene === 'dewlin-presenter')!;
     <div class="proof__copy">
       <h2 id="proof-title">Your product, not a lookalike.</h2>
       <p class="lead">Every shot is built from your product photos.</p>
+      <ol class="proof__steps">
+        <li>A person directs the ad</li>
+        <li>AI produces the shots</li>
+        <li>We check every frame against your product</li>
+      </ol>
     </div>
     <figure class="proof__pair">
       <div class="proof__photo">
@@ -31,11 +36,14 @@ const ad = work.find((w) => w.scene === 'dewlin-presenter')!;
   .proof { background: var(--mist); }
   .proof__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: center; }
   .proof__copy { display: grid; gap: 1.4rem; }
+  .proof__steps { list-style: none; padding: 0; display: grid; counter-reset: s; border-top: 2px solid var(--ink); }
+  .proof__steps li { counter-increment: s; display: flex; gap: 0.9rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .proof__steps li::before { content: counter(s); font-weight: 800; font-variation-settings: 'wdth' 118; color: var(--blue); min-width: 1ch; }
   .proof__pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(0.75rem, 2vw, 1.5rem); }
   .proof__photo svg { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--r); border: 1px solid var(--line); background: #fff; }
   .proof__photo, .proof__ad { display: grid; gap: 0.75rem; }
   .proof__cap { font-size: var(--step--1); color: var(--grey); font-weight: 550; }
-  .proof__arrow { width: clamp(32px, 4vw, 56px); color: var(--plum); }
+  .proof__arrow { width: clamp(32px, 4vw, 56px); color: var(--ink); }
   @media (max-width: 900px) {
     .proof__grid { grid-template-columns: minmax(0, 1fr); }
   }

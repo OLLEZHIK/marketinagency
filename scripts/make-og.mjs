@@ -14,25 +14,25 @@ const archivo = readFileSync(
 
 const html = `<!doctype html><html><head><style>
 @font-face{font-family:A;src:url(data:font/woff2;base64,${archivo}) format('woff2');font-weight:100 900;font-stretch:62% 125%}
-html,body{margin:0;width:1200px;height:630px;background:#ffffff;color:#16121b;font-family:A}
+html,body{margin:0;width:1200px;height:630px;background:#141418;color:#ffffff;font-family:A}
 .w{box-sizing:border-box;width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;position:relative}
 .mark{font-weight:800;font-stretch:125%;font-size:48px;letter-spacing:-0.03em;line-height:1}
 h1{font-weight:800;font-stretch:118%;font-size:76px;line-height:0.98;letter-spacing:-0.025em;margin:auto 0 28px;max-width:760px}
-p{font-weight:500;font-size:26px;margin:0;color:#67606c}
-.ph{position:absolute;right:88px;top:64px;width:270px;height:480px;border:6px solid #16121b;border-radius:30px;background:#f3c7b4;overflow:hidden;box-sizing:border-box}
-.cap{position:absolute;left:50%;transform:translateX(-50%);top:70px;text-align:center;font-weight:800;font-size:28px;line-height:1.15}
+p{font-weight:500;font-size:26px;margin:0;color:#b9b9c3}
+.ph{position:absolute;right:88px;top:64px;width:270px;height:480px;border:6px solid #2e2e36;border-radius:30px;background:#f3c7b4;overflow:hidden;box-sizing:border-box}
+.cap{position:absolute;left:50%;transform:translateX(-50%);top:70px;text-align:center;font-weight:800;font-size:28px;line-height:1.15;color:#141418}
 .cap span{background:#fff;padding:2px 10px;display:inline-block;margin-bottom:4px;white-space:nowrap}
 .btl{position:absolute;left:96px;top:250px;width:66px;height:150px;background:#f8e3da;border-radius:14px}
 .lbl{position:absolute;left:96px;top:300px;width:66px;height:40px;background:#4b1f5e}
 .cap2{position:absolute;left:114px;top:212px;width:30px;height:42px;background:#16121b;border-radius:10px 10px 3px 3px}
 .bar{position:absolute;left:18px;right:18px;bottom:22px;height:5px;display:grid;grid-template-columns:2fr 5fr 2fr;gap:5px}
 .bar i{display:block;background:rgba(255,255,255,.7);border-radius:3px}.bar i:first-child{background:#ffd23f}
-.u{position:absolute;left:0;right:0;bottom:0;height:14px;background:#4b1f5e}
+.u{position:absolute;left:0;right:0;bottom:0;height:14px;background:#ffd23f}
 </style></head><body><div class="w">
 <div class="mark">plimvy</div>
 <div class="ph"><div class="cap"><span>Skin tight</span><br><span>after washing?</span></div><div class="cap2"></div><div class="btl"></div><div class="lbl"></div><div class="bar"><i></i><i></i><i></i></div></div>
-<h1>Video ads that stop the scroll. See yours before you pay.</h1>
-<p>AI video ads for e-commerce brands, plimvy.com</p>
+<h1>Video ads built from your real product.</h1>
+<p>AI-native video ad studio for brands, plimvy.com</p>
 <div class="u"></div>
 </div></body></html>`;
 

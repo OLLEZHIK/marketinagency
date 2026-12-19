@@ -39,9 +39,9 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 
 | Slot (file in `public/media/`) | Where it shows |
 |---|---|
-| `dewlin/dewlin_hero_9x16.mp4` | Home: hero (middle phone), Recent work, "What’s in every ad". Work |
-| `chewdy/chewdy_problem-solution_9x16.mp4` | Home: hero (right), Recent work. Work |
-| `whiskit/whiskit_hero_9x16.mp4` | Home: hero (left), Recent work. Work |
+| `dewlin/dewlin_hero_9x16.mp4` | Home: Recent work, "What’s in every ad". Work |
+| `chewdy/chewdy_problem-solution_9x16.mp4` | Home: Recent work. Work |
+| `whiskit/whiskit_hero_9x16.mp4` | Home: Recent work. Work |
 | `dewlin/dewlin_presenter_9x16.mp4` | Home: "Your product, not a lookalike", Recent work. Work |
 | `chewdy/chewdy_presenter_9x16.mp4` | Home: Recent work. Work |
 | `whiskit/whiskit_mascot_9x16.mp4` | Home: Recent work. Work |
@@ -49,6 +49,8 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 | `dewlin/dewlin_H02_9x16.mp4` | Home: hook switcher, Hook 2 |
 | `dewlin/dewlin_H03_9x16.mp4` | Home: hook switcher, Hook 3 |
 | `dewlin/dewlin_hookset_9x16.mp4` | Work only |
+
+Every slot also appears in the moving ribbon at the top of the home page.
 
 To change what a slot is (brand, title, caption, file name) or add a new one, edit `src/data/work.ts` (portfolio, home shows the first 6) or `src/data/hooks.ts` (hook switcher).
 

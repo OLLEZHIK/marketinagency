@@ -15,7 +15,7 @@ const nav = [
       </ul>
     </nav>
     <div class="site-header__cta">
-      <a class="btn btn--primary btn--sm" href={FREE_AD_PATH}>Get a free ad</a>
+      <a class="btn btn--hook btn--sm" href={FREE_AD_PATH}>Free test ad</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
         <span class="sr-only">Open menu</span>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
@@ -34,7 +34,7 @@ const nav = [
       <ul>
         {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
       </ul>
-      <a class="btn btn--primary btn--lg" href={FREE_AD_PATH} data-menu-link>Get my free ad</a>
+      <a class="btn btn--hook btn--lg" href={FREE_AD_PATH} data-menu-link>Get a free test ad</a>
     </nav>
   </div>
 </header>
@@ -67,15 +67,15 @@ const nav = [
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: var(--white);
+    background: var(--ink); color: #fff;
     border-bottom: 1px solid transparent;
     transition: border-color 200ms var(--ease);
   }
-  .site-header.is-scrolled { border-bottom-color: var(--line); }
+  .site-header.is-scrolled { border-bottom-color: #2e2e36; }
   .site-header__inner { height: var(--header-h); display: flex; align-items: center; gap: 2rem; }
   .wordmark {
     font-weight: 800; font-variation-settings: 'wdth' 125; font-size: 1.65rem; letter-spacing: -0.04em;
-    color: var(--plum); text-decoration: none; line-height: 1;
+    color: #fff; text-decoration: none; line-height: 1;
   }
   .site-nav { margin-left: auto; }
   .site-nav ul { display: flex; gap: 1.8rem; list-style: none; padding: 0; }
@@ -84,11 +84,12 @@ const nav = [
   .site-header__cta { display: flex; align-items: center; gap: 0.5rem; }
   .menu-btn {
     display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
-    place-items: center; border-radius: 999px;
+    place-items: center; border-radius: 999px; color: #fff;
   }
+  .site-header :focus-visible { outline-color: var(--hook); }
 
   .mobile-menu {
-    position: fixed; inset: 0; z-index: 60; background: var(--white);
+    position: fixed; inset: 0; z-index: 60; background: var(--ink); color: #fff;
     display: flex; flex-direction: column; overflow-y: auto;
   }
   .mobile-menu[hidden] { display: none; }
@@ -96,10 +97,10 @@ const nav = [
   .mobile-menu__top .menu-btn { display: grid; }
   .mobile-menu__nav { padding-top: 2rem; display: grid; gap: 2.5rem; align-content: start; }
   .mobile-menu__nav ul { list-style: none; padding: 0; display: grid; }
-  .mobile-menu__nav li { border-bottom: 1px solid var(--line); }
+  .mobile-menu__nav li { border-bottom: 1px solid #2e2e36; }
   .mobile-menu__nav li a {
     display: block; padding: 1rem 0; text-decoration: none;
-    font-weight: 800; font-variation-settings: 'wdth' 118; font-size: 2rem; letter-spacing: -0.02em; color: var(--ink);
+    font-weight: 800; font-variation-settings: 'wdth' 118; font-size: 2rem; letter-spacing: -0.02em; color: #fff;
   }
 
   @media (max-width: 860px) {

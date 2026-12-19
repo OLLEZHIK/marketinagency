@@ -34,5 +34,3 @@ export const work: WorkItem[] = [
   { id: 'dewlin', brand: 'Dewlin', product: 'Barrier-repair face serum', niche: 'Skincare', format: 'Hook set (H1–H3)', seconds: 15, file: 'dewlin_hookset_9x16', scene: 'dewlin-hookset', caption: [] },
 ];
 
-/** Items shown in the hero (the middle one gets preload="metadata"). */
-export const heroItems = [work[2], work[0], work[1]]; // middle (front) phone = Dewlin; it is the one shown on mobile

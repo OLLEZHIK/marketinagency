@@ -1,38 +1,53 @@
 ---
-const items = [
-  { t: 'See it before you pay.', d: 'A free 10-second ad in 48 hours.' },
-  { t: 'On time, or it’s on us.', d: 'If a batch is late, 2 extra ads free.' },
-  { t: 'One person, fast answers.', d: 'Replies within one business day.' },
-  { t: 'No lock-in.', d: 'Cancel with one email.' },
+/*
+ * Proof block. Plimvy has no client logos or reviews yet, so this shows
+ * terms we commit to and can be held to, not invented results.
+ */
+const facts = [
+  { n: '48 h', d: 'From product link to your free test ad.' },
+  { n: '3', d: 'Hooks in every ad, each a different scene.' },
+  { n: '+2', d: 'Free ads if a batch is late.' },
+  { n: '0', d: 'Credits, contracts or seat fees.' },
 ];
 ---
-<section class="section" aria-labelledby="promises-title">
-  <div class="container promises">
-    <div class="promises__main">
-      <h2 id="promises-title">Our promises</h2>
-      <ul class="promises__list">
-        {items.map((i) => <li><strong>{i.t}</strong> {i.d}</li>)}
-      </ul>
+<section class="facts on-dark" aria-labelledby="facts-title">
+  <div class="container">
+    <div class="facts__head">
+      <h2 id="facts-title">What you can count on.</h2>
+      <p>Every ad is directed and checked by a person before you see it.</p>
     </div>
-    <aside class="promises__not" aria-labelledby="not-title">
-      <h3 id="not-title">What we don’t promise</h3>
-      <p>ROAS or “viral”. We promise good creative, on time.</p>
-    </aside>
+    <ul class="facts__list">
+      {facts.map((f) => (
+        <li><strong>{f.n}</strong><span>{f.d}</span></li>
+      ))}
+    </ul>
+    <p class="facts__not">What we don’t promise: ROAS or “viral”. We promise good creative, on time.</p>
   </div>
 </section>
 
 <style>
-  .promises { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
-  .promises__main { display: grid; gap: 2rem; }
-  .promises__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; border-top: 2px solid var(--ink); }
-  .promises__list li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
-  .promises__list strong { display: block; font-weight: 800; font-size: var(--step-1); font-variation-settings: 'wdth' 112; margin-bottom: 0.25rem; }
-  .promises__not { padding: 1.75rem; border: 2px dashed var(--grey); border-radius: var(--r); display: grid; gap: 0.6rem; }
-  .promises__not p { color: var(--grey); }
-  @media (max-width: 900px) {
-    .promises { grid-template-columns: minmax(0, 1fr); }
+  .facts { background: var(--ink); color: #fff; padding-block: var(--section); }
+  .facts h2 { color: #fff; }
+  .facts__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .facts__head p { color: var(--on-dark-dim); font-size: var(--step-1); max-width: 30ch; }
+  .facts__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #2e2e36; }
+  .facts__list li { display: grid; gap: 0.75rem; align-content: start; padding: 1.75rem 1.5rem 1.75rem 0; border-bottom: 1px solid #2e2e36; }
+  .facts__list li + li { padding-left: 1.5rem; border-left: 1px solid #2e2e36; }
+  .facts__list strong {
+    font-weight: 800; font-variation-settings: 'wdth' 125; font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+    line-height: 0.9; letter-spacing: -0.03em; color: var(--hook);
   }
-  @media (max-width: 600px) {
-    .promises__list { grid-template-columns: minmax(0, 1fr); }
+  .facts__list span { color: #e6e6ea; max-width: 22ch; }
+  .facts__not { margin-top: 1.75rem; color: var(--on-dark-dim); font-size: 0.95rem; }
+  @media (max-width: 900px) {
+    .facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts__list li:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 420px) {
+    .facts__list li { padding-right: 0.9rem; }
+    .facts__list li + li { padding-left: 0.9rem; }
+    .facts__list li:nth-child(3) { padding-left: 0; }
+    .facts__list strong { font-size: 2.6rem; }
+    .facts__list span { font-size: 0.92rem; }
   }
 </style>

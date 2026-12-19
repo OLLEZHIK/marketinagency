@@ -1,16 +1,18 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-  /* Palette: white ground, ink text, plum brand, one sharp "hook" yellow. */
+  /* Palette: ink and white carry the page; yellow is the action and the hook;
+     blue is the one colour block. No purple. */
   --white: #ffffff;
-  --ink: #16121b;
-  --plum: #4b1f5e;
-  --plum-deep: #2b1236;
-  --hook: #ffd23f; /* the hook segment / one accent; always with ink text */
-  --grey: #67606c; /* secondary text, AA on white */
-  --line: #e7e3ea;
-  --mist: #f6f4f7; /* quiet panel ground */
-  --on-dark-dim: #c9bfd0; /* secondary text on plum */
+  --ink: #141418;
+  --ink-2: #222229; /* raised surface on ink */
+  --hook: #ffd23f; /* actions and the hook segment; always with ink text */
+  --blue: #2e40e8; /* colour-block sections, accents on white */
+  --blue-deep: #2232c4;
+  --grey: #5f5f68; /* secondary text, AA on white */
+  --line: #e4e4e0;
+  --mist: #f2f2ef; /* quiet panel ground */
+  --on-dark-dim: #b9b9c3; /* secondary text on ink and blue */
 
   --font: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
@@ -70,7 +72,7 @@ h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); font-variation-settings: 'wdth' 108; line-height: 1.2; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
 
-:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 .on-dark :focus-visible { outline-color: var(--hook); }
 
 .skip-link {
@@ -98,7 +100,7 @@ p { text-wrap: pretty; }
 .lead { font-size: var(--step-1); line-height: 1.45; max-width: 36rem; }
 .muted { color: var(--grey); }
 
-/* Buttons: solid plum, square-ish, no pills. */
+/* Buttons: solid ink on light grounds, yellow on dark ones; square-ish, no pills. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 48px; padding: 0.8rem 1.35rem;
@@ -108,8 +110,8 @@ p { text-wrap: pretty; }
   text-decoration: none; cursor: pointer;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
-.btn--primary { background: var(--plum); color: var(--white); }
-.btn--primary:hover { background: var(--plum-deep); }
+.btn--primary { background: var(--ink); color: var(--white); }
+.btn--primary:hover { background: #2c2c34; }
 .btn--hook { background: var(--hook); color: var(--ink); }
 .btn--hook:hover { background: #ffdf6e; }
 .btn--line { border-color: var(--ink); color: var(--ink); background: transparent; }

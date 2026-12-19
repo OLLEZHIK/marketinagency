@@ -1,0 +1,63 @@
+---
+/*
+ * Plimvy vs. the usual alternatives. Qualitative on purpose: no invented
+ * prices or timings for other people's services.
+ */
+const cols = ['Plimvy', 'AI ad generators', 'Freelancers', 'Agencies'];
+const rows: { k: string; v: [string, string, string, string] }[] = [
+  { k: 'Who makes the ad', v: ['Marketers and editors, using AI', 'You, with a tool', 'One person', 'A team'] },
+  { k: 'Your real product', v: ['Checked in every frame', 'Often a lookalike', 'Yes', 'Yes'] },
+  { k: 'Hooks to test', v: ['3 per ad, included', 'You make them', 'Usually extra', 'Usually extra'] },
+  { k: 'How you pay', v: ['Per ad, fixed price', 'Credits', 'Per hour or project', 'Retainer'] },
+  { k: 'Your time', v: ['Send a link', 'You do the work', 'Briefs and reviews', 'Calls and approvals'] },
+];
+---
+<section class="section compare" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="compare-title">Plimvy vs. the alternatives</h2>
+    </div>
+    <table class="cmp">
+      <thead>
+        <tr>
+          <td></td>
+          {cols.map((c, i) => <th scope="col" class:list={{ 'is-us': i === 0 }}>{c}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.k}</th>
+            {r.v.map((v, i) => <td class:list={{ 'is-us': i === 0 }} data-label={cols[i]}>{v}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .compare { background: var(--mist); }
+  .cmp { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 1.05rem 1.25rem; border-bottom: 1px solid var(--line); line-height: 1.35; }
+  .cmp thead th { font-weight: 800; font-variation-settings: 'wdth' 112; font-size: 1.05rem; border-bottom: 2px solid var(--ink); }
+  .cmp tbody th { font-weight: 600; color: var(--grey); width: 18%; padding-left: 0; }
+  .cmp td { color: var(--grey); }
+  .cmp .is-us { background: var(--ink); color: #fff; font-weight: 650; }
+  .cmp thead .is-us { background: var(--hook); color: var(--ink); border-bottom-color: var(--hook); }
+  .cmp tbody tr:last-child .is-us { border-bottom-color: var(--ink); }
+  .cmp tbody .is-us { border-bottom-color: #2e2e36; }
+
+  /* Phones: one card per row, Plimvy first and highlighted, no sideways scrolling. */
+  @media (max-width: 760px) {
+    .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+    .cmp thead { display: none; }
+    .cmp tbody { display: grid; gap: 1rem; }
+    .cmp tr { background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+    .cmp tbody th { width: auto; padding: 0.9rem 1rem 0.5rem; border: 0; color: var(--ink); font-weight: 800; font-variation-settings: 'wdth' 112; }
+    .cmp td { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 1rem; border: 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+    .cmp td::before { content: attr(data-label); color: var(--grey); font-weight: 500; }
+    .cmp td.is-us { background: var(--ink); border-top: 0; }
+    .cmp td.is-us::before { color: var(--hook); font-weight: 700; }
+  }
+</style>

@@ -128,3 +128,14 @@ Cloudflare Email Routing forwards hello@plimvy.com to the owner's Gmail. MX `rou
 - Free-ad form: missing fields get a red border and `aria-invalid`, and the error names them.
 - "Your product, not a lookalike": the photo panel has the phone's 9:16 shape, so both line up; captions are "Your photo" and "The ad".
 - Tap targets: footer links and standalone text links are at least 44px tall on phones.
+
+## Positioning brief, after the competitor review (19 December 2026)
+
+- **Positioning:** "AI-native video ad studio for brands", not a DIY generator. Hero: "Video ads built from your real product." plus one line that people direct and AI produces. E-commerce focus shows through the cases and "Ads are where we start", not the headline.
+- **Palette:** purple dropped. Ink #141418 and white carry the page; hook yellow #FFD23F is every action button on dark grounds and the final CTA band; blue #2E40E8 is the one colour block (hook switcher). Section rhythm: ink hero, mist, blue, white, mist, white, ink facts, white, mist, white, yellow CTA, ink footer. Header is ink with a yellow button.
+- **Hero:** shows all ten video slots as a ribbon that moves on its own (70 s loop). It pauses on hover or keyboard focus; with reduced motion it stops and becomes a normal scrollable row. The second copy of the loop is `inert` and hidden from screen readers.
+- **New "Plimvy vs. the alternatives":** AI ad generators, freelancers, agencies. Qualitative only, with no invented prices or timings for others. On phones each row becomes a card, so nothing scrolls sideways.
+- **Proof block "What you can count on":** we have no client logos or reviews, so instead of a Superside-style logo wall it shows terms we can be held to: 48 h test ad, 3 hooks, +2 ads if late, 0 credits/contracts. "What we don't promise" stays as one line. This replaces the old promises section.
+- **Human role** stated in three places: hero line, the three-step list in "Your product, not a lookalike" (a person directs, AI produces, we check every frame), and the facts block.
+- **Pricing:** "No credits: you pay per ad." One action name everywhere: "free test ad".
+- Favicon and OG image moved to ink + yellow.
