@@ -68,28 +68,28 @@ import { hooks, hookProduct } from '../data/hooks';
 </script>
 
 <style>
-  .hooks { background: var(--blue); color: #fff; padding-block: var(--section); }
-  .hooks h2 { color: #fff; }
+  .hooks { background: var(--block); color: var(--on-block); padding-block: var(--section); }
+  .hooks h2 { color: var(--on-block); }
   .hooks__grid {
     display: grid; grid-template-columns: minmax(0, 1fr) 320px;
     grid-template-areas: 'copy phone' 'tabs phone';
     gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start;
   }
   .hooks__copy { grid-area: copy; display: grid; gap: 1rem; align-self: end; }
-  .hooks__text { font-size: var(--step-1); line-height: 1.45; max-width: 30rem; color: #eef0ff; }
+  .hooks__text { font-size: var(--step-1); line-height: 1.45; max-width: 30rem; color: var(--on-block); }
 
   .hooks__tabs { grid-area: tabs; display: grid; gap: 8px; max-width: 26rem; }
   .hooks__tabs button {
     display: grid; gap: 0.1rem; text-align: left; cursor: pointer;
     min-height: 64px; padding: 0.7rem 1rem; border-radius: 8px;
-    border: 2px solid rgb(255 255 255 / 0.4); background: transparent; color: #fff;
+    border: 2px solid var(--block-line); background: transparent; color: var(--on-block);
     transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
   .hooks__tabs button strong { font-weight: 700; font-size: 1rem; }
-  .hooks__tabs button span { font-size: 0.88rem; color: #d6dbff; }
-  .hooks__tabs button:hover { border-color: #fff; }
-  .hooks__tabs button[aria-selected='true'] { background: var(--hook); border-color: var(--hook); color: var(--ink); }
-  .hooks__tabs button[aria-selected='true'] span { color: #4a3f12; }
+  .hooks__tabs button span { font-size: 0.88rem; color: var(--on-block-dim); }
+  .hooks__tabs button:hover { border-color: var(--on-block); }
+  .hooks__tabs button[aria-selected='true'] { background: var(--hook); border-color: var(--hook); color: var(--on-hook); }
+  .hooks__tabs button[aria-selected='true'] span { color: color-mix(in srgb, var(--on-hook) 90%, var(--hook)); }
 
   .hooks__phone { grid-area: phone; width: 100%; border-color: var(--ink); }
 

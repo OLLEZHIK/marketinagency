@@ -12,7 +12,19 @@
   --grey: #5f5f68; /* secondary text, AA on white */
   --line: #e4e4e0;
   --mist: #f2f2ef; /* quiet panel ground */
-  --on-dark-dim: #b9b9c3; /* secondary text on ink and blue */
+  --on-dark-dim: color-mix(in srgb, #fff 70%, var(--ink)); /* secondary text on ink */
+  --on-dark: color-mix(in srgb, #fff 90%, var(--ink)); /* body text on ink */
+  --line-dark: color-mix(in srgb, var(--ink), #fff 14%); /* hairlines on ink */
+
+  /* Roles the palettes below remap. */
+  --block: var(--blue); /* the colour-block section (hook switcher) */
+  --on-block: #ffffff; /* text on the block */
+  --on-block-dim: color-mix(in srgb, var(--on-block) 92%, var(--block));
+  --block-line: color-mix(in srgb, var(--on-block) 40%, transparent);
+  --on-hook: var(--ink); /* text on the accent */
+  --accent-on-light: var(--blue); /* small accent text and focus on white */
+  --cta-bg: var(--hook); /* final CTA band */
+  --cta-text: var(--ink);
 
   --font: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
@@ -72,7 +84,7 @@ h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); font-variation-settings: 'wdth' 108; line-height: 1.2; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
 
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent-on-light); outline-offset: 3px; border-radius: 4px; }
 .on-dark :focus-visible { outline-color: var(--hook); }
 
 .skip-link {
@@ -111,9 +123,9 @@ p { text-wrap: pretty; }
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
 .btn--primary { background: var(--ink); color: var(--white); }
-.btn--primary:hover { background: #2c2c34; }
-.btn--hook { background: var(--hook); color: var(--ink); }
-.btn--hook:hover { background: #ffdf6e; }
+.btn--primary:hover { background: color-mix(in srgb, var(--ink), #fff 14%); }
+.btn--hook { background: var(--hook); color: var(--on-hook); }
+.btn--hook:hover { background: color-mix(in srgb, var(--hook), #fff 28%); }
 .btn--line { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn--line:hover { background: var(--ink); color: var(--white); }
 .btn--sm { min-height: 40px; padding: 0.5rem 1rem; font-size: 0.95rem; }
@@ -132,3 +144,33 @@ p { text-wrap: pretty; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 .nowrap { white-space: nowrap; }
+
+/* ---------------------------------------------------------------
+   Palette trials. Same layout, colours only. Switch with ?palette=
+   forest | cobalt | espresso | petrol | graphite (or current).
+   --------------------------------------------------------------- */
+html[data-palette='forest'] {
+  --ink: #0e241e; --block: #f4c2d1; --on-block: #0e241e;
+  --hook: #e2f154; --on-hook: #0e241e; --accent-on-light: #0e241e;
+  --cta-bg: #f4c2d1; --cta-text: #0e241e;
+}
+html[data-palette='cobalt'] {
+  --ink: #111827; --block: #1d4ed8; --on-block: #ffffff;
+  --hook: #fde047; --on-hook: #111827; --accent-on-light: #1d4ed8;
+  --cta-bg: #fde047; --cta-text: #111827;
+}
+html[data-palette='espresso'] {
+  --ink: #1e1714; --block: #d95d39; --on-block: #1e1714; --on-block-dim: #1e1714;
+  --hook: #f4c95d; --on-hook: #1e1714; --accent-on-light: #b0441f;
+  --cta-bg: #d95d39; --cta-text: #1e1714;
+}
+html[data-palette='petrol'] {
+  --ink: #0a232a; --block: #a7e8ce; --on-block: #0a232a;
+  --hook: #ff6b35; --on-hook: #0a232a; --accent-on-light: #0e6b56;
+  --cta-bg: #a7e8ce; --cta-text: #0a232a;
+}
+html[data-palette='graphite'] {
+  --ink: #141413; --block: #36412d; --on-block: #ffffff;
+  --hook: #ef4d3e; --on-hook: #141413; --accent-on-light: #c22e22;
+  --cta-bg: #36412d; --cta-text: #ffffff; --cta-btn: #ef4d3e; --cta-btn-text: #141413;
+}

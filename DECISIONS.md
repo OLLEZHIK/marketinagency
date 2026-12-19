@@ -139,3 +139,7 @@ Cloudflare Email Routing forwards hello@plimvy.com to the owner's Gmail. MX `rou
 - **Human role** stated in three places: hero line, the three-step list in "Your product, not a lookalike" (a person directs, AI produces, we check every frame), and the facts block.
 - **Pricing:** "No credits: you pay per ad." One action name everywhere: "free test ad".
 - Favicon and OG image moved to ink + yellow.
+
+## Palette trials (19 December 2026)
+
+Five palettes from the owner's colour study can be tried on the live site without changing the default: open any page with `?palette=forest`, `cobalt`, `espresso`, `petrol` or `graphite` (`current` goes back). A switcher then appears at the bottom of the screen and the choice holds for the browser tab. Only colours change: every colour on the page now comes from a few roles (`--ink` dark ground and text, `--block` colour section, `--hook` accent, `--cta-bg` final band, `--accent-on-light`). In light-block palettes the block and the final band carry dark text, and the accent stays on buttons and small marks. Two values were nudged for readable contrast: graphite's red is #EF4D3E (not #E63B2E), and espresso's hook-tab captions use the full dark colour. Once one is chosen, its values become the defaults and the switcher can be removed.
