@@ -153,3 +153,9 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Standalone links ("See the work", "See all work", 404, thanks, "Or email…", booking) are outline buttons (`btn btn--line`, white on dark sections).
 - Links inside sentences are bold with no underline. Header and footer links change colour on hover.
 - Work filters are bordered 8px tabs; the selected one is filled ink.
+
+## Font trials
+- Type now goes through tokens: `--font`, `--font-display`, `--display-weight`, `--display-track`, `--font-mono`.
+- `?font=1..4` loads `/font-trials/fonts.css` and swaps those tokens (kept for the visit; `?font=0` turns it off). Without the parameter nothing extra loads.
+- 1 Satoshi + JetBrains Mono, 2 Bricolage Grotesque + DM Sans, 3 Clash Display + Inter, 4 General Sans + IBM Plex Mono. Satoshi, Clash Display and General Sans are Fontshare fonts (free for commercial use), self-hosted.
+- The suggested Instrument Serif italic on one or two headline words was left out: accenting a single word is one of the commonest template tells.

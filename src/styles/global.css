@@ -25,6 +25,11 @@
   --cta-text: var(--ink);
 
   --font: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  /* Type roles: font trials (?font=1..4) override only these. */
+  --font-display: var(--font);
+  --display-weight: 800;
+  --display-track: -0.02em;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --step--1: 0.875rem;
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
@@ -69,11 +74,12 @@ a { color: inherit; }
 
 /* Headlines are set wide and heavy, like on-screen ad captions. */
 h1, h2, h3 {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-stretch: 118%;
   font-variation-settings: 'wdth' 118;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--display-track);
   color: var(--ink);
   text-wrap: balance;
 }

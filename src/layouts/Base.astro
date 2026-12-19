@@ -78,6 +78,13 @@ const ld = jsonLd
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
     )}
     <script is:inline>if (/[?&]slots\b/.test(location.search)) document.documentElement.classList.add('show-slots');</script>
+    <script is:inline>
+      // Font trials: ?font=1..4 (kept for the visit), ?font=0 turns it off. Loads trial fonts only when on.
+      (function () { var m = location.search.match(/[?&]font=(\d)/); var f = m ? m[1] : sessionStorage.getItem('font');
+        if (m) sessionStorage.setItem('font', f); if (!f || f === '0') { sessionStorage.removeItem('font'); return; }
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/font-trials/fonts.css'; document.head.appendChild(l);
+        document.documentElement.classList.add('font-' + f); })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

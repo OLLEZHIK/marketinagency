@@ -40,19 +40,19 @@ const files = ['dewlin_c01_H01_9x16.mp4', 'dewlin_c01_H02_9x16.mp4', 'dewlin_c01
   .anat__pin {
     position: absolute; transform: translate(-50%, -50%); z-index: 2;
     width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--hook); color: var(--on-hook); font-weight: 800; font-size: 0.9rem; border: 2px solid var(--ink);
+    background: var(--hook); color: var(--on-hook); font-family: var(--font-display); font-weight: var(--display-weight); font-size: 0.9rem; border: 2px solid var(--ink);
   }
   .anat__parts { padding: 0; list-style: none; counter-reset: p; display: grid; border-top: 2px solid var(--ink); }
   .anat__parts li { counter-increment: p; display: grid; grid-template-columns: 2.25rem 1fr; padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .anat__parts li::before {
     content: counter(p); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--hook); font-weight: 800; font-size: 0.82rem; border: 2px solid var(--ink);
+    display: grid; place-items: center; background: var(--hook); font-family: var(--font-display); font-weight: var(--display-weight); font-size: 0.82rem; border: 2px solid var(--ink);
   }
   .anat__parts strong { font-weight: 700; }
   .anat__parts span { color: var(--grey); }
   .anat__files { display: grid; gap: 1rem; padding: 1.5rem; background: var(--mist); border-radius: var(--r); }
   .anat__files h3 { font-size: 1.05rem; }
-  .files { list-style: none; padding: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.82rem; display: grid; gap: 0.3rem; }
+  .files { list-style: none; padding: 0; font-family: var(--font-mono); font-size: 0.82rem; display: grid; gap: 0.3rem; }
   .files li { padding: 0.35rem 0.6rem; background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere; }
   .anat__files p { font-size: 0.95rem; color: var(--grey); }
   @media (max-width: 1000px) {
