@@ -1,30 +1,30 @@
 ---
 /**
  * The inside of a phone frame: the video if its files exist in
- * public/media (checked at build time), otherwise a placeholder panel.
+ * public/media (checked at build time), otherwise a drawn storyboard frame.
  */
 import { resolveMedia } from '../lib/media';
+import Storyboard, { type Scene } from './art/Storyboard.astro';
 
 interface Props {
   id: string;
   file: string;
-  brand: string;
-  product: string;
-  /** Small line on the placeholder, e.g. "Product hero · 15 s" */
-  meta?: string;
-  tone?: 'plum' | 'ink';
+  scene: Scene;
+  caption?: string[];
   /** First hero video only: preload="metadata". */
   eager?: boolean;
-  /** Accessible description of the video. */
+  /** Accessible description of the ad. */
   label: string;
+  part?: 'hook' | 'body';
   hidden?: boolean;
   attrs?: Record<string, string>;
 }
 
-const { id, file, brand, product, meta, tone = 'plum', eager = false, label, hidden = false, attrs = {} } = Astro.props;
+const { id, file, scene, caption = [], eager = false, label, part, hidden = false, attrs = {} } = Astro.props;
 const media = resolveMedia({ id, file });
+const uid = `${scene}-${Math.random().toString(36).slice(2, 8)}`;
 ---
-<div class={`screen screen--${tone}`} hidden={hidden} {...attrs}>
+<div class="screen" hidden={hidden} {...attrs}>
   {media.src ? (
     <div class="screen__media" data-video-wrap>
       <video
@@ -46,31 +46,30 @@ const media = resolveMedia({ id, file });
       </button>
     </div>
   ) : (
-    <div class="screen__placeholder" role="img" aria-label={`${label}. Video coming soon.`}>
-      <span class="ph__top">{meta ?? 'Spec ad'}</span>
-      <span class="ph__brand">{brand}</span>
-      <span class="ph__product">{product}</span>
-      <span class="ph__bottom">
-        <span class="ph__parts" aria-hidden="true"><i>Hook</i><i>Body</i><i>CTA</i></span>
-        <span class="ph__soon">Video coming soon</span>
-      </span>
+    <div class="screen__board" role="img" aria-label={`${label}. Storyboard frame; video coming soon.`}>
+      <Storyboard scene={scene} caption={caption} uid={uid} part={part} />
+      <span class="screen__tag" aria-hidden="true">Storyboard</span>
     </div>
   )}
 </div>
 
 <style>
-  .screen { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; container-type: inline-size; }
+  .screen { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--mist); }
   .screen[hidden] { display: none; }
-  .screen--plum { background: var(--plum); }
-  .screen--ink { background: var(--ink); }
-  .screen__media, .screen__media video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .screen__media, .screen__media video, .screen__board { position: absolute; inset: 0; width: 100%; height: 100%; }
   .screen__media video { object-fit: cover; cursor: pointer; }
+  .screen__tag {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 0.72rem; font-weight: 600; line-height: 1;
+    padding: 5px 7px; border-radius: 4px;
+    background: rgb(22 18 27 / 0.72); color: #fff;
+  }
 
   .screen__sound {
-    position: absolute; right: 12px; bottom: 12px;
-    width: 40px; height: 40px; border-radius: 999px; border: 0;
+    position: absolute; right: 12px; bottom: 22px;
+    width: 40px; height: 40px; border-radius: 50%; border: 0;
     display: grid; place-items: center;
-    background: rgb(23 19 26 / 0.72); color: var(--paper); cursor: pointer;
+    background: rgb(22 18 27 / 0.72); color: #fff; cursor: pointer;
   }
   .screen__sound .i-sound { display: none; }
   .screen__sound[aria-pressed='true'] .i-sound { display: block; }
@@ -78,28 +77,8 @@ const media = resolveMedia({ id, file });
 
   .screen__play {
     position: absolute; inset: 0; margin: auto; width: 68px; height: 68px;
-    border-radius: 999px; border: 0; display: grid; place-items: center;
-    background: var(--paper); color: var(--ink); cursor: pointer;
+    border-radius: 50%; border: 0; display: grid; place-items: center;
+    background: #fff; color: var(--ink); cursor: pointer;
   }
   .screen__play[hidden] { display: none; }
-
-  .screen__placeholder {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    padding: 9% 9% 8%; color: var(--paper);
-  }
-  .ph__top { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-dim); }
-  .ph__brand {
-    margin-top: auto;
-    font-family: var(--font-head); font-weight: 800; letter-spacing: -0.04em; line-height: 0.9;
-    font-size: 17cqi;
-  }
-  .ph__product { margin-top: 0.5rem; font-size: max(0.8rem, 4.6cqi); line-height: 1.3; color: var(--paper-dim); max-width: 18ch; }
-  .ph__bottom { margin-top: auto; display: grid; gap: 0.6rem; }
-  .ph__parts { display: grid; grid-template-columns: 2fr 5fr 2fr; gap: 3px; }
-  .ph__parts i {
-    font-style: normal; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    padding-top: 6px; border-top: 2px solid var(--paper-dim); color: var(--paper-dim);
-  }
-  .ph__parts i:first-child { border-color: var(--coral); color: var(--paper); }
-  .ph__soon { font-size: 0.72rem; color: var(--paper-dim); }
 </style>

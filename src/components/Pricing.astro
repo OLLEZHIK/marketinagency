@@ -15,7 +15,7 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
             {p.featured && <span class="plan__badge">Most popular</span>}
           </div>
           <p class="plan__price"><span class="plan__amount">{p.price}</span> <span class="plan__period">{p.period}</span></p>
-          <p class="plan__perad"><strong>{p.ads}</strong> · {p.perAd} per ad</p>
+          <p class="plan__perad"><strong>{p.ads}</strong>, {p.perAd} per ad</p>
           <dl class="plan__rows">
             <div><dt>Hooks</dt><dd>{p.hooks}</dd></div>
             <div><dt>Formats</dt><dd>{p.formats}</dd></div>
@@ -23,7 +23,7 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
             <div><dt>Extras</dt><dd>{p.extras ?? '—'}</dd></div>
           </dl>
           <div class="plan__cta">
-            <a class={`btn ${p.featured ? 'btn--primary' : 'btn--ghost'}`} href={FREE_AD_PATH}>Start with a free ad</a>
+            <a class={`btn ${p.featured ? 'btn--hook' : 'btn--primary'}`} href={FREE_AD_PATH}>Start with a free ad</a>
             {BOOKING_URL && <a class="text-link plan__call" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>}
           </div>
         </li>
@@ -36,29 +36,40 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
 </section>
 
 <style>
-  .plans { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
-  .plan {
-    display: flex; flex-direction: column; gap: 1rem;
-    padding: clamp(1.5rem, 2.5vw, 2rem); border: 1.5px solid var(--line); border-radius: 22px;
+  .plans {
+    list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 2px solid var(--ink); border-radius: var(--r); overflow: hidden;
   }
-  .plan--featured { background: var(--plum); color: var(--paper); border-color: var(--plum); }
-  .plan--featured h3 { color: var(--paper); }
-  .plan__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2rem; }
+  .plan { display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.4rem, 2.5vw, 2rem); position: relative; }
+  .plan + .plan { border-left: 2px solid var(--ink); }
+  .plan--featured { background: var(--plum); color: #fff; padding-top: calc(clamp(1.4rem, 2.5vw, 2rem) + 1.9rem); }
+  .plan--featured h3 { color: #fff; }
+  .plan__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .plan h3 { font-size: var(--step-2); }
-  .plan__badge { background: var(--coral); color: var(--ink); font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 999px; }
+  .plan__badge {
+    position: absolute; top: 0; left: 0; right: 0; padding: 0.45rem clamp(1.4rem, 2.5vw, 2rem);
+    background: var(--hook); color: var(--ink); font-size: 0.85rem; font-weight: 700;
+  }
+  .plan:not(.plan--featured) { padding-top: calc(clamp(1.4rem, 2.5vw, 2rem) + 1.9rem); }
   .plan__price { display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; }
-  .plan__amount { font-family: var(--font-head); font-weight: 800; font-size: clamp(2.4rem, 2rem + 1.6vw, 3.4rem); letter-spacing: -0.04em; line-height: 1; }
-  .plan__period { color: var(--muted); font-weight: 500; }
-  .plan--featured .plan__period, .plan--featured .plan__rows dt { color: var(--paper-dim); }
+  .plan__amount { font-weight: 800; font-variation-settings: 'wdth' 118; font-size: clamp(2.4rem, 2rem + 1.8vw, 3.6rem); letter-spacing: -0.03em; line-height: 1; }
+  .plan__period { color: var(--grey); font-weight: 550; }
+  .plan--featured .plan__period, .plan--featured .plan__rows dt { color: var(--on-dark-dim); }
   .plan__perad { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-  .plan--featured .plan__perad, .plan--featured .plan__rows div { border-color: rgb(245 241 234 / 0.22); }
+  .plan--featured .plan__perad, .plan--featured .plan__rows div { border-color: rgb(255 255 255 / 0.22); }
   .plan__rows { display: grid; }
-  .plan__rows div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
-  .plan__rows dt { color: var(--muted); }
+  .plan__rows div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .plan__rows dt { color: var(--grey); }
   .plan__rows dd { margin: 0; }
   .plan__cta { margin-top: auto; padding-top: 1rem; display: grid; gap: 0.9rem; justify-items: start; }
-  .plan--featured .btn--ghost { border-color: var(--paper); color: var(--paper); }
+  .plan--featured .btn--line { border-color: #fff; color: #fff; }
+  .plan--featured .btn--line:hover { background: #fff; color: var(--plum); }
+  .plan--featured .text-link { color: #fff; }
   .plan__call { font-size: 0.95rem; }
-  .plans__note { margin-top: 2rem; max-width: 60ch; }
-  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 520px; } }
+  .plans__note { margin-top: 1.5rem; max-width: 60ch; }
+  @media (max-width: 900px) {
+    .plans { grid-template-columns: minmax(0, 1fr); max-width: 540px; }
+    .plan + .plan { border-left: 0; border-top: 2px solid var(--ink); }
+    .plan:not(.plan--featured) { padding-top: clamp(1.4rem, 2.5vw, 2rem); }
+  }
 </style>

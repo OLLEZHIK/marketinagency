@@ -37,10 +37,9 @@ const next = [
   description="Send a product link and get a free 10-second AI video ad of your real product within 48 hours. No payment, no card, no call needed."
 >
   <section class="section free">
-    <div class="container grid-12 free__grid">
+    <div class="container free__grid">
       <div class="free__main">
-        <p class="eyebrow">Free, no strings</p>
-        <h1>Get a free 10-second ad</h1>
+                <h1>Get a free <span class="nowrap">10-second</span> ad</h1>
         <p class="lead">We’ll make a short ad of your real product within 48 hours (business days). No payment, no card, no call needed.</p>
 
         {embedSrc ? (
@@ -83,15 +82,15 @@ const next = [
 
 <style>
   .free { padding-top: clamp(2.5rem, 6vw, 5rem); }
-  .free__grid { row-gap: 3.5rem; }
+  .free__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem clamp(1rem, 2.4vw, 2rem); }
   .free__main { grid-column: 1 / span 7; display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
   .free__form { width: 100%; }
   .free__form iframe { width: 100%; border: 0; min-height: 520px; }
-  .free__next { grid-column: 9 / span 4; align-self: start; padding: 2rem; border: 1.5px solid var(--line); border-radius: 22px; }
+  .free__next { grid-column: 9 / span 4; align-self: start; padding: 2rem; background: var(--mist); border-radius: var(--r); }
   .free__next h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
   .free__next ol { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
   .free__next li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.75rem; }
-  .free__n { font-family: var(--font-head); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--plum); }
+  .free__n { font-weight: 800; font-variation-settings: 'wdth' 118; font-size: 1.6rem; line-height: 1; color: var(--plum); }
   .free__next p { font-size: 0.95rem; margin-top: 0.2rem; }
   @media (max-width: 1000px) {
     .free__main, .free__next { grid-column: 1 / -1; }

@@ -1,15 +1,15 @@
 ---
 import { FREE_AD_PATH } from '../config';
 ---
-<section class="cta" aria-labelledby="cta-title">
+<section class="cta on-dark" aria-labelledby="cta-title">
   <div class="container cta__inner">
-    <h2 id="cta-title">Send a product link. Get a free 10-second ad in 48 hours.</h2>
-    <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get my free ad</a>
+    <h2 id="cta-title">Send a product link. Get a free <span class="nowrap">10-second</span> ad in 48 hours.</h2>
+    <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get my free ad</a>
   </div>
 </section>
 
 <style>
-  .cta { background: var(--plum); color: var(--paper); padding-block: clamp(4rem, 8vw, 7rem); }
+  .cta { background: var(--plum); color: #fff; padding-block: clamp(3.5rem, 7vw, 6rem); }
   .cta__inner { display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: end; justify-content: space-between; }
-  .cta h2 { color: var(--paper); font-size: var(--step-3); max-width: 20ch; }
+  .cta h2 { color: #fff; font-size: var(--step-3); max-width: 20ch; }
 </style>

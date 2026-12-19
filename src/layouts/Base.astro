@@ -57,7 +57,7 @@ const ld = jsonLd
     <meta name="description" content={description} />
     {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#F5F1EA" />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={BRAND} />
@@ -73,7 +73,6 @@ const ld = jsonLd
     <meta name="twitter:image" content={ogImage} />
 
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
-    <script is:inline>document.documentElement.classList.add('js');</script>
     {CF_ANALYTICS_TOKEN && (
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
     )}
@@ -87,15 +86,6 @@ const ld = jsonLd
     <Footer />
     <script>
       import '../lib/video';
-      // Subtle enter animation
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((es) => {
-          for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        }, { rootMargin: '0px 0px -8% 0px' });
-        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-      } else {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
-      }
     </script>
   </body>
 </html>

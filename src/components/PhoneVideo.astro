@@ -1,18 +1,20 @@
 ---
 import PhoneScreen from './PhoneScreen.astro';
+import type { Scene } from './art/Storyboard.astro';
 
 interface Props {
   id: string;
   file: string;
   brand: string;
   product: string;
+  scene: Scene;
+  caption?: string[];
   meta?: string;
-  tone?: 'plum' | 'ink';
   eager?: boolean;
   class?: string;
 }
-const { class: cls = '', ...rest } = Astro.props;
-const label = `${rest.brand}, ${rest.product}${rest.meta ? ` — ${rest.meta}` : ''}`;
+const { class: cls = '', brand, product, meta, ...rest } = Astro.props;
+const label = `${brand} ad for ${product.toLowerCase()}${meta ? `, ${meta}` : ''}`;
 ---
 <div class={`phone ${cls}`}>
   <PhoneScreen {...rest} label={label} />
@@ -23,8 +25,8 @@ const label = `${rest.brand}, ${rest.product}${rest.meta ? ` — ${rest.meta}` :
     position: relative;
     aspect-ratio: 9 / 16;
     width: 100%;
-    border-radius: var(--radius-phone);
-    border: 1.5px solid var(--ink);
+    border-radius: var(--r-phone);
+    border: 5px solid var(--ink);
     background: var(--ink);
     overflow: hidden;
     isolation: isolate;

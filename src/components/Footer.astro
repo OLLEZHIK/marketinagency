@@ -2,23 +2,30 @@
 import { BRAND, CONTACT_EMAIL, FREE_AD_PATH, companyLine } from '../config';
 const year = new Date().getFullYear();
 const legal = companyLine();
+const cols = [
+  { h: 'Studio', links: [['Work', '/work'], ['How it works', '/#how'], ['Pricing', '/#pricing'], ['Free ad', FREE_AD_PATH]] },
+  { h: 'Legal', links: [['Terms', '/terms'], ['Privacy', '/privacy']] },
+];
 ---
 <footer class="site-footer">
-  <div class="container grid-12">
+  <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a href="/" class="wordmark">plimvy</a>
-      <p>An AI video studio. Video ads for e-commerce brands first; explainers, tutorials and AI characters next.</p>
-      <a class="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <p>AI video studio. Video ads for e-commerce brands first; explainers, tutorials and AI characters next.</p>
     </div>
-    <nav class="site-footer__nav" aria-label="Footer">
+    {cols.map((c) => (
+      <nav class="site-footer__col" aria-label={c.h}>
+        <h2>{c.h}</h2>
+        <ul>{c.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      </nav>
+    ))}
+    <div class="site-footer__col">
+      <h2>Contact</h2>
       <ul>
-        <li><a href="/work">Work</a></li>
-        <li><a href="/#pricing">Pricing</a></li>
-        <li><a href={FREE_AD_PATH}>Free ad</a></li>
-        <li><a href="/terms">Terms</a></li>
-        <li><a href="/privacy">Privacy</a></li>
+        <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        <li class="muted">Replies within one business day</li>
       </ul>
-    </nav>
+    </div>
     <div class="site-footer__legal">
       <p>© {year} {BRAND}</p>
       {legal && <p>{legal}</p>}
@@ -27,17 +34,20 @@ const legal = companyLine();
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--line); padding-block: 3.5rem 2.5rem; font-size: 0.95rem; }
-  .site-footer .grid-12 { row-gap: 2rem; }
-  .site-footer__brand { grid-column: span 6; display: grid; gap: 0.75rem; justify-items: start; }
-  .site-footer__brand p { color: var(--muted); max-width: 40ch; }
-  .wordmark { font-family: var(--font-head); font-weight: 800; font-size: 1.9rem; letter-spacing: -0.05em; color: var(--plum); text-decoration: none; line-height: 1; }
-  .site-footer__nav { grid-column: 8 / span 5; }
-  .site-footer__nav ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; }
-  .site-footer__nav a { text-decoration: none; font-weight: 500; }
-  .site-footer__nav a:hover { text-decoration: underline; text-decoration-color: var(--coral); }
-  .site-footer__legal { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-size: 0.88rem; }
-  @media (max-width: 760px) {
-    .site-footer__brand, .site-footer__nav { grid-column: 1 / -1; }
+  .site-footer { background: var(--ink); color: #fff; padding-block: 3.5rem 2rem; font-size: 0.95rem; }
+  .site-footer__grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 2.5rem 2rem; }
+  .site-footer__brand { display: grid; gap: 0.9rem; align-content: start; }
+  .site-footer__brand p { color: #b9b1bf; max-width: 36ch; }
+  .wordmark { font-weight: 800; font-variation-settings: 'wdth' 125; font-size: 1.9rem; letter-spacing: -0.04em; color: #fff; text-decoration: none; line-height: 1; }
+  .site-footer__col h2 { font-size: 0.95rem; font-variation-settings: 'wdth' 100; font-weight: 700; color: #fff; margin-bottom: 0.9rem; letter-spacing: 0; }
+  .site-footer__col ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .site-footer__col a { color: #e3dde7; text-decoration: none; }
+  .site-footer__col a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--hook); }
+  .site-footer .muted { color: #b9b1bf; }
+  .site-footer__legal { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid #3a3340; color: #b9b1bf; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-size: 0.88rem; }
+  .site-footer :focus-visible { outline-color: var(--hook); }
+  @media (max-width: 800px) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer__brand { grid-column: 1 / -1; }
   }
 </style>

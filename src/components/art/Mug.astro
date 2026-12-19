@@ -1,0 +1,18 @@
+---
+/** A latte in a white mug, side view. Origin at the mug base centre; ~150 wide. */
+interface Props { x?: number; y?: number; s?: number; uid: string }
+const { x = 0, y = 0, s = 1, uid } = Astro.props;
+---
+<g transform={`translate(${x} ${y}) scale(${s})`}>
+  <defs><clipPath id={`mc-${uid}`}><path d="M-75 -150 h150 l-12 140 q-2 10 -12 10 h-102 q-10 0 -12 -10z" /></clipPath></defs>
+  <ellipse cx="8" cy="4" rx="92" ry="12" fill="#000" opacity="0.25" />
+  <path d="M70 -120 q48 0 46 40 q-2 38 -52 38" stroke="#efe9e3" stroke-width="14" fill="none" />
+  <path d="M-75 -150 h150 l-12 140 q-2 10 -12 10 h-102 q-10 0 -12 -10z" fill="#f6f2ee" />
+  <g clip-path={`url(#mc-${uid})`}>
+    <rect x="25" y="-160" width="60" height="170" fill="#ddd4cc" />
+    <rect x="-62" y="-140" width="10" height="120" rx="5" fill="#ffffff" />
+  </g>
+  <ellipse cx="0" cy="-150" rx="75" ry="14" fill="#e9d6c1" />
+  <path d="M-40 -152 q20 -10 40 0 q20 10 38 -2" stroke="#fffaf3" stroke-width="5" fill="none" stroke-linecap="round" />
+  <path d="M-24 -146 q14 -6 26 0" stroke="#c9a789" stroke-width="3" fill="none" stroke-linecap="round" />
+</g>

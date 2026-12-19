@@ -17,7 +17,7 @@ const filters = ['All', ...NICHES];
     <div class="work__head">
       <div class="work__titles">
         <H id="work-title">Recent work</H>
-        <p class="muted work__note">Spec ads — concepts we made for brands we invented, to show what we’d make for yours.</p>
+        <p class="muted work__note">Spec ads: concepts we made for brands we invented, to show what we’d make for yours. Frames are storyboards until the videos go up.</p>
       </div>
       <div class="work__filters" role="group" aria-label="Filter by category">
         {filters.map((f, i) => (
@@ -28,18 +28,18 @@ const filters = ['All', ...NICHES];
     <ul class="work__grid">
       {items.map((w) => (
         <li class="work__item" data-niche={w.niche}>
-          <PhoneVideo id={w.id} file={w.file} brand={w.brand} product={w.product} meta={`${w.format} · ${w.seconds} s`} tone={w.tone} />
+          <PhoneVideo id={w.id} file={w.file} brand={w.brand} product={w.product} scene={w.scene} caption={w.caption} meta={`${w.format}, ${w.seconds} s`} />
           <div class="work__caption">
-            <p class="work__brand">{w.brand} <span class="muted">· {w.niche}</span></p>
+            <p class="work__brand">{w.brand}</p>
             <p class="work__product">{w.product}</p>
-            <p class="work__format">{w.format} · {w.seconds} s</p>
+            <p class="work__format">{w.format}, {w.seconds} s</p>
           </div>
         </li>
       ))}
     </ul>
     <p class="work__empty muted" hidden data-work-empty>Nothing here yet.</p>
     {limit && (
-      <p class="work__more"><a class="text-link" href="/work">See all work →</a></p>
+      <p class="work__more"><a class="text-link" href="/work">See all work</a></p>
     )}
   </div>
 </section>
@@ -69,34 +69,33 @@ const filters = ['All', ...NICHES];
   .work__titles { display: grid; gap: 0.75rem; max-width: 40rem; }
   .work__titles :is(h1, h2) { font-size: var(--step-3); }
   .work__note { font-size: 0.98rem; }
-  .work__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .work__filters { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   .chip {
-    min-height: 40px; padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer;
-    border: 1.5px solid var(--line); background: transparent; font-weight: 500; font-size: 0.95rem;
+    min-height: 44px; padding: 0.5rem 0; cursor: pointer; background: none; border: 0;
+    border-bottom: 3px solid transparent; font-weight: 600; font-size: 1rem; color: var(--grey);
   }
-  .chip:hover { border-color: var(--ink); }
-  .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip:hover { color: var(--ink); }
+  .chip[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--hook); }
 
   .work__grid {
     list-style: none; padding: 0;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3rem) clamp(1rem, 2.4vw, 2rem);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: space-between; gap: clamp(2rem, 3vw, 3rem) clamp(1rem, 2.4vw, 2rem);
   }
   .work__item[hidden] { display: none; }
-  .work__item :global(.phone) { max-width: 330px; }
-  .work__caption { padding-top: 1rem; display: grid; gap: 0.1rem; }
-  .work__brand { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--plum); letter-spacing: -0.02em; }
-  .work__brand .muted { font-family: var(--font-body); font-weight: 500; font-size: 0.9rem; letter-spacing: 0; }
+  .work__item :global(.phone) { max-width: 320px; }
+  .work__caption { padding-top: 1rem; display: grid; gap: 0.15rem; }
+  .work__brand { font-weight: 800; font-size: 1.2rem; font-variation-settings: 'wdth' 118; }
   .work__product { font-size: 0.95rem; }
-  .work__format { font-size: 0.88rem; color: var(--muted); }
+  .work__format { font-size: 0.88rem; color: var(--grey); }
   .work__more { margin-top: 2.5rem; }
 
-  @media (max-width: 1000px) { .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) { .work__grid { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: start; } }
   @media (max-width: 640px) {
     .work__grid {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem;
       margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-bottom: 1rem;
       scroll-padding-inline: var(--gutter);
     }
-    .work__item { flex: 0 0 72vw; max-width: 300px; scroll-snap-align: start; }
+    .work__item { flex: 0 0 68vw; max-width: 280px; scroll-snap-align: start; }
   }
 </style>

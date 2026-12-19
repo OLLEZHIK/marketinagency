@@ -20,16 +20,16 @@ Choices inside the drafts that the owner should confirm:
 
 - **Astro 7.5 (latest stable at build time), static output, plain CSS with variables** (not Tailwind). Component-scoped `<style>` plus one `global.css`. Fewer moving parts, no build plugin.
 - `build.format: 'file'` → `/work.html` etc., served at `/work` by Workers' `html_handling: auto-trailing-slash`. Canonicals and sitemap use URLs without trailing slashes.
-- Fonts: `@fontsource` **latin subset only**, Bricolage 600/700/800 and Instrument Sans 400/500/600. Keeps the font payload small.
+- Font: one family, Archivo variable (weight + width axes, latin subset) via `@fontsource-variable/archivo`. See "Redesign" below.
 - `public/.assetsignore` keeps `.gitkeep` files out of the deploy.
 
 ## Media and placeholders
 
-- Build-time check (`src/lib/media.ts`): a video is used only if **both** the `.mp4` and the `.jpg` poster exist (the brief requires a poster on every video). Otherwise a typographic placeholder (brand, product, format, a hook/body/CTA bar, "Video coming soon").
+- Build-time check (`src/lib/media.ts`): a video is used only if **both** the `.mp4` and the `.jpg` poster exist (the brief requires a poster on every video). Otherwise a drawn storyboard frame of the product with its caption, marked "Storyboard" (see "Redesign").
 - With a remote `MEDIA_BASE_URL` the build can't check files, so `MEDIA_REMOTE_AVAILABLE` (default `'all'`) decides.
 - File slugs beyond the examples in the brief: `chewdy_problem-solution_9x16`, `dewlin_presenter_9x16`, `chewdy_presenter_9x16`, `whiskit_hero_9x16`, `whiskit_mascot_9x16`, and `dewlin_hookset_9x16` for the "Hook set" card. Full list in README.
 - Portfolio has 7 items (Dewlin 3, Chewdy 2, Whiskit 2). Home shows the first 6 (2 per brand); `/work` adds the Dewlin hook-set card.
-- Hero: 3 phones; the front/middle one is Dewlin hero, and it is the single phone on mobile and the only video with `preload="metadata"`.
+- Hero: 3 phones; the middle one is Dewlin hero and the only video with `preload="metadata"`. On mobile all three sit in a row.
 - Hook switcher: three stacked tab panels inside one phone frame (ARIA tabs, arrow/Home/End keys). Switching pauses the others and restarts the chosen one from 0 — same effect as swapping `src`, and simpler with placeholders.
 - Video behaviour: autoplay muted when ≥ 40% in view, pause out of view. Click the video or the speaker button to unmute (unmuting one mutes the rest). With `prefers-reduced-motion: reduce`, nothing autoplays; a play button sits on the poster. If the browser blocks autoplay (e.g. low-power mode), the play button shows too.
 - No-JS: videos show their poster and don't play. Acceptable for v1.
@@ -38,7 +38,6 @@ Choices inside the drafts that the owner should confirm:
 
 - §4.7 "Files named by concept, hook and format" got a short second line ("Ready to upload, easy to read in Ads Manager") to match the two-line style of the list.
 - §4.10: the four services each got one plain line of description. "AI brand characters" links to `/work` once `whiskit_mascot_9x16` exists; all show "Coming soon" until then.
-- "What's wrong with most AI ads": the problem names are struck through in coral — a small typographic device instead of icons.
 - The free-ad mailto fallback prefills subject "Free 10-second ad" and a body with the same fields as the Tally form.
 - Nav links point to `/#work`, `/#how`, `/#pricing`, `/#faq` so they also work from other pages. Footer "Work" goes to `/work`.
 - Copy uses typographic apostrophes and quotes.
@@ -46,9 +45,9 @@ Choices inside the drafts that the owner should confirm:
 
 ## Colour / accessibility
 
-- Coral buttons use **ink** text (ink on coral ≈ 6.6:1). Paper on coral would fail AA, so coral is never used for text on paper.
-- `--paper-dim #BDB4C0` added for secondary text on ink and plum backgrounds (AA on both).
-- Focus ring: 3 px coral outline on every interactive element.
+- Hook yellow (#FFD23F) always carries **ink** text; it is never text on white.
+- `--on-dark-dim #C9BFD0` for secondary text on ink and plum backgrounds (AA on both).
+- Focus ring: 3 px plum outline, yellow on dark sections.
 
 ## SEO / analytics
 
@@ -94,3 +93,22 @@ Re-run after real videos are added and after the first production deploy (PageSp
 - The zone's "Always Use HTTPS" setting is off, so the Worker redirects `http://` → `https://` itself, in the same hop as www → apex.
 - Live check: all pages 200, unknown paths 404 with the custom page, `www` → apex 301, `GET /api/free-ad` 405, cross-origin POST 403. A real form submission from the live site was saved to D1, then deleted.
 - The domain has **no MX/SPF/DKIM/DMARC** records yet, so `hello@plimvy.com` can't receive mail. Needs setting up (e.g. Cloudflare Email Routing → forward to the owner's inbox).
+
+## Redesign (19 December 2026)
+
+The first version read as generated: cream background, Bricolage + plum/coral, caps eyebrows, a two-colour headline, 01/02/03 markers, pills, empty phone placeholders. A landing-page review and an anti-slop pass led to a rebuild:
+
+- **Palette:** white, ink #16121B, plum #4B1F5E (brand, primary buttons), plum-deep #2B1236 (hook band), one accent, hook yellow #FFD23F, used only for the "hook" idea: the selected hook, progress bars, pins, link underlines, the button on plum. Grey #67606C, line #E7E3EA, mist #F6F4F7.
+- **Type:** Archivo only. Headings at width 118, weight 800, one colour; body at normal width. No caps labels, no middle-dot meta, no arrows in links.
+- **Shape:** 8 px radius on buttons and panels, 26 px on phone frames, nothing pill-shaped. No reveal-on-scroll animation; motion is only the videos.
+- **Product visible before videos exist:** every phone shows an SVG storyboard frame of the spec product (serum, chew toy, frother, mug) with its real caption and a hook/body/CTA progress bar, tagged "Storyboard". When an mp4 + poster is added it replaces the frame automatically.
+- **New sections:** "Your product, not a lookalike" (packshot to ad frame), "What's in every ad" (an annotated frame plus the delivery folder's file names). "Problems" and "Included" were folded into these; "Slow and vague" moved into the promises' "What we don't promise" box.
+- **Hook switcher:** a timeline (3 hooks, one shared body and CTA) drives the phone; Meta's look-alike rule is noted under it.
+- **Pricing:** one bordered table, the popular plan in plum with a yellow strip.
+- **Mobile:** the three hero frames sit in a row on the first screen, so the product shows without scrolling.
+- `public/og.png` regenerated in the new style (`npm run og`).
+- Lighthouse after the redesign (local, mobile): / 97/100/100/100, /work and /free-ad 100 across.
+
+## Email (19 December 2026)
+
+Cloudflare Email Routing forwards hello@plimvy.com to the owner's Gmail. MX `route1-3.mx.cloudflare.net` and SPF `include:_spf.mx.cloudflare.net` are in place; nothing else was changed in DNS.
