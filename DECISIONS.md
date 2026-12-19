@@ -143,3 +143,7 @@ Cloudflare Email Routing forwards hello@plimvy.com to the owner's Gmail. MX `rou
 ## Palette trials (19 December 2026)
 
 Five palettes from the owner's colour study can be tried on the live site without changing the default: open any page with `?palette=forest`, `cobalt`, `espresso`, `petrol` or `graphite` (`current` goes back). A switcher then appears at the bottom of the screen and the choice holds for the browser tab. Only colours change: every colour on the page now comes from a few roles (`--ink` dark ground and text, `--block` colour section, `--hook` accent, `--cta-bg` final band, `--accent-on-light`). In light-block palettes the block and the final band carry dark text, and the accent stays on buttons and small marks. Two values were nudged for readable contrast: graphite's red is #EF4D3E (not #E63B2E), and espresso's hook-tab captions use the full dark colour. Once one is chosen, its values become the defaults and the switcher can be removed.
+
+## Palette chosen: forest and pink (19 December 2026)
+
+The owner picked "forest and pink". It is now the default and the trial switcher is gone: ink #0E241E (dark grounds and text), pink #F4C2D1 (hook block and final CTA band, dark text), lime #E2F154 (buttons, hook bars, pins, small marks only). Small accent text and focus rings on white use the forest colour. Favicon, OG image and the storyboard progress bars follow.

@@ -1,14 +1,12 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-  /* Palette: ink and white carry the page; yellow is the action and the hook;
-     blue is the one colour block. No purple. */
+  /* Palette "forest and pink": deep forest carries the dark grounds and the text,
+     pink is the colour block and the final band, lime is only for buttons and small marks. */
   --white: #ffffff;
-  --ink: #141418;
-  --ink-2: #222229; /* raised surface on ink */
-  --hook: #ffd23f; /* actions and the hook segment; always with ink text */
-  --blue: #2e40e8; /* colour-block sections, accents on white */
-  --blue-deep: #2232c4;
+  --ink: #0e241e;
+  --hook: #e2f154; /* lime accent: actions and the hook segment; always with ink text */
+  --pink: #f4c2d1;
   --grey: #5f5f68; /* secondary text, AA on white */
   --line: #e4e4e0;
   --mist: #f2f2ef; /* quiet panel ground */
@@ -16,14 +14,14 @@
   --on-dark: color-mix(in srgb, #fff 90%, var(--ink)); /* body text on ink */
   --line-dark: color-mix(in srgb, var(--ink), #fff 14%); /* hairlines on ink */
 
-  /* Roles the palettes below remap. */
-  --block: var(--blue); /* the colour-block section (hook switcher) */
-  --on-block: #ffffff; /* text on the block */
+  /* Colour roles: change the palette here, components only use these. */
+  --block: var(--pink); /* the colour-block section (hook switcher) */
+  --on-block: var(--ink); /* text on the block */
   --on-block-dim: color-mix(in srgb, var(--on-block) 92%, var(--block));
   --block-line: color-mix(in srgb, var(--on-block) 40%, transparent);
   --on-hook: var(--ink); /* text on the accent */
-  --accent-on-light: var(--blue); /* small accent text and focus on white */
-  --cta-bg: var(--hook); /* final CTA band */
+  --accent-on-light: var(--ink); /* small accent text and focus on white */
+  --cta-bg: var(--pink); /* final CTA band */
   --cta-text: var(--ink);
 
   --font: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
@@ -144,33 +142,3 @@ p { text-wrap: pretty; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 .nowrap { white-space: nowrap; }
-
-/* ---------------------------------------------------------------
-   Palette trials. Same layout, colours only. Switch with ?palette=
-   forest | cobalt | espresso | petrol | graphite (or current).
-   --------------------------------------------------------------- */
-html[data-palette='forest'] {
-  --ink: #0e241e; --block: #f4c2d1; --on-block: #0e241e;
-  --hook: #e2f154; --on-hook: #0e241e; --accent-on-light: #0e241e;
-  --cta-bg: #f4c2d1; --cta-text: #0e241e;
-}
-html[data-palette='cobalt'] {
-  --ink: #111827; --block: #1d4ed8; --on-block: #ffffff;
-  --hook: #fde047; --on-hook: #111827; --accent-on-light: #1d4ed8;
-  --cta-bg: #fde047; --cta-text: #111827;
-}
-html[data-palette='espresso'] {
-  --ink: #1e1714; --block: #d95d39; --on-block: #1e1714; --on-block-dim: #1e1714;
-  --hook: #f4c95d; --on-hook: #1e1714; --accent-on-light: #b0441f;
-  --cta-bg: #d95d39; --cta-text: #1e1714;
-}
-html[data-palette='petrol'] {
-  --ink: #0a232a; --block: #a7e8ce; --on-block: #0a232a;
-  --hook: #ff6b35; --on-hook: #0a232a; --accent-on-light: #0e6b56;
-  --cta-bg: #a7e8ce; --cta-text: #0a232a;
-}
-html[data-palette='graphite'] {
-  --ink: #141413; --block: #36412d; --on-block: #ffffff;
-  --hook: #ef4d3e; --on-hook: #141413; --accent-on-light: #c22e22;
-  --cta-bg: #36412d; --cta-text: #ffffff; --cta-btn: #ef4d3e; --cta-btn-text: #141413;
-}
