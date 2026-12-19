@@ -31,17 +31,26 @@ Copy (FAQ, plans, portfolio, hooks) is in `src/data/*.ts`.
 
 The Tally form should have: name, work email, brand website, product URL, what should the ad say (optional), ad platforms, monthly ad spend range, consent checkbox (see the comment at the top of `src/pages/free-ad.astro`).
 
-## Add videos
+## Video slots
 
-Drop files into `public/media/<brand>/`. Each video needs an `.mp4` **and** a `.jpg` poster with the same name. The build checks for both; until they exist the phone frame shows a placeholder. No code change needed: add the files, commit, push.
+Every phone frame on the site is a **video slot**. Until its file exists it shows a drawn storyboard frame marked "Storyboard". To fill a slot, put an `.mp4` at the path below (a `.jpg` poster with the same name is optional but recommended), commit and push. No code change needed; the frame turns into the video on the next deploy.
 
-| Where it shows | Files |
+To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): each frame shows its file path and whether it is filled.
+
+| Slot (file in `public/media/`) | Where it shows |
 |---|---|
-| Hero (front) + Work | `dewlin/dewlin_hero_9x16.mp4` + `.jpg` |
-| Hero + Work | `chewdy/chewdy_problem-solution_9x16.mp4` + `.jpg` |
-| Hero + Work | `whiskit/whiskit_hero_9x16.mp4` + `.jpg` |
-| Work | `dewlin/dewlin_presenter_9x16`, `chewdy/chewdy_presenter_9x16`, `whiskit/whiskit_mascot_9x16`, `dewlin/dewlin_hookset_9x16` (/work only) |
-| Hook switcher | `dewlin/dewlin_H01_9x16`, `dewlin/dewlin_H02_9x16`, `dewlin/dewlin_H03_9x16` |
+| `dewlin/dewlin_hero_9x16.mp4` | Home: hero (middle phone), Recent work, "What’s in every ad". Work |
+| `chewdy/chewdy_problem-solution_9x16.mp4` | Home: hero (right), Recent work. Work |
+| `whiskit/whiskit_hero_9x16.mp4` | Home: hero (left), Recent work. Work |
+| `dewlin/dewlin_presenter_9x16.mp4` | Home: "Your product, not a lookalike", Recent work. Work |
+| `chewdy/chewdy_presenter_9x16.mp4` | Home: Recent work. Work |
+| `whiskit/whiskit_mascot_9x16.mp4` | Home: Recent work. Work |
+| `dewlin/dewlin_H01_9x16.mp4` | Home: hook switcher, Hook 1 |
+| `dewlin/dewlin_H02_9x16.mp4` | Home: hook switcher, Hook 2 |
+| `dewlin/dewlin_H03_9x16.mp4` | Home: hook switcher, Hook 3 |
+| `dewlin/dewlin_hookset_9x16.mp4` | Work only |
+
+To change what a slot is (brand, title, caption, file name) or add a new one, edit `src/data/work.ts` (portfolio, home shows the first 6) or `src/data/hooks.ts` (hook switcher).
 
 Video rules: MP4 H.264, max 720×1280, about 1–3 MB each (hard limit on Workers: 25 MiB per file). A handy encode:
 
@@ -52,8 +61,6 @@ ffmpeg -i in.mov -vf "scale=720:1280:force_original_aspect_ratio=decrease" -c:v 
 ```bash
 ffmpeg -ss 1 -i out_9x16.mp4 -frames:v 1 -q:v 4 out_9x16.jpg
 ```
-
-To add or reorder portfolio items, edit `src/data/work.ts` (home shows the first 6, `/work` shows all).
 
 **Moving media to R2 later:** upload the same folder structure to the bucket, set `MEDIA_BASE_URL = 'https://media.plimvy.com'`. The build can't see remote files, so `MEDIA_REMOTE_AVAILABLE` decides: `'all'` assumes every file is there, or list the paths that exist, e.g. `['dewlin/dewlin_hero_9x16.mp4', 'dewlin/dewlin_hero_9x16.jpg']`.
 

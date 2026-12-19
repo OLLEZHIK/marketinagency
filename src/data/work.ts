@@ -1,7 +1,8 @@
 /**
  * Spec portfolio. These brands are invented: no real brand, logo or person.
  * Files go in public/media/<id>/<file>.mp4 plus <file>.jpg (poster).
- * Missing files show a placeholder automatically.
+ * Each item is a video slot: until the mp4 is there, a storyboard frame shows.
+ * Slot list: README "Video slots". Open any page with ?slots to see the map.
  */
 import type { Scene } from '../components/art/Storyboard.astro';
 

@@ -10,6 +10,8 @@ export interface MediaRef {
 }
 
 export interface ResolvedMedia {
+  /** Path of the slot's mp4, relative to the media folder. */
+  slot: string;
   src: string | null;
   poster: string | null;
 }
@@ -27,16 +29,18 @@ function exists(rel: string): boolean {
 const url = (rel: string) => `${MEDIA_BASE_URL.replace(/\/$/, '')}/${rel}`;
 
 /**
- * Checks at build time whether the mp4 and jpg poster are present.
- * The video is used only if both exist (a poster is required).
+ * Checks at build time which files of a slot are present.
+ * The mp4 alone fills the slot; the jpg poster is optional but recommended
+ * (without it the browser shows the video's first frame).
  */
 export function resolveMedia({ id, file }: MediaRef): ResolvedMedia {
   const mp4 = `${id}/${file}.mp4`;
   const jpg = `${id}/${file}.jpg`;
   const hasPoster = exists(jpg);
-  const hasVideo = exists(mp4) && hasPoster;
+  const hasVideo = exists(mp4);
   return {
+    slot: mp4,
     src: hasVideo ? url(mp4) : null,
-    poster: hasPoster ? url(jpg) : null,
+    poster: hasVideo && hasPoster ? url(jpg) : null,
   };
 }

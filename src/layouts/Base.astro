@@ -76,6 +76,7 @@ const ld = jsonLd
     {CF_ANALYTICS_TOKEN && (
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
     )}
+    <script is:inline>if (/[?&]slots\b/.test(location.search)) document.documentElement.classList.add('show-slots');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -25,7 +25,7 @@ Choices inside the drafts that the owner should confirm:
 
 ## Media and placeholders
 
-- Build-time check (`src/lib/media.ts`): a video is used only if **both** the `.mp4` and the `.jpg` poster exist (the brief requires a poster on every video). Otherwise a drawn storyboard frame of the product with its caption, marked "Storyboard" (see "Redesign").
+- Build-time check (`src/lib/media.ts`): each frame is a slot filled by its `.mp4`. The `.jpg` poster is optional since the slot change: without it the video loads its metadata and shows its first frame. Posters are still recommended (the brief asks for them). `?slots` on any page shows the slot map. Otherwise a drawn storyboard frame of the product with its caption, marked "Storyboard" (see "Redesign").
 - With a remote `MEDIA_BASE_URL` the build can't check files, so `MEDIA_REMOTE_AVAILABLE` (default `'all'`) decides.
 - File slugs beyond the examples in the brief: `chewdy_problem-solution_9x16`, `dewlin_presenter_9x16`, `chewdy_presenter_9x16`, `whiskit_hero_9x16`, `whiskit_mascot_9x16`, and `dewlin_hookset_9x16` for the "Hook set" card. Full list in README.
 - Portfolio has 7 items (Dewlin 3, Chewdy 2, Whiskit 2). Home shows the first 6 (2 per brand); `/work` adds the Dewlin hook-set card.
