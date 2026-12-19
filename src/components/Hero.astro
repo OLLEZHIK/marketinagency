@@ -26,22 +26,28 @@ import { FREE_AD_PATH } from '../config';
 </section>
 
 <style>
-  .hero { padding-block: clamp(1.75rem, 5vw, 4.5rem) var(--section); }
+  .hero { padding-block: clamp(1.75rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem); }
   .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: 'copy phones'; gap: 1.75rem clamp(2rem, 4vw, 4rem); align-items: center; }
   .hero__copy { grid-area: copy; }
   .hero__phones { grid-area: phones; }
   .hero__copy { display: grid; gap: 1.4rem; justify-items: start; }
   .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.25rem; }
 
-  .hero__phones { position: relative; height: clamp(460px, 44vw, 600px); }
-  .hero__phones :global(.hero__phone) { position: absolute; width: 50%; }
-  .hero__phones :global(.hero__phone--1) { left: 0; top: 11%; z-index: 1; transform: rotate(-4deg); }
-  .hero__phones :global(.hero__phone--2) { left: 25%; top: 0; z-index: 3; }
-  .hero__phones :global(.hero__phone--3) { left: 50%; top: 15%; z-index: 2; transform: rotate(4deg); }
+  /* Height follows the phones, so there is no dead space under them. */
+  .hero__phones { position: relative; aspect-ratio: 10 / 9; }
+  .hero__phones :global(.hero__phone) { position: absolute; width: 44%; }
+  .hero__phones :global(.hero__phone--1) { left: 1.5%; top: 8%; z-index: 1; transform: rotate(-4deg); }
+  .hero__phones :global(.hero__phone--2) { left: 28%; top: 0; z-index: 3; }
+  .hero__phones :global(.hero__phone--3) { left: 53%; top: 10%; z-index: 2; transform: rotate(4deg); }
+  /* Side phones sit half behind the front one: hide their captions so no cut-off text shows. */
+  @media (min-width: 1001px) {
+    .hero__phones :global(.hero__phone--1 .sb-caption),
+    .hero__phones :global(.hero__phone--3 .sb-caption) { display: none; }
+  }
 
   @media (max-width: 1000px) {
     .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'phones'; }
-    .hero__phones { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 560px; }
+    .hero__phones { aspect-ratio: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 560px; }
     .hero__phones :global(.hero__phone) { position: relative; inset: auto; width: 100%; transform: none; }
     .hero__phones :global(.phone) { border-width: 3px; border-radius: 16px; }
   }

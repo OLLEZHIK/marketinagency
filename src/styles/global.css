@@ -104,6 +104,7 @@ p { text-wrap: pretty; }
   min-height: 48px; padding: 0.8rem 1.35rem;
   border-radius: var(--r); border: 2px solid transparent;
   font-weight: 650; font-size: 1rem; line-height: 1.1; font-variation-settings: 'wdth' 106;
+  white-space: nowrap;
   text-decoration: none; cursor: pointer;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
@@ -120,6 +121,8 @@ p { text-wrap: pretty; }
   font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px;
   text-underline-offset: 0.22em; text-decoration-color: var(--hook);
 }
+/* Standalone links (not inside running text) get a 44px-tall tap area; inline padding doesn't move the layout. */
+:not(p) > .text-link { padding-block: 0.6rem; }
 .text-link:hover { text-decoration-color: currentColor; }
 
 @media (prefers-reduced-motion: reduce) {

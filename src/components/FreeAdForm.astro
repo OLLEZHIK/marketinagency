@@ -81,6 +81,11 @@ const platforms = ['Meta', 'TikTok', 'Other'];
     const done = document.querySelector<HTMLElement>('[data-done]')!;
     const showError = (msg: string) => { err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
 
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false');
+    });
+
     const qp = new URLSearchParams(location.search).get('error');
     if (qp) showError(qp);
 
@@ -88,10 +93,17 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       e.preventDefault();
       err.hidden = true;
       const required = Array.from(form.querySelectorAll<HTMLInputElement>('[required]'));
-      const missing = required.find((el) => (el.type === 'checkbox' ? !el.checked : !el.value.trim()));
-      if (missing) {
-        showError(missing.name === 'consent' ? 'Please tick the consent box.' : 'Please fill in the required fields.');
-        missing.focus();
+      const bad = required.filter((el) =>
+        el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+      required.forEach((el) => el.setAttribute('aria-invalid', String(bad.includes(el))));
+      if (bad.length) {
+        const fields = bad.filter((el) => el.type !== 'checkbox');
+        const names = fields.map((el) => el.closest('label')?.querySelector('span')?.textContent?.trim()).filter(Boolean);
+        const parts = [];
+        if (names.length) parts.push(`Fill in: ${names.join(', ')}.`);
+        if (bad.some((el) => el.type === 'checkbox')) parts.push('Tick the consent box.');
+        showError(parts.join(' '));
+        bad[0].focus();
         return;
       }
       btn.disabled = true;
@@ -134,6 +146,8 @@ const platforms = ['Meta', 'TikTok', 'Other'];
   .fa__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
   .fa__actions .btn[disabled] { opacity: 0.7; cursor: progress; }
+  .fa input[aria-invalid='true'], .fa textarea[aria-invalid='true'] { border-color: #c0392b; background: #fff7f6; }
+  .fa input[type='checkbox'][aria-invalid='true'] { outline: 2px solid #c0392b; outline-offset: 2px; }
   .fa__error { background: #fdecea; color: #8a1c12; border-radius: 6px; padding: 0.8rem 1rem; font-weight: 500; }
   .fa__done { display: grid; gap: 0.75rem; padding: 2rem; border-radius: var(--r); background: var(--plum); color: #fff; }
   .fa__done[hidden] { display: none; }

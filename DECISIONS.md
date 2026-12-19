@@ -119,3 +119,12 @@ Cloudflare Email Routing forwards hello@plimvy.com to the owner's Gmail. MX `rou
 - Hook switcher: tabs sit beside the video on phones and tablets, so the choice and the result fit on one screen (checked at 360×740, 375×667, 390×844, 768×1024). The timeline bars, the Meta note and the caption under the phone were removed; the hook description moved into the frame's accessible label.
 - Work on phones: a 2-column grid instead of a horizontal carousel.
 - Favicon: a solid yellow "p" whose bowl is a play button, on plum. `public/apple-touch-icon.png` (180 px) is rendered from it.
+
+## Visual bug pass (19 December 2026)
+
+- Hero (desktop): phones narrower (44%) and kept inside the content edge; the two side phones hide their captions, since the front phone covers their middle. The phone block's height follows its aspect ratio, so there is no dead space below.
+- Header: buttons never wrap; at 340px and below the wordmark and header button shrink.
+- Pricing on tablets: the stacked table uses the full width.
+- Free-ad form: missing fields get a red border and `aria-invalid`, and the error names them.
+- "Your product, not a lookalike": the photo panel has the phone's 9:16 shape, so both line up; captions are "Your photo" and "The ad".
+- Tap targets: footer links and standalone text links are at least 44px tall on phones.
