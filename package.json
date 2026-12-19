@@ -9,7 +9,10 @@
     "preview": "wrangler dev",
     "deploy": "astro build && wrangler deploy",
     "check": "astro check",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "dev:worker": "astro build && wrangler d1 migrations apply plimvy-leads --local && wrangler dev",
+    "leads": "wrangler d1 execute plimvy-leads --remote --command \"SELECT id, created_at, name, email, website, product_url, platforms, ad_spend, status FROM leads ORDER BY id DESC LIMIT 50\"",
+    "db:migrate": "wrangler d1 migrations apply plimvy-leads --remote"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -19,6 +22,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.176.0"
   }

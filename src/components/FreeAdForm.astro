@@ -1,0 +1,142 @@
+---
+/**
+ * Native free-ad form. Posts to /api/free-ad (worker/index.ts), which stores
+ * the request in Cloudflare D1 (table `leads`). Works without JS (303 → /thanks);
+ * with JS it submits in place and shows the result.
+ */
+import { CONTACT_EMAIL, FREE_AD_MAILTO_SUBJECT, mailto } from '../config';
+const spend = ['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet'];
+const platforms = ['Meta', 'TikTok', 'Other'];
+---
+<form class="fa" id="form" method="post" action="/api/free-ad" data-free-ad novalidate>
+  <p class="fa__error" role="alert" hidden data-error></p>
+
+  <div class="fa__row">
+    <label class="fa__field">
+      <span>Name</span>
+      <input name="name" autocomplete="name" required maxlength="120" />
+    </label>
+    <label class="fa__field">
+      <span>Work email</span>
+      <input name="email" type="email" autocomplete="email" required maxlength="200" />
+    </label>
+  </div>
+  <div class="fa__row">
+    <label class="fa__field">
+      <span>Brand website</span>
+      <input name="website" type="text" inputmode="url" placeholder="yourbrand.com" required maxlength="300" />
+    </label>
+    <label class="fa__field">
+      <span>Product URL</span>
+      <input name="product_url" type="text" inputmode="url" placeholder="yourbrand.com/products/…" required maxlength="500" />
+    </label>
+  </div>
+  <label class="fa__field">
+    <span>What should the ad say? <em>Optional</em></span>
+    <textarea name="ad_message" rows="3" maxlength="2000" placeholder="Your offer, the main benefit, anything you can’t claim"></textarea>
+  </label>
+
+  <fieldset class="fa__field fa__set">
+    <legend>Where do you run ads?</legend>
+    <div class="fa__options">
+      {platforms.map((p) => (
+        <label class="fa__check"><input type="checkbox" name="platforms" value={p} /> {p}</label>
+      ))}
+    </div>
+  </fieldset>
+
+  <label class="fa__field">
+    <span>Monthly ad spend</span>
+    <select name="ad_spend">
+      <option value="">Choose a range</option>
+      {spend.map((s) => <option value={s}>{s}</option>)}
+    </select>
+  </label>
+
+  <div class="fa__hp" aria-hidden="true">
+    <label>Leave this empty <input name="company_fax" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <label class="fa__check fa__consent">
+    <input type="checkbox" name="consent" value="1" required />
+    <span>I agree that Plimvy may store these details and email me about my free ad. See the <a href="/privacy">privacy policy</a>.</span>
+  </label>
+
+  <div class="fa__actions">
+    <button class="btn btn--primary btn--lg" type="submit" data-submit>Send my product</button>
+    <a class="text-link" href={mailto(FREE_AD_MAILTO_SUBJECT)}>Or email {CONTACT_EMAIL}</a>
+  </div>
+</form>
+
+<div class="fa__done" hidden data-done tabindex="-1">
+  <h2>Got it. Thank you.</h2>
+  <p>We’ll reply within one business day. Your free 10-second ad lands in your inbox within 48 hours (business days).</p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-free-ad]');
+  if (form) {
+    const err = form.querySelector<HTMLElement>('[data-error]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const done = document.querySelector<HTMLElement>('[data-done]')!;
+    const showError = (msg: string) => { err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center' }); };
+
+    const qp = new URLSearchParams(location.search).get('error');
+    if (qp) showError(qp);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const required = Array.from(form.querySelectorAll<HTMLInputElement>('[required]'));
+      const missing = required.find((el) => (el.type === 'checkbox' ? !el.checked : !el.value.trim()));
+      if (missing) {
+        showError(missing.name === 'consent' ? 'Please tick the consent box.' : 'Please fill in the required fields.');
+        missing.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please email us instead.');
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch (x) {
+        showError((x as Error).message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send my product';
+      }
+    });
+  }
+</script>
+
+<style>
+  .fa { width: 100%; display: grid; gap: 1.1rem; margin-top: 0.5rem; }
+  .fa__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .fa__field { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .fa__field em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .fa__set legend { padding: 0; margin-bottom: 0.4rem; }
+  .fa input:not([type='checkbox']), .fa textarea, .fa select {
+    width: 100%; font: inherit; font-weight: 400; font-size: 1rem; color: var(--ink);
+    background: #fffdf9; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.75rem 0.9rem; min-height: 48px;
+  }
+  .fa input::placeholder, .fa textarea::placeholder { color: #8a828c; }
+  .fa input:focus-visible, .fa textarea:focus-visible, .fa select:focus-visible { border-color: var(--plum); outline-offset: 1px; }
+  .fa textarea { resize: vertical; }
+  .fa__options { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .fa__check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 500; cursor: pointer; }
+  .fa__check input { width: 20px; height: 20px; margin-top: 0.15rem; accent-color: var(--plum); flex: none; }
+  .fa__consent { font-size: 0.92rem; font-weight: 400; color: var(--ink); }
+  .fa__consent a { text-decoration-color: var(--coral); }
+  .fa__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .fa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
+  .fa__actions .btn[disabled] { opacity: 0.7; cursor: progress; }
+  .fa__error { background: #fbe3dc; color: #7a1f05; border-radius: 12px; padding: 0.8rem 1rem; font-weight: 500; }
+  .fa__done { display: grid; gap: 0.75rem; padding: 2rem; border-radius: 22px; background: var(--plum); color: var(--paper); }
+  .fa__done[hidden] { display: none; }
+  .fa__done h2 { color: var(--paper); font-size: var(--step-2); }
+  @media (max-width: 640px) { .fa__row { grid-template-columns: 1fr; } }
+</style>

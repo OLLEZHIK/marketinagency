@@ -75,3 +75,15 @@ Run on 19 December 2026 against `astro preview` locally, with placeholders (no v
 | `/privacy` | 100 | 100 | 100 | 100 |
 
 Re-run after real videos are added and after the first production deploy (PageSpeed Insights on `https://plimvy.com`).
+
+## Update: D1 database + Worker (19 December 2026)
+
+- The owner asked for everything on Cloudflare, including a database. The site is now a **Worker with static assets** (`worker/index.ts`) instead of assets-only.
+- **D1 `plimvy-leads`** (id `8e75dd23-4e3c-45df-b830-f90fd06d04d0`, location hint Western Europe) stores free-ad requests in the `leads` table. It was created and its schema applied through the Cloudflare connector; `0001_leads.sql` is recorded in `d1_migrations`, so `wrangler d1 migrations apply` won't run it again.
+- `/free-ad` now uses its own form instead of the mailto fallback. Tally still works if `FREE_AD_FORM_URL` is set. The fields match the planned Tally form. Without JS the form posts and redirects to `/thanks`.
+- Spam protection kept simple: a honeypot field, same-origin check, max 5 per hour per IP. The IP is not stored, only a salted SHA-256 hash (the `IP_SALT` secret is optional). No Turnstile for v1 (it would add a third-party script and a widget to set up).
+- No email notification on a new request yet: Cloudflare's email-sending binding needs Email Routing and a verified destination address, and the domain's mail setup must not be touched. Requests are checked in the D1 console or with `npm run leads`.
+- `run_worker_first: true` so the Worker can redirect `www` → apex (301) on every path. Static files still come from assets. The cost is one Worker invocation per request, well inside the free plan at this traffic.
+- Custom domains are declared in `wrangler.jsonc` (`routes` with `custom_domain: true`), so the first Git-integration deploy attaches them. The separate www Redirect Rule from the earlier README is no longer needed.
+- Deploys go through Cloudflare's Git integration because no API token was provided to this build environment.
+- Privacy page updated: Cloudflare (D1, EU) stores form requests.

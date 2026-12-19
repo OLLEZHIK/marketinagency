@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { FREE_AD_FORM_URL, FREE_AD_MAILTO_SUBJECT, CONTACT_EMAIL, BOOKING_URL, mailto } from '../config';
+import FreeAdForm from '../components/FreeAdForm.astro';
+import { FREE_AD_FORM_URL, BOOKING_URL } from '../config';
 
 /*
  * Tally form (created by the owner) should have these fields, in this order:
@@ -13,6 +14,8 @@ import { FREE_AD_FORM_URL, FREE_AD_MAILTO_SUBJECT, CONTACT_EMAIL, BOOKING_URL, m
  *   7. Monthly ad spend range
  *   8. Consent checkbox (agree to be contacted about the free ad; link to /privacy)
  * Paste the form's share link (https://tally.so/r/XXXX) into FREE_AD_FORM_URL in src/config.ts.
+ * While FREE_AD_FORM_URL is empty (default), the site's own form is used: it
+ * stores requests in Cloudflare D1 (see worker/index.ts and README → Leads).
  */
 const toEmbed = (u: string) => {
   const url = new URL(u.replace('/r/', '/embed/'));
@@ -23,28 +26,6 @@ const toEmbed = (u: string) => {
 };
 const embedSrc = FREE_AD_FORM_URL ? toEmbed(FREE_AD_FORM_URL) : null;
 
-const body = [
-  'Hi Plimvy,',
-  '',
-  'I’d like a free 10-second ad.',
-  '',
-  'Name:',
-  'Brand website:',
-  'Product URL:',
-  'What should the ad say (optional):',
-  'Ad platforms (Meta / TikTok / other):',
-  'Monthly ad spend range:',
-  'Anything we can’t claim:',
-].join('\n');
-const mailHref = mailto(FREE_AD_MAILTO_SUBJECT, body);
-const include = [
-  'Your brand website',
-  'The product URL (one product is enough)',
-  'What the ad should say, if you know (optional)',
-  'Where you run ads: Meta, TikTok or both',
-  'Your monthly ad spend range',
-  'Anything you can’t claim in ads',
-];
 const next = [
   { t: 'We reply within one business day.', d: 'With any questions, or a yes and a delivery time.' },
   { t: 'The ad lands in your inbox within 48 h.', d: 'Business days. A 10-second ad of your real product, yours to keep.' },
@@ -78,13 +59,7 @@ const next = [
             <script is:inline async src="https://tally.so/widgets/embed.js" onload="window.Tally && window.Tally.loadEmbeds()"></script>
           </div>
         ) : (
-          <div class="free__fallback">
-            <a class="btn btn--primary btn--lg" href={mailHref}>Email us your product link</a>
-            <p class="muted">Opens your email app, addressed to <a class="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Please include:</p>
-            <ul class="free__include">
-              {include.map((i) => <li>{i}</li>)}
-            </ul>
-          </div>
+          <FreeAdForm />
         )}
         {BOOKING_URL && (
           <p class="free__call muted">Rather talk first? <a class="text-link" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>.</p>
@@ -112,9 +87,6 @@ const next = [
   .free__main { grid-column: 1 / span 7; display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
   .free__form { width: 100%; }
   .free__form iframe { width: 100%; border: 0; min-height: 520px; }
-  .free__fallback { display: grid; gap: 1rem; justify-items: start; margin-top: 0.5rem; }
-  .free__include { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
-  .free__include li::marker { color: var(--plum); }
   .free__next { grid-column: 9 / span 4; align-self: start; padding: 2rem; border: 1.5px solid var(--line); border-radius: 22px; }
   .free__next h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
   .free__next ol { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
