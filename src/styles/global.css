@@ -29,6 +29,7 @@
   --font-display: var(--font);
   --display-weight: 800;
   --display-track: -0.02em;
+  /* --font-label: optional face for small technical labels (formats, badges); unset = body font. */
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --step--1: 0.875rem;

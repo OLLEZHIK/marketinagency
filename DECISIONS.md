@@ -159,3 +159,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - `?font=1..4` loads `/font-trials/fonts.css` and swaps those tokens (kept for the visit; `?font=0` turns it off). Without the parameter nothing extra loads.
 - 1 Satoshi + JetBrains Mono, 2 Bricolage Grotesque + DM Sans, 3 Clash Display + Inter, 4 General Sans + IBM Plex Mono. Satoshi, Clash Display and General Sans are Fontshare fonts (free for commercial use), self-hosted.
 - The suggested Instrument Serif italic on one or two headline words was left out: accenting a single word is one of the commonest template tells.
+- Trial 3 tuned: JetBrains Mono for small technical labels (Storyboard badge, formats `9:16, 4:5, 1:1`, file names) via the new `--font-label` token; H2/H3 in Clash Display 500; H1 line-height 1.05.

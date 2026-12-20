@@ -4,7 +4,7 @@ import { work } from '../data/work';
 const ad = work[0];
 const parts = [
   { t: 'Hook', d: '3 versions per ad', x: 15, y: 91 },
-  { t: 'Your product, 15–30 s', d: '9:16, 4:5, 1:1', x: 78, y: 60 },
+  { t: 'Your product, 15–30 s', d: '9:16, 4:5, 1:1', code: true, x: 78, y: 60 },
   { t: 'Captions', d: 'Works on mute', x: 88, y: 19 },
   { t: 'Voiceover and music', d: 'Licensed for ads' },
 ];
@@ -21,7 +21,7 @@ const files = ['dewlin_c01_H01_9x16.mp4', 'dewlin_c01_H02_9x16.mp4', 'dewlin_c01
         {parts.map((p, i) => p.x !== undefined && <span class="anat__pin" style={`left:${p.x}%;top:${p.y}%`} aria-hidden="true">{i + 1}</span>)}
       </div>
       <ol class="anat__parts">
-        {parts.map((p) => <li><strong>{p.t}</strong><span>{p.d}</span></li>)}
+        {parts.map((p) => <li><strong>{p.t}</strong><span class:list={{ code: p.code }}>{p.d}</span></li>)}
       </ol>
       <div class="anat__files">
         <h3>In your folder</h3>
@@ -50,6 +50,7 @@ const files = ['dewlin_c01_H01_9x16.mp4', 'dewlin_c01_H02_9x16.mp4', 'dewlin_c01
   }
   .anat__parts strong { font-weight: 700; }
   .anat__parts span { color: var(--grey); }
+  .anat__parts .code { font-family: var(--font-label, inherit); }
   .anat__files { display: grid; gap: 1rem; padding: 1.5rem; background: var(--mist); border-radius: var(--r); }
   .anat__files h3 { font-size: 1.05rem; }
   .files { list-style: none; padding: 0; font-family: var(--font-mono); font-size: 0.82rem; display: grid; gap: 0.3rem; }
