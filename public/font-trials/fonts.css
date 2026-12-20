@@ -23,6 +23,5 @@ html.font-2 { --font: 'DM Sans', system-ui, sans-serif; --font-display: 'Bricola
 /* 3: Clash Display + Inter */
 html.font-3 { --font: 'Inter', system-ui, sans-serif; --font-display: 'Clash Display', system-ui, sans-serif; --display-weight: 700; --display-track: 0.005em; --font-mono: 'JetBrains Mono', monospace; --font-label: 'JetBrains Mono', monospace; }
 html.font-3 h1 { line-height: 1.05; }
-html.font-3 h2, html.font-3 h3 { font-weight: 600; }
 /* 4: General Sans + IBM Plex Mono */
 html.font-4 { --font: 'General Sans', system-ui, sans-serif; --display-weight: 600; --display-track: -0.03em; --font-mono: 'IBM Plex Mono', monospace; }
