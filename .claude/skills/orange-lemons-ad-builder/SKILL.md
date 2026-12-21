@@ -264,7 +264,7 @@ Regenerate any shot that fails a check:
 
 ## Scripts in this folder
 
-Reference implementations from the first three spec ads (dewlin, squishi, kirro). Paths inside them point at the original job folders: adapt them. Python 3 with `opencv-python`, `numpy`, `Pillow`; `ffmpeg` for cutting and encoding.
+Reference implementations from the spec ads (dewlin, squishi, kirro, tundro, chewdy). Setup and the full workflow: `SETUP.md`. Paths inside them point at the original job folders: adapt them. Python 3 with `opencv-python`, `numpy`, `Pillow`; `ffmpeg` for cutting and encoding.
 
 | Script | What it does |
 |---|---|
@@ -274,3 +274,12 @@ Reference implementations from the first three spec ads (dewlin, squishi, kirro)
 | `scripts/end_card_packshot.py` | CTA end card from the 2k packshot: keyed logo, tagline, button, eased 4% push-in |
 | `scripts/end_card_line.py` | End card from a product-line still: headline phase, then logo + CTA phase |
 | `scripts/key_logo.py` | Turns a flat black-on-white logo into a recoloured PNG with alpha |
+| `scripts/pin_track.py` | Pins the 2k logo patch onto a product that moves with the camera: per-frame ECC homography on the product colour mask, smoothed (chewdy B1) |
+| `scripts/check.py` | Check 2: start, middle and end frames of a draft plus a product crop, with sharpness values |
+| `scripts/sfxcheck.py` | Peak level, transient count and activity of each sound effect, to catch silent or flat-noise effects |
+| `scripts/build_caps.py` | Caption PNGs per scene for 9:16 and 1:1 (white box, accent bar); font folder from `INTER_DIR` |
+| `scripts/build_cta.py` | End card from the line still and the keyed logo, in 9:16 and 1:1; edges extended so zooming out shows no seams |
+| `scripts/assemble.py` | Cuts each scene, overlays its captions and concatenates hook + body + CTA for 9:16 and 1:1 |
+| `scripts/mix.py` | VO cut at its silences and placed per scene, SFX per scene, music with the drop on the hook cut, ducked under the VO |
+| `scripts/finish.py` | Two-pass loudnorm to −14 LUFS, a limiter for true peak, and exports 9:16, 4:5 (y=285), 1:1 and the site version with poster |
+| `scripts/fix_colour_glow.py` | Removes a coloured artefact the model added in one area of a clip (tundro H1 red glow) |
