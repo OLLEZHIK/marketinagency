@@ -1,7 +1,8 @@
 /**
  * Hook switcher (home, "One product. Three ways in.").
  * Each tab is a full rendered ad with a different opening.
- * Files: public/media/dewlin/dewlin_H01_9x16.mp4 (+ .jpg poster), _H02_, _H03_.
+ * Files: public/media/tundro/tundro_H01_9x16.mp4 (+ .jpg poster), _H02_, _H03_.
+ * The scenes are dewlin storyboards: they only show if an mp4 is missing.
  */
 import type { Scene } from '../components/art/Storyboard.astro';
 
@@ -15,13 +16,13 @@ export interface HookVariant {
 }
 
 export const hookProduct = {
-  id: 'dewlin',
-  brand: 'Dewlin',
-  product: 'Barrier-repair face serum',
+  id: 'tundro',
+  brand: 'Tundro',
+  product: '40 oz insulated tumbler',
 };
 
 export const hooks: HookVariant[] = [
-  { label: 'Hook 1', type: 'Problem close-up', description: 'Opens tight on dry, flaky skin before the serum goes on.', file: 'dewlin_H01_9x16', scene: 'dewlin-h1', caption: ['Dry patches', 'by 3pm?'] },
-  { label: 'Hook 2', type: 'Pattern interrupt', description: 'A drop of serum lands on a cold glass surface and spreads.', file: 'dewlin_H02_9x16', scene: 'dewlin-h2', caption: ['Wait for', 'the drop.'] },
-  { label: 'Hook 3', type: 'Result first', description: 'Starts on calm, hydrated skin, then rewinds to day one.', file: 'dewlin_H03_9x16', scene: 'dewlin-h3', caption: ['Day 14.', 'No filter.'] },
+  { label: 'Hook 1', type: 'Result first', description: 'A selfie in the car on day two: she shakes the tumbler and the ice still rattles.', file: 'tundro_H01_9x16', scene: 'dewlin-h1', caption: ['Day 2, 7:02 AM.', 'Still ice.'] },
+  { label: 'Hook 2', type: 'Split screen', description: 'An ordinary iced-coffee glass sweats into a puddle; the tumbler beside it stays dry.', file: 'tundro_H02_9x16', scene: 'dewlin-h2', caption: ['Glass: 20 min.', 'Tundro: 24 h.'] },
+  { label: 'Hook 3', type: 'Satisfying reveal', description: 'Both drinks lift off the desk: a wet ring under the glass, dry wood under the tumbler.', file: 'tundro_H03_9x16', scene: 'dewlin-h3', caption: ['No ring.', 'No sweat.'] },
 ];
