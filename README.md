@@ -39,6 +39,9 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 
 | Slot (file in `public/media/`) | Where it shows |
 |---|---|
+| `erayba/erayba_hero.mp4` (filled) | Home: Recent work. Work |
+| `mr-sushi/mr-sushi_promo.mp4` (filled) | Home: Recent work. Work |
+| `bastiriver/bastiriver_presenter.mp4` (filled) | Home: Recent work. Work |
 | `dewlin/dewlin_hero_9x16.mp4` | Home: Recent work, "What’s in every ad". Work |
 | `chewdy/chewdy_problem-solution_9x16.mp4` | Home: Recent work. Work |
 | `whiskit/whiskit_hero_9x16.mp4` | Home: Recent work. Work |

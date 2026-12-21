@@ -166,3 +166,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Headings, prices and the wordmark: Clash Display 700, letter spacing +0.005em, H1 line-height 1.05. Text: Inter (variable). Small technical labels (Storyboard badge, formats, file names): JetBrains Mono.
 - All three are self-hosted in `public/fonts/`; Clash Display and Inter are preloaded. Clash Display is a Fontshare font under the ITF Free Font License, which allows commercial use.
 - Archivo, its wide `wdth` settings and the `?font=` trials were removed. `og.png` was regenerated with the new fonts.
+
+## First real videos
+- Source: the studio's Google Drive. The Drive connector only downloads files under 10 MB, so only those could be taken: Samples 6 (Erayba shampoo), 7 (Bastırıver presenter spot) and "tv ad" (MR Sushi delivery). Re-encoded to 720 px wide H.264 with posters, 0.3–1.6 MB each.
+- Left out: the two Portfolio clips (horizontal news-style drone and train-crash shots, not product ads) and Samples 10 (a Red Bull spot: showing that trademark could read as Red Bull being a client).
+- Real ads go first in `work.ts`; the invented spec brands stay after them as storyboards. Filters became Beauty, Food, Brand, Pets, Kitchen. The grid note now says real ads come first and storyboards are concepts.
