@@ -1,4 +1,8 @@
-@import '@fontsource-variable/archivo/wdth.css';
+/* Self-hosted fonts: Clash Display 700 (Fontshare, ITF Free Font License) for headings,
+   Inter for text, JetBrains Mono for small technical labels. */
+@font-face { font-family: 'Clash Display'; src: url(/fonts/clash-display-700.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(/fonts/inter-var.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(/fonts/jetbrains-mono-var.woff2) format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
 
 :root {
   /* Palette "forest and pink": deep forest carries the dark grounds and the text,
@@ -24,13 +28,12 @@
   --cta-bg: var(--pink); /* final CTA band */
   --cta-text: var(--ink);
 
-  --font: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  /* Type roles: font trials (?font=1..4) override only these. */
-  --font-display: var(--font);
-  --display-weight: 800;
-  --display-track: -0.02em;
-  /* --font-label: optional face for small technical labels (formats, badges); unset = body font. */
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Clash Display', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-track: 0.005em;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-label: var(--font-mono); /* small technical labels: formats, badges, file names */
 
   --step--1: 0.875rem;
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
@@ -63,7 +66,6 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--step-0);
-  font-variation-settings: 'wdth' 100;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -73,20 +75,18 @@ img, video, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
 
-/* Headlines are set wide and heavy, like on-screen ad captions. */
+/* Headlines: Clash Display bold. */
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-stretch: 118%;
-  font-variation-settings: 'wdth' 118;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: var(--display-track);
   color: var(--ink);
   text-wrap: balance;
 }
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-3); }
-h3 { font-size: var(--step-1); font-variation-settings: 'wdth' 108; line-height: 1.2; letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
 
 :focus-visible { outline: 3px solid var(--accent-on-light); outline-offset: 3px; border-radius: 4px; }
@@ -122,7 +122,7 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 48px; padding: 0.8rem 1.35rem;
   border-radius: var(--r); border: 2px solid transparent;
-  font-weight: 650; font-size: 1rem; line-height: 1.1; font-variation-settings: 'wdth' 106;
+  font-weight: 650; font-size: 1rem; line-height: 1.1;
   white-space: nowrap;
   text-decoration: none; cursor: pointer;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);

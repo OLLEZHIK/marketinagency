@@ -8,19 +8,20 @@ import path from 'node:path';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 // Uses a project or global Playwright install (not a dependency of the site).
 const { chromium } = createRequire(import.meta.url)('playwright');
-const archivo = readFileSync(
-  path.join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'),
-).toString('base64');
+const font = (f) => readFileSync(path.join(root, 'public/fonts', f)).toString('base64');
+const clash = font('clash-display-700.woff2');
+const inter = font('inter-var.woff2');
 
 const html = `<!doctype html><html><head><style>
-@font-face{font-family:A;src:url(data:font/woff2;base64,${archivo}) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:D;src:url(data:font/woff2;base64,${clash}) format('woff2');font-weight:700}
+@font-face{font-family:A;src:url(data:font/woff2;base64,${inter}) format('woff2');font-weight:100 900}
 html,body{margin:0;width:1200px;height:630px;background:#0e241e;color:#ffffff;font-family:A}
 .w{box-sizing:border-box;width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;position:relative}
-.mark{font-weight:800;font-stretch:125%;font-size:48px;letter-spacing:-0.03em;line-height:1}
-h1{font-weight:800;font-stretch:118%;font-size:76px;line-height:0.98;letter-spacing:-0.025em;margin:auto 0 28px;max-width:760px}
+.mark{font-family:D;font-weight:700;font-size:48px;letter-spacing:0;line-height:1}
+h1{font-family:D;font-weight:700;font-size:76px;line-height:1.02;letter-spacing:0.005em;margin:auto 0 28px;max-width:760px}
 p{font-weight:500;font-size:26px;margin:0;color:#bcc7c3}
 .ph{position:absolute;right:88px;top:64px;width:270px;height:480px;border:6px solid #2a3f39;border-radius:30px;background:#f3c7b4;overflow:hidden;box-sizing:border-box}
-.cap{position:absolute;left:50%;transform:translateX(-50%);top:70px;text-align:center;font-weight:800;font-size:28px;line-height:1.15;color:#0e241e}
+.cap{position:absolute;left:50%;transform:translateX(-50%);top:70px;text-align:center;font-weight:700;font-size:28px;line-height:1.15;color:#0e241e}
 .cap span{background:#fff;padding:2px 10px;display:inline-block;margin-bottom:4px;white-space:nowrap}
 .btl{position:absolute;left:96px;top:250px;width:66px;height:150px;background:#f8e3da;border-radius:14px}
 .lbl{position:absolute;left:96px;top:300px;width:66px;height:40px;background:#4b1f5e}

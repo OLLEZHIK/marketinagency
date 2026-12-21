@@ -161,3 +161,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - The suggested Instrument Serif italic on one or two headline words was left out: accenting a single word is one of the commonest template tells.
 - Trial 3 tuned: JetBrains Mono for small technical labels (Storyboard badge, formats `9:16, 4:5, 1:1`, file names) via the new `--font-label` token; H2/H3 in Clash Display 500; H1 line-height 1.05.
 - Trial 3 made bold on request: all headings Clash Display 700, tracking +0.005em so letters don't touch. Clash Grotesk was tried and is narrower, so it was dropped.
+
+## Site fonts: Clash Display + Inter (trial 3 chosen)
+- Headings, prices and the wordmark: Clash Display 700, letter spacing +0.005em, H1 line-height 1.05. Text: Inter (variable). Small technical labels (Storyboard badge, formats, file names): JetBrains Mono.
+- All three are self-hosted in `public/fonts/`; Clash Display and Inter are preloaded. Clash Display is a Fontshare font under the ITF Free Font License, which allows commercial use.
+- Archivo, its wide `wdth` settings and the `?font=` trials were removed. `og.png` was regenerated with the new fonts.
