@@ -40,14 +40,17 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 | Slot (file in `public/media/`) | Where it shows |
 |---|---|
 | `dewlin/dewlin_hero_9x16.mp4` | Home: Recent work, "What’s in every ad". Work |
+| `squishi/squishi_hero_9x16.mp4` | Home: Recent work. Work |
+| `kirro/kirro_hero_9x16.mp4` | Home: Recent work. Work |
 | `chewdy/chewdy_problem-solution_9x16.mp4` | Home: Recent work. Work |
 | `whiskit/whiskit_hero_9x16.mp4` | Home: Recent work. Work |
 | `dewlin/dewlin_presenter_9x16.mp4` | Home: "Your product, not a lookalike", Recent work. Work |
 | `chewdy/chewdy_presenter_9x16.mp4` | Home: Recent work. Work |
 | `whiskit/whiskit_mascot_9x16.mp4` | Home: Recent work. Work |
-| `dewlin/dewlin_H01_9x16.mp4` | Home: hook switcher, Hook 1 |
-| `dewlin/dewlin_H02_9x16.mp4` | Home: hook switcher, Hook 2 |
-| `dewlin/dewlin_H03_9x16.mp4` | Home: hook switcher, Hook 3 |
+| `tundro/tundro_H01_9x16.mp4` | Home: hook switcher and hero, Hook 1 |
+| `tundro/tundro_H02_9x16.mp4` | Home: hook switcher and hero, Hook 2 |
+| `tundro/tundro_H03_9x16.mp4` | Home: hook switcher and hero, Hook 3 |
+| `tundro/tundro_hero_9x16.mp4` | Work |
 | `dewlin/dewlin_hookset_9x16.mp4` | Work only |
 
 Every slot also appears in the moving ribbon at the top of the home page.

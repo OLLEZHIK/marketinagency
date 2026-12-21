@@ -26,6 +26,10 @@ export const NICHES: Niche[] = ['Skincare', 'Pets', 'Kitchen'];
 
 export const work: WorkItem[] = [
   { id: 'dewlin', brand: 'Dewlin', product: 'Barrier-repair face serum', niche: 'Skincare', format: 'Product hero', seconds: 15, file: 'dewlin_hero_9x16', scene: 'dewlin-hero', caption: ['Skin tight', 'after washing?'] },
+  // squishi, kirro and tundro have no drawn storyboard yet: their scene only shows if the mp4 is missing.
+  { id: 'squishi', brand: 'Squishi', product: 'Berry Bounce jelly cream', niche: 'Skincare', format: 'Product hero', seconds: 16, file: 'squishi_hero_9x16', scene: 'dewlin-hero', caption: ['Wait for', 'the bounce…'] },
+  { id: 'kirro', brand: 'Kirro', product: 'Damascus chef’s knife', niche: 'Kitchen', format: 'Product demo', seconds: 14, file: 'kirro_hero_9x16', scene: 'whiskit-hero', caption: ['No pressure.', 'Just weight.'] },
+  { id: 'tundro', brand: 'Tundro', product: '40 oz insulated tumbler', niche: 'Kitchen', format: 'Product demo', seconds: 14, file: 'tundro_hero_9x16', scene: 'whiskit-hero', caption: ['Day 2, 7:02 AM.', 'Still ice.'] },
   { id: 'chewdy', brand: 'Chewdy', product: 'Tough chew toy for power chewers', niche: 'Pets', format: 'Problem to solution', seconds: 20, file: 'chewdy_problem-solution_9x16', scene: 'chewdy-problem', caption: ['Toy #14', 'this month?'] },
   { id: 'whiskit', brand: 'Whiskit', product: 'Rechargeable handheld milk frother', niche: 'Kitchen', format: 'Product hero', seconds: 12, file: 'whiskit_hero_9x16', scene: 'whiskit-hero', caption: ['Café foam', 'in 15 seconds'] },
   { id: 'dewlin', brand: 'Dewlin', product: 'Barrier-repair face serum', niche: 'Skincare', format: 'Presenter demo', seconds: 25, file: 'dewlin_presenter_9x16', scene: 'dewlin-presenter', caption: ['3 drops,', 'morning and night'] },
