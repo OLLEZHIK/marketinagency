@@ -171,3 +171,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Source: the studio's Google Drive. The Drive connector only downloads files under 10 MB, so only those could be taken: Samples 6 (Erayba shampoo), 7 (Bastırıver presenter spot) and "tv ad" (MR Sushi delivery). Re-encoded to 720 px wide H.264 with posters, 0.3–1.6 MB each.
 - Left out: the two Portfolio clips (horizontal news-style drone and train-crash shots, not product ads) and Samples 10 (a Red Bull spot: showing that trademark could read as Red Bull being a client).
 - Real ads go first in `work.ts`; the invented spec brands stay after them as storyboards. Filters became Beauty, Food, Brand, Pets, Kitchen. The grid note now says real ads come first and storyboards are concepts.
+
+## Spec ads from the media/first-three-ads branch
+- Took only the videos (public/media: dewlin, squishi, kirro, tundro, chewdy) and the matching data from that branch; its skill scripts and CLAUDE.md were not brought over.
+- Order in work.ts: the five rendered spec ads, then the three real Drive ads, then the storyboards still waiting. Home now shows six real videos and no storyboards.
+- The hook switcher uses the Tundro tumbler (three hooks). The grid note now reads "Mostly spec ads for brands we invented. Frames marked Storyboard are still in production."
