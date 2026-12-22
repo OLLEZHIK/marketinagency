@@ -15,6 +15,13 @@ for (const p of work) {
     '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '4', media(p.slug, `scenes/${i + 1}.jpg`)));
 }
 
+// Hero ribbon: the first 8 seconds of every ad, small and silent, so all of them can play at once.
+for (const p of work) for (const f of [p.file, ...(p.otherHooks ?? []).map((h) => h.file)]) {
+  ff('-i', media(p.slug, `${f}.mp4`), '-t', '8', '-an', '-vf', 'scale=432:-2', '-c:v', 'libx264', '-crf', '29', '-preset', 'slow',
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', media(p.slug, `${f}_reel.mp4`));
+  ff('-i', media(p.slug, `${f}_reel.mp4`), '-frames:v', '1', '-q:v', '5', media(p.slug, `${f}_reel.jpg`));
+}
+
 // Hook switcher: the first 2 seconds of each version, silent.
 for (const h of hooks) {
   ff('-i', media(hookProduct.slug, `${h.file}.mp4`), '-t', '1.95', '-an', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow',
@@ -22,11 +29,4 @@ for (const h of hooks) {
   ff('-i', media(hookProduct.slug, `${h.file}_hook.mp4`), '-frames:v', '1', '-q:v', '4', media(hookProduct.slug, `${h.file}_hook.jpg`));
 }
 
-// Dewlin: product shot for "Your product", end card in the three formats for "What you get".
-const d = media('dewlin', 'dewlin_hero_9x16.mp4');
-const still = (t, vf, out) => ff('-ss', t, '-i', d, '-frames:v', '1', '-vf', vf, '-q:v', '3', media('dewlin', out));
-still('5.6', 'null', 'product.jpg');
-still('13', 'null', 'format_9x16.jpg');
-still('13', 'crop=720:900:0:155', 'format_4x5.jpg');
-still('13', 'crop=720:800:0:210,pad=800:800:40:0,fillborders=40:40:0:0:smear', 'format_1x1.jpg');
 console.log('stills done');

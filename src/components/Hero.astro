@@ -1,12 +1,18 @@
 ---
 import PhoneVideo from './PhoneVideo.astro';
-import { work } from '../data/work';
+import { projectBySlug } from '../data/work';
 import { FREE_AD_PATH } from '../config';
 
-/* Ribbon: every project, then the other openings we made for them. */
+/* Ribbon: single ads and the products with three hooks, mixed so the same product never
+   comes twice in a row, also where the loop starts again. */
+const tile = (slug: string, hook?: number) => {
+  const w = projectBySlug(slug);
+  const h = hook === undefined ? null : w.otherHooks![hook];
+  return { slug, brand: w.brand, file: h?.file ?? w.file, label: h?.title ?? w.format };
+};
 const reel = [
-  ...work.map((w) => ({ slug: w.slug, brand: w.brand, file: w.file, label: w.format })),
-  ...work.flatMap((w) => (w.otherHooks ?? []).map((h) => ({ slug: w.slug, brand: w.brand, file: h.file, label: h.title }))),
+  tile('dewlin'), tile('tundro'), tile('squishi'), tile('chewdy'), tile('tundro', 0),
+  tile('kirro'), tile('chewdy', 0), tile('tundro', 1), tile('chewdy', 1),
 ];
 ---
 <section class="hero on-dark" aria-labelledby="hero-title">
@@ -27,7 +33,7 @@ const reel = [
         <ul class="reel__set" aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1}>
           {reel.map((r, i) => (
             <li class="reel__item is-card">
-              <PhoneVideo id={r.slug} file={r.file} label={`${r.brand} ad: ${r.label}`} eager={copy === 0 && i === 0} />
+              <PhoneVideo id={r.slug} file={`${r.file}_reel`} label={`${r.brand} ad: ${r.label}`} preview eager={copy === 0} />
               <p class="reel__label"><a class="card-link" href={`/work/${r.slug}`}><strong>{r.brand}</strong> {r.label}</a></p>
             </li>
           ))}

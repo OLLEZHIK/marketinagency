@@ -2,11 +2,11 @@
 const formats = [
   { f: 'format_9x16.jpg', r: '9:16', w: 720, h: 1280, where: 'Reels, TikTok' },
   { f: 'format_4x5.jpg', r: '4:5', w: 720, h: 900, where: 'Feed' },
-  { f: 'format_1x1.jpg', r: '1:1', w: 800, h: 800, where: 'Feed, carousel' },
+  { f: 'format_1x1.jpg', r: '1:1', w: 720, h: 720, where: 'Feed, carousel' },
 ];
 const parts = [
   ['3 hooks', 'Three openings to test against each other'],
-  ['3 formats', 'Re-framed for each placement, not just cropped'],
+  ['3 formats', 'Framed for each placement'],
   ['Captions', 'The ad makes sense with the sound off'],
   ['Voice and music', 'Licensed for ads'],
 ];
@@ -17,7 +17,7 @@ const parts = [
     <ul class="get__formats">
       {formats.map((x) => (
         <li>
-          <img src={`/media/dewlin/${x.f}`} width={x.w} height={x.h} loading="lazy" alt={`End card of the Dewlin ad in ${x.r}`} />
+          <img src={`/media/dewlin/${x.f}`} width={x.w} height={x.h} loading="lazy" alt={`Dewlin skincare on a bathroom shelf, framed in ${x.r}`} />
           <p><strong>{x.r}</strong> {x.where}</p>
         </li>
       ))}
@@ -31,6 +31,7 @@ const parts = [
 <style>
   .get { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: 'formats title' 'formats parts'; grid-template-rows: auto 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); }
   .get h2 { grid-area: title; }
+  .get__formats li { min-width: 0; }
   /* Equal scale: 4:5 and 1:1 are as wide as 9:16, only shorter. */
   .get__formats { grid-area: formats; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.5rem); align-items: end; }
   .get__formats img { width: 100%; height: auto; border-radius: var(--r-phone); }

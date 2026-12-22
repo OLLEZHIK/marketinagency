@@ -198,3 +198,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Ad length ("15–30 s") is no longer stated: the portfolio runs 13–16 s and the owner hasn't confirmed the number.
 - "3 hooks" in the dark block became "1 round of revisions", which the FAQ already promises.
 - On phones the large card on the home page is 4:5 instead of 9:16, to keep the page shorter.
+
+## Ribbon, photos and prices
+- The ribbon at the top never shows the same product twice in a row, also where it loops. All its clips play at once from the start; to keep that light they are 8-second silent copies (432 px wide), without a sound button. The sound is on the project page.
+- "What you get for one ad" and "Your product, not a lookalike" use realistic photos of the Dewlin range, generated from the ad's own product so labels match.
+- Prices changed by the owner: Pilot $300, Starter $800, Growth $1,300 (per ad $100, $80, $65).

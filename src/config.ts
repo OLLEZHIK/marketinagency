@@ -21,9 +21,9 @@ export const CURRENCY = { code: 'USD', symbol: '$' } as const;
 
 /** Prices in whole CURRENCY units. Per-ad prices are computed from these. */
 export const PRICES = {
-  pilot: 600, // one-off, 3 ads
-  starter: 1400, // per month, 10 ads
-  growth: 1960, // per month, 20 ads
+  pilot: 300, // one-off, 3 ads
+  starter: 800, // per month, 10 ads
+  growth: 1300, // per month, 20 ads
 } as const;
 
 /** Ads included in each plan (used to compute the per-ad price). */
