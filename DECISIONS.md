@@ -176,3 +176,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Took only the videos (public/media: dewlin, squishi, kirro, tundro, chewdy) and the matching data from that branch; its skill scripts and CLAUDE.md were not brought over.
 - Order in work.ts: the five rendered spec ads, then the three real Drive ads, then the storyboards still waiting. Home now shows six real videos and no storyboards.
 - The hook switcher uses the Tundro tumbler (three hooks). The grid note now reads "Mostly spec ads for brands we invented. Frames marked Storyboard are still in production."
+
+## Chewdy in the hook switcher
+- The switcher now shows the three Chewdy hooks (problem first, result first, challenge); body and CTA are the same in all three. The Tundro hook files stay in `public/media/tundro/` but only `tundro_hero` is shown.
+- Chewdy and Tundro videos were updated to the re-exported versions from `media/first-three-ads`.
+- The sound button sits closer to the corner in small frames so it doesn't cover captions.

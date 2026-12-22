@@ -51,9 +51,9 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 | `dewlin/dewlin_presenter_9x16.mp4` | Home: "Your product, not a lookalike", Recent work. Work |
 | `chewdy/chewdy_presenter_9x16.mp4` | Home: Recent work. Work |
 | `whiskit/whiskit_mascot_9x16.mp4` | Home: Recent work. Work |
-| `tundro/tundro_H01_9x16.mp4` (filled) | Home: hook switcher, Hook 1 |
-| `tundro/tundro_H02_9x16.mp4` (filled) | Home: hook switcher, Hook 2 |
-| `tundro/tundro_H03_9x16.mp4` (filled) | Home: hook switcher, Hook 3 |
+| `chewdy/chewdy_H01_9x16.mp4` (filled) | Home: hook switcher, Hook 1 |
+| `chewdy/chewdy_H02_9x16.mp4` (filled) | Home: hook switcher, Hook 2 |
+| `chewdy/chewdy_H03_9x16.mp4` (filled) | Home: hook switcher, Hook 3 |
 | `dewlin/dewlin_hookset_9x16.mp4` | Work only |
 
 Every slot also appears in the moving ribbon at the top of the home page.
