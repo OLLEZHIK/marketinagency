@@ -39,9 +39,6 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 
 | Slot (file in `public/media/`) | Where it shows |
 |---|---|
-| `erayba/erayba_hero.mp4` (filled) | Home: Recent work. Work |
-| `mr-sushi/mr-sushi_promo.mp4` (filled) | Home: Recent work. Work |
-| `bastiriver/bastiriver_presenter.mp4` (filled) | Home: Recent work. Work |
 | `dewlin/dewlin_hero_9x16.mp4` (filled) | Home: Recent work, "What’s in every ad". Work |
 | `squishi/squishi_hero_9x16.mp4` (filled) | Home: Recent work. Work |
 | `kirro/kirro_hero_9x16.mp4` (filled) | Home: Recent work. Work |
@@ -51,6 +48,7 @@ To see the map, open any page with `?slots` (e.g. `https://plimvy.com/?slots`): 
 | `dewlin/dewlin_presenter_9x16.mp4` | Home: "Your product, not a lookalike", Recent work. Work |
 | `chewdy/chewdy_presenter_9x16.mp4` | Home: Recent work. Work |
 | `whiskit/whiskit_mascot_9x16.mp4` | Home: Recent work. Work |
+| `tundro/tundro_H02_9x16.mp4` (filled) | Home: Recent work. Work |
 | `chewdy/chewdy_H01_9x16.mp4` (filled) | Home: hook switcher, Hook 1 |
 | `chewdy/chewdy_H02_9x16.mp4` (filled) | Home: hook switcher, Hook 2 |
 | `chewdy/chewdy_H03_9x16.mp4` (filled) | Home: hook switcher, Hook 3 |

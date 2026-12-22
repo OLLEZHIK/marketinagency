@@ -181,3 +181,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - The switcher now shows the three Chewdy hooks (problem first, result first, challenge); body and CTA are the same in all three. The Tundro hook files stay in `public/media/tundro/` but only `tundro_hero` is shown.
 - Chewdy and Tundro videos were updated to the re-exported versions from `media/first-three-ads`.
 - The sound button sits closer to the corner in small frames so it doesn't cover captions.
+
+## Drive videos removed
+- Erayba, MR Sushi and Bastırıver were removed at the user's request (files, data, Food and Brand filters). The originals stay on Drive. Every ad on the site is now a spec ad for an invented brand, and the grid note says so.
+- Tundro's split-screen version (H02) takes the sixth place on the home page so no storyboard shows in the grid there.
+- Sections that need one specific ad now look it up by file name. Looking it up by scene had put Bastırıver in the "Your product, not a lookalike" block.
