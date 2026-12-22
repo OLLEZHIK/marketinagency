@@ -1,98 +1,45 @@
 ---
+/** Home: five projects, the first one large. Every card opens the project's page. */
 import PhoneVideo from './PhoneVideo.astro';
-import { work, NICHES } from '../data/work';
-
-interface Props {
-  /** Show only the first N items (home: 6). Omit for all. */
-  limit?: number;
-  headingLevel?: 'h1' | 'h2';
-}
-const { limit, headingLevel = 'h2' } = Astro.props;
-const items = limit ? work.slice(0, limit) : work;
-const H = headingLevel;
-const filters = ['All', ...NICHES];
+import { work } from '../data/work';
 ---
-<section class="section work" id="work" aria-labelledby="work-title" data-work>
-  <div class="container">
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="container work__layout">
     <div class="work__head">
-      <div class="work__titles">
-        <H id="work-title">Recent work</H>
-        <p class="muted work__note">Spec ads for brands we invented. Frames marked Storyboard are still in production.</p>
-      </div>
-      <div class="work__filters" role="group" aria-label="Filter by category">
-        {filters.map((f, i) => (
-          <button type="button" class="chip" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
-        ))}
-      </div>
+      <h2 id="work-title">Recent work</h2>
+      <p class="muted">Spec ads for brands we invented. Open one to see why it works.</p>
+      <a class="btn btn--line" href="/work">See all work</a>
     </div>
     <ul class="work__grid">
-      {items.map((w) => (
-        <li class="work__item" data-niche={w.niche}>
-          <PhoneVideo id={w.id} file={w.file} brand={w.brand} product={w.product} scene={w.scene} caption={w.caption} meta={`${w.format}, ${w.seconds} s`} />
-          <div class="work__caption">
-            <p class="work__brand">{w.brand}</p>
-            <p class="work__format">{w.format}, {w.seconds} s</p>
-          </div>
+      {work.slice(0, 5).map((w) => (
+        <li class="work__item is-card">
+          <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} />
+          <h3><a class="card-link" href={`/work/${w.slug}`}>{w.brand}</a></h3>
+          <p>{w.idea}</p>
         </li>
       ))}
     </ul>
-    <p class="work__empty muted" hidden data-work-empty>Nothing here yet.</p>
-    {limit && (
-      <p class="work__more"><a class="btn btn--line" href="/work">See all work</a></p>
-    )}
   </div>
 </section>
 
-<script>
-  document.querySelectorAll<HTMLElement>('[data-work]').forEach((root) => {
-    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-niche]'));
-    const empty = root.querySelector<HTMLElement>('[data-work-empty]');
-    chips.forEach((c) => c.addEventListener('click', () => {
-      const f = c.dataset.filter!;
-      chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
-      let shown = 0;
-      items.forEach((it) => {
-        const on = f === 'All' || it.dataset.niche === f;
-        it.hidden = !on;
-        if (on) shown++;
-        if (!on) it.querySelector('video')?.pause();
-      });
-      if (empty) empty.hidden = shown > 0;
-    }));
-  });
-</script>
-
 <style>
-  .work__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .work__titles { display: grid; gap: 0.75rem; max-width: 40rem; }
-  .work__titles :is(h1, h2) { font-size: var(--step-3); }
-  .work__note { font-size: 0.98rem; }
-  .work__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip {
-    min-height: 44px; padding: 0.5rem 1rem; cursor: pointer; background: none; border: 1px solid var(--line);
-    border-radius: 8px; font-weight: 600; font-size: 1rem; color: var(--grey);
-  }
-  .chip:hover { color: var(--ink); }
-  .chip[aria-pressed='true'] { color: var(--white); background: var(--ink); }
+  .work__layout { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: 2rem clamp(2rem, 4vw, 4rem); }
+  .work__head { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  .work__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 2.28fr 1fr 1fr; gap: 1.5rem 1rem; }
+  .work__item { display: flex; flex-direction: column; }
+  .work__item h3 { margin-top: 0.7rem; }
+  .work__item:hover h3 { opacity: 0.7; }
+  .work__item p { font-size: 0.9rem; line-height: 1.35; color: var(--grey); margin-top: 0.15rem; }
+  /* The large card is as tall as two small ones. */
+  .work__item:first-child { grid-row: span 2; }
+  .work__item:first-child :global(.phone) { flex: 1; aspect-ratio: auto; }
+  .work__item:first-child h3 { font-size: var(--step-2); }
+  .work__item:first-child p { font-size: 1rem; }
 
-  .work__grid {
-    list-style: none; padding: 0;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: space-between; gap: clamp(2rem, 3vw, 3rem) clamp(1rem, 2.4vw, 2rem);
-  }
-  .work__item[hidden] { display: none; }
-  .work__item :global(.phone) { max-width: 320px; }
-  .work__caption { padding-top: 1rem; display: grid; gap: 0.15rem; }
-  .work__brand { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.2rem; }
-  .work__format { font-size: 0.88rem; color: var(--grey); }
-  .work__more { margin-top: 2.5rem; }
-
-  @media (max-width: 1000px) { .work__grid { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: start; } }
+  @media (max-width: 1000px) { .work__layout { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
-    .work__item :global(.phone) { max-width: none; border-width: 4px; border-radius: 18px; }
-    .work__caption { padding-top: 0.6rem; }
-    .work__brand { font-size: 1rem; }
-    .work__format { font-size: 0.82rem; }
+    .work__item:first-child { grid-row: auto; grid-column: 1 / -1; }
+    .work__item:first-child :global(.phone) { flex: none; aspect-ratio: 4 / 5; }
   }
 </style>

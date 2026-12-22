@@ -1,35 +1,79 @@
 ---
-import PhoneScreen from './PhoneScreen.astro';
-import type { Scene } from './art/Storyboard.astro';
+/** A 9:16 ad: rounded corners, a hairline edge, a sound button. No device frame. */
+import { resolveMedia } from '../lib/media';
 
 interface Props {
   id: string;
   file: string;
-  brand: string;
-  product: string;
-  scene: Scene;
-  caption?: string[];
-  meta?: string;
+  /** Accessible description of the ad. */
+  label: string;
+  /** First hero video only: preload="metadata". */
   eager?: boolean;
+  /** Short silent file that loops until the full ad is asked for (hook switcher). */
+  teaser?: string;
   class?: string;
 }
-const { class: cls = '', brand, product, meta, ...rest } = Astro.props;
-const label = `${brand} ad for ${product.toLowerCase()}${meta ? `, ${meta}` : ''}`;
+const { id, file, label, eager = false, teaser, class: cls = '' } = Astro.props;
+const media = resolveMedia({ id, file });
+const loop = teaser ? resolveMedia({ id, file: teaser }) : null;
+if (!media.src || (loop && !loop.src)) throw new Error(`Missing video: public/media/${loop && !loop.src ? loop.slot : media.slot}`);
 ---
-<div class={`phone ${cls}`}>
-  <PhoneScreen {...rest} label={label} />
+<div class={`phone ${cls}`} data-video-wrap>
+  <video
+    src={loop?.src ?? media.src}
+    poster={loop?.poster ?? media.poster ?? undefined}
+    muted
+    loop
+    playsinline
+    preload={eager || !media.poster ? 'metadata' : 'none'}
+    aria-label={label}
+    data-autoplay
+    data-full={loop ? media.src : undefined}
+  ></video>
+  <button class="phone__play" type="button" data-play aria-label={`Play video: ${label}`} hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+  </button>
+  <button class="phone__sound" type="button" data-sound aria-pressed="false" aria-label={`Unmute: ${label}`}>
+    <svg class="i-muted" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    <svg class="i-sound" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  </button>
+  <slot />
 </div>
 
 <style is:global>
   .phone {
-    position: relative;
-    aspect-ratio: 9 / 16;
-    width: 100%;
-    border-radius: var(--r-phone);
-    border: 5px solid var(--ink);
-    background: var(--ink);
-    overflow: hidden;
-    isolation: isolate;
-    container-type: inline-size;
+    position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; isolation: isolate;
+    border-radius: var(--r-phone); background: var(--mist);
   }
+  /* Hairline over the video, so a pale frame doesn't melt into a pale page. */
+  .phone::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 1px var(--frame-line);
+  }
+  .on-dark .phone { background: var(--ink); --frame-line: rgb(255 255 255 / 0.14); }
+  .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+
+  /* 44px to press, 36px to look at. */
+  .phone__sound {
+    position: absolute; right: 4px; bottom: 4px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0;
+    display: grid; place-items: center; background: none; color: #fff; cursor: pointer;
+  }
+  .phone__sound::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: 50%; background: rgb(14 36 30 / 0.72); }
+  .phone__sound:hover::before { background: var(--ink); }
+  .phone__sound .i-sound, .phone__sound[aria-pressed='true'] .i-muted { display: none; }
+  .phone__sound[aria-pressed='true'] .i-sound { display: block; }
+
+  .phone__play {
+    position: absolute; inset: 0; z-index: 2; margin: auto; width: 60px; height: 60px; padding: 0;
+    border-radius: 50%; border: 0; display: grid; place-items: center; background: #fff; color: var(--ink); cursor: pointer;
+  }
+  .phone__play[hidden] { display: none; }
+  .phone :focus-visible { outline-color: var(--hook); outline-offset: -3px; }
+
+  /* Inside a card the whole card is the link: clicks pass through the video, the buttons still work. */
+  .card-link { color: inherit; text-decoration: none; }
+  .card-link::after { content: ''; position: absolute; inset: 0; }
+  .is-card { position: relative; }
+  .is-card .phone { z-index: 1; pointer-events: none; }
+  .is-card .phone button { pointer-events: auto; }
 </style>

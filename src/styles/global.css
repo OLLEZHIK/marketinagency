@@ -43,10 +43,11 @@
   --step-4: clamp(2.3rem, 1.5rem + 3.8vw, 4.75rem);
 
   --r: 8px; /* buttons, panels */
-  --r-phone: 26px; /* phone frames only */
+  --r-phone: 16px; /* videos */
+  --frame-line: rgb(14 36 30 / 0.12); /* hairline around videos on light grounds */
   --container: 1240px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --section: clamp(4rem, 8vw, 7.5rem);
+  --section: clamp(3.25rem, 8vw, 7.5rem);
   --header-h: 64px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -86,7 +87,7 @@ h1, h2, h3 {
 }
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-3); }
-h3 { font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); line-height: 1.2; letter-spacing: 0.01em; word-spacing: 0.12em; } /* small Clash Display runs together without this */
 p { text-wrap: pretty; }
 
 :focus-visible { outline: 3px solid var(--accent-on-light); outline-offset: 3px; border-radius: 4px; }
@@ -137,10 +138,12 @@ p { text-wrap: pretty; }
 .btn--lg { min-height: 54px; padding: 0.95rem 1.6rem; font-size: 1.05rem; }
 
 /* Links inside sentences: bold, same colour, no underline. Standalone links are outline buttons. */
-.text-link { font-weight: 700; color: var(--ink); text-decoration: none; }
+.text-link { font-weight: 700; color: var(--ink); text-decoration: none; display: inline-block; padding-block: 10px; margin-block: -10px; }
 .text-link:hover { opacity: 0.7; }
 .on-dark .btn--line { border-color: #fff; color: #fff; }
 .on-dark .btn--line:hover { background: #fff; color: var(--ink); }
+
+@media (max-width: 640px) { :root { --r-phone: 12px; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

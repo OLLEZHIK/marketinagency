@@ -1,12 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
-import WorkGrid from '../components/WorkGrid.astro';
+import PhoneVideo from '../components/PhoneVideo.astro';
 import CTA from '../components/CTA.astro';
+import { work } from '../data/work';
+import { FREE_AD_PATH } from '../config';
 ---
 <Base
   title="Work — Plimvy AI video ads"
-  description="Spec AI video ads for skincare, pet and kitchen brands: product heroes, presenter demos and hook sets in 9:16, made from real product photos."
+  description="Spec AI video ads for skincare, pet and kitchen brands, with the thinking behind each one: the task, the hook and every scene."
 >
-  <WorkGrid headingLevel="h1" />
+  <section class="section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <h1 id="work-title">Work</h1>
+        <p>Spec ads for brands we invented. Open one to see the task, the hook and every scene.</p>
+      </div>
+      <ul class="list">
+        {work.map((w) => (
+          <li class="is-card">
+            <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} />
+            <div>
+              <h2><a class="card-link" href={`/work/${w.slug}`}>{w.brand}</a></h2>
+              <p class="muted">{w.product}</p>
+              <h3>{w.hook}</h3>
+              <p>{w.whyHook}</p>
+            </div>
+          </li>
+        ))}
+        <li class="list__you">
+          <h2>Your product here</h2>
+          <p>Send a link. We make a 10-second test ad of it, free, in 48 hours.</p>
+          <a class="btn btn--primary" href={FREE_AD_PATH}>Get a free test ad</a>
+        </li>
+      </ul>
+    </div>
+  </section>
   <CTA />
 </Base>
+
+<style>
+  .section-head h1 { font-size: var(--step-4); }
+  .list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 4rem); }
+  .list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; align-items: center; }
+  .list li.list__you { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: 1rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--mist); border-radius: var(--r-phone); }
+  .list li.list__you:hover h2 { opacity: 1; }
+  .list__you p { max-width: 30ch; }
+  .list h2 { font-size: var(--step-2); }
+  .list li:hover h2 { opacity: 0.7; }
+  .list h3 { margin: 1.25rem 0 0.4rem; }
+  .list h3 + p { font-size: 0.98rem; }
+  @media (max-width: 1000px) { .list { grid-template-columns: minmax(0, 1fr); } .list li { max-width: 640px; } }
+  @media (max-width: 520px) {
+    .list li { grid-template-columns: 42% minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .list h3 { margin-top: 0.8rem; }
+    .list h3 + p { font-size: 0.88rem; line-height: 1.45; }
+  }
+</style>

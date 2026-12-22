@@ -1,0 +1,48 @@
+---
+const formats = [
+  { f: 'format_9x16.jpg', r: '9:16', w: 720, h: 1280, where: 'Reels, TikTok' },
+  { f: 'format_4x5.jpg', r: '4:5', w: 720, h: 900, where: 'Feed' },
+  { f: 'format_1x1.jpg', r: '1:1', w: 800, h: 800, where: 'Feed, carousel' },
+];
+const parts = [
+  ['3 hooks', 'Three openings to test against each other'],
+  ['3 formats', 'Re-framed for each placement, not just cropped'],
+  ['Captions', 'The ad makes sense with the sound off'],
+  ['Voice and music', 'Licensed for ads'],
+];
+---
+<section class="section" aria-labelledby="get-title">
+  <div class="container get">
+    <h2 id="get-title">What you get for one ad</h2>
+    <ul class="get__formats">
+      {formats.map((x) => (
+        <li>
+          <img src={`/media/dewlin/${x.f}`} width={x.w} height={x.h} loading="lazy" alt={`End card of the Dewlin ad in ${x.r}`} />
+          <p><strong>{x.r}</strong> {x.where}</p>
+        </li>
+      ))}
+    </ul>
+    <dl class="get__parts">
+      {parts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .get { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: 'formats title' 'formats parts'; grid-template-rows: auto 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); }
+  .get h2 { grid-area: title; }
+  /* Equal scale: 4:5 and 1:1 are as wide as 9:16, only shorter. */
+  .get__formats { grid-area: formats; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.5rem); align-items: end; }
+  .get__formats img { width: 100%; height: auto; border-radius: var(--r-phone); }
+  .get__formats p { margin-top: 0.7rem; font-size: 0.9rem; color: var(--grey); line-height: 1.35; }
+  .get__formats strong { display: block; color: var(--ink); font-size: 1rem; }
+  .get__parts { grid-area: parts; align-self: end; border-top: 2px solid var(--ink); }
+  .get__parts div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .get__parts dt { font-weight: 700; font-size: var(--step-1); }
+  .get__parts dd { margin: 0; color: var(--grey); }
+  @media (max-width: 900px) {
+    .get { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'formats' 'parts'; gap: 1.5rem; }
+    .get__parts div { padding: 0.7rem 0; }
+    .get__parts dt { font-size: 1.05rem; }
+  }
+</style>

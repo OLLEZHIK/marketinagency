@@ -5,7 +5,7 @@
  */
 const facts = [
   { n: '48 h', d: 'From product link to your free test ad.' },
-  { n: '3', d: 'Hooks in every ad, each a different scene.' },
+  { n: '1', d: 'Round of revisions in every ad, included.' },
   { n: '+2', d: 'Free ads if a batch is late.' },
   { n: '0', d: 'Credits, contracts or seat fees.' },
 ];
@@ -32,7 +32,7 @@ const facts = [
   .facts__head p { color: var(--on-dark-dim); font-size: var(--step-1); max-width: 30ch; }
   .facts__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-dark); }
   .facts__list li { display: grid; gap: 0.75rem; align-content: start; padding: 1.75rem 1.5rem 1.75rem 0; border-bottom: 1px solid var(--line-dark); }
-  .facts__list li + li { padding-left: 1.5rem; border-left: 1px solid var(--line-dark); }
+  .facts__list li:not(:first-child) { padding-left: 1.5rem; border-left: 1px solid var(--line-dark); }
   .facts__list strong {
     font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
     line-height: 0.9; letter-spacing: -0.03em; color: var(--hook);
@@ -41,11 +41,11 @@ const facts = [
   .facts__not { margin-top: 1.75rem; color: var(--on-dark-dim); font-size: 0.95rem; }
   @media (max-width: 900px) {
     .facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .facts__list li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .facts__list li:nth-child(odd) { padding-left: 0; border-left: 0; }
   }
   @media (max-width: 420px) {
     .facts__list li { padding-right: 0.9rem; }
-    .facts__list li + li { padding-left: 0.9rem; }
+    .facts__list li:not(:first-child) { padding-left: 0.9rem; }
     .facts__list li:nth-child(3) { padding-left: 0; }
     .facts__list strong { font-size: 2.6rem; }
     .facts__list span { font-size: 0.92rem; }

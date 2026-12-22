@@ -20,7 +20,7 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
             <div><dt>Hooks</dt><dd>{p.hooks}</dd></div>
             <div><dt>Formats</dt><dd>{p.formats}</dd></div>
             <div><dt>Delivery</dt><dd>{p.delivery}</dd></div>
-            <div><dt>Extras</dt><dd>{p.extras ?? '—'}</dd></div>
+            {p.extras && <div><dt>Extras</dt><dd>{p.extras}</dd></div>}
           </dl>
           <div class="plan__cta">
             <a class={`btn ${p.featured ? 'btn--hook' : 'btn--primary'}`} href={FREE_AD_PATH}>Start with a free test ad</a>

@@ -3,61 +3,108 @@
  * Plimvy vs. the usual alternatives. Qualitative on purpose: no invented
  * prices or timings for other people's services.
  */
-const cols = ['Plimvy', 'AI ad generators', 'Freelancers', 'Agencies'];
-const rows: { k: string; v: [string, string, string, string] }[] = [
-  { k: 'Who makes the ad', v: ['Marketers and editors, using AI', 'You, with a tool', 'One person', 'A team'] },
-  { k: 'Your real product', v: ['Checked in every frame', 'Often a lookalike', 'Yes', 'Yes'] },
-  { k: 'Hooks to test', v: ['3 per ad, included', 'You make them', 'Usually extra', 'Usually extra'] },
-  { k: 'How you pay', v: ['Per ad, fixed price', 'Credits', 'Per hour or project', 'Retainer'] },
-  { k: 'Your time', v: ['Send a link', 'You do the work', 'Briefs and reviews', 'Calls and approvals'] },
+import { FREE_AD_PATH } from '../config';
+type Mark = 'yes' | 'part' | 'no';
+const cols = ['Plimvy', 'AI tools', 'Freelancer', 'Agency'];
+const rows: { k: string; v: [Mark, string][] }[] = [
+  { k: 'Who makes it', v: [['yes', 'Our editors, with AI'], ['no', 'You, with a tool'], ['part', 'One person'], ['yes', 'A team']] },
+  { k: 'Your product', v: [['yes', 'Checked in every frame'], ['no', 'Often a lookalike'], ['yes', 'Yes'], ['yes', 'Yes']] },
+  { k: 'Hooks', v: [['yes', '3 per ad, included'], ['no', 'You make them'], ['part', 'Usually extra'], ['part', 'Usually extra']] },
+  { k: 'You pay', v: [['yes', 'Per ad, fixed price'], ['part', 'Credits'], ['part', 'Per hour or project'], ['part', 'Retainer']] },
+  { k: 'Your time', v: [['yes', 'Send a link'], ['no', 'You do the work'], ['part', 'Briefs and reviews'], ['part', 'Calls and approvals']] },
 ];
+const icon: Record<Mark, { d: string; t: string }> = {
+  yes: { d: 'M5 12.5l4.5 4.5L19 7.5', t: 'Yes' },
+  part: { d: 'M6 12h12', t: 'Partly' },
+  no: { d: 'M7 7l10 10M17 7L7 17', t: 'No' },
+};
 ---
-<section class="section compare" aria-labelledby="compare-title">
+<section class="section compare" aria-labelledby="compare-title" data-compare data-vs="1">
   <div class="container">
-    <div class="section-head">
-      <h2 id="compare-title">Plimvy vs. the alternatives</h2>
+    <h2 id="compare-title">Plimvy vs. the alternatives</h2>
+    <div class="cmp__pick" role="group" aria-label="Compare Plimvy with" hidden>
+      {cols.slice(1).map((c, i) => <button type="button" data-vs-pick={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
     </div>
     <table class="cmp">
       <thead>
         <tr>
           <td></td>
-          {cols.map((c, i) => <th scope="col" class:list={{ 'is-us': i === 0 }}>{c}</th>)}
+          {cols.map((c, i) => <th scope="col" class={`c${i}`}>{c}</th>)}
         </tr>
       </thead>
       <tbody>
         {rows.map((r) => (
           <tr>
             <th scope="row">{r.k}</th>
-            {r.v.map((v, i) => <td class:list={{ 'is-us': i === 0 }} data-label={cols[i]}>{v}</td>)}
+            {r.v.map(([m, text], i) => (
+              <td class={`c${i} is-${m}`}>
+                <div>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon[m].d} /></svg>
+                  {text !== icon[m].t && <span class="sr-only">{icon[m].t}: </span>}
+                  <span>{text}</span>
+                </div>
+              </td>
+            ))}
           </tr>
         ))}
       </tbody>
     </table>
+    <a class="btn btn--primary btn--lg cmp__cta" href={FREE_AD_PATH}>Get a free test ad</a>
   </div>
 </section>
 
+<script>
+  const root = document.querySelector<HTMLElement>('[data-compare]');
+  if (root) {
+    root.querySelector<HTMLElement>('.cmp__pick')!.hidden = false;
+    const picks = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-vs-pick]'));
+    picks.forEach((p) => p.addEventListener('click', () => {
+      root.dataset.vs = p.dataset.vsPick!;
+      picks.forEach((o) => o.setAttribute('aria-pressed', String(o === p)));
+    }));
+  }
+</script>
+
 <style>
   .compare { background: var(--mist); }
-  .cmp { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 1.05rem 1.25rem; border-bottom: 1px solid var(--line); line-height: 1.35; }
-  .cmp thead th { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.05rem; border-bottom: 2px solid var(--ink); }
-  .cmp tbody th { font-weight: 600; color: var(--grey); width: 18%; padding-left: 0; }
+  .cmp__pick { display: none; }
+  .cmp { width: 100%; margin-top: clamp(3rem, 5vw, 4.5rem); border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .cmp th, .cmp td { text-align: left; vertical-align: middle; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--line); line-height: 1.35; }
+  .cmp thead :is(td, th) { border-bottom: 2px solid var(--ink); width: 17.5%; }
+  .cmp thead th { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.1rem; letter-spacing: 0.01em; word-spacing: 0.12em; }
+  .cmp tbody th { font-weight: 700; padding-left: 0; }
   .cmp td { color: var(--grey); }
-  .cmp .is-us { background: var(--ink); color: #fff; font-weight: 650; }
-  .cmp thead .is-us { background: var(--hook); color: var(--on-hook); border-bottom-color: var(--hook); }
-  .cmp tbody tr:last-child .is-us { border-bottom-color: var(--ink); }
-  .cmp tbody .is-us { border-bottom-color: var(--line-dark); }
+  .cmp td > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0.65rem; align-items: center; }
+  .cmp svg { opacity: 0.75; }
 
-  /* Phones: one card per row, Plimvy first and highlighted, no sideways scrolling. */
+  /* Our column stands out above and below the table. */
+  .cmp .c0 { position: relative; background: var(--ink); color: #fff; border-bottom-color: var(--line-dark); padding-inline: 1.75rem; }
+  .cmp thead th.c0 { width: 30%; background: var(--hook); color: var(--on-hook); border-bottom-color: var(--hook); font-size: 1.5rem; }
+  .cmp tbody .c0 { font-weight: 650; font-size: 1.08rem; }
+  .cmp .c0 svg { color: var(--hook); opacity: 1; }
+  .cmp thead .c0::before, .cmp tbody tr:last-child .c0::after { content: ''; position: absolute; left: 0; right: 0; height: 17px; background: inherit; }
+  .cmp thead .c0::before { bottom: calc(100% - 1px); border-radius: 16px 16px 0 0; }
+  .cmp tbody tr:last-child .c0::after { top: 100%; border-radius: 0 0 16px 16px; }
+  .cmp tbody tr:last-child > * { border-bottom-color: transparent; }
+  .cmp tbody tr:last-child .c0 { border-bottom-color: var(--ink); }
+  .cmp__cta { margin-top: 3.25rem; }
+
+  /* Phones: Plimvy against one alternative at a time. */
   @media (max-width: 760px) {
-    .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
-    .cmp thead { display: none; }
-    .cmp tbody { display: grid; gap: 1rem; }
-    .cmp tr { background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
-    .cmp tbody th { width: auto; padding: 0.9rem 1rem 0.5rem; border: 0; color: var(--ink); font-family: var(--font-display); font-weight: var(--display-weight); }
-    .cmp td { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 1rem; border: 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
-    .cmp td::before { content: attr(data-label); color: var(--grey); font-weight: 500; }
-    .cmp td.is-us { background: var(--ink); border-top: 0; }
-    .cmp td.is-us::before { color: var(--hook); font-weight: 700; }
+    .cmp__pick:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 1.25rem; }
+    .cmp__pick button { min-height: 44px; padding: 0 0.25rem; border: 1px solid var(--grey); border-radius: var(--r); background: none; font-weight: 650; font-size: 0.95rem; cursor: pointer; }
+    .cmp__pick [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .cmp { margin-top: 1.75rem; }
+    .cmp th, .cmp td { padding: 0.6rem; font-size: 0.92rem; }
+    .cmp thead :is(td, th) { width: 36%; }
+    .cmp thead tr td { width: 23%; }
+    .cmp thead th { font-size: 1rem; }
+    .cmp .c0 { padding-inline: 0.75rem; }
+    .cmp thead th.c0 { width: 41%; font-size: 1.15rem; }
+    .cmp tbody .c0 { font-size: 0.95rem; }
+    .cmp td > div { grid-template-columns: 16px minmax(0, 1fr); gap: 0.45rem; }
+    .cmp svg { width: 16px; height: 16px; }
+    .compare[data-vs='1'] :is(.c2, .c3), .compare[data-vs='2'] :is(.c1, .c3), .compare[data-vs='3'] :is(.c1, .c2) { display: none; }
+    .cmp__cta { margin-top: 2rem; }
   }
 </style>

@@ -186,3 +186,15 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Erayba, MR Sushi and Bastırıver were removed at the user's request (files, data, Food and Brand filters). The originals stay on Drive. Every ad on the site is now a spec ad for an invented brand, and the grid note says so.
 - Tundro's split-screen version (H02) takes the sixth place on the home page so no storyboard shows in the grid there.
 - Sections that need one specific ad now look it up by file name. Looking it up by scene had put Bastırıver in the "Your product, not a lookalike" block.
+
+## Redesign v2 (docs/TZ-redesign-v2.md)
+- **Videos have no frame**: 16px corners (12px on phones) and a 1px hairline. At most 4 play at once; the play button shows only for reduced motion or refused autoplay.
+- **Storyboards are gone** with their drawings, the empty slots and the `?slots` map. Only finished ads are shown.
+- **Project pages** at `/work/<slug>` rather than pop-ups, so they can be sent as links and found in search. Cards and ribbon tiles open them; the sound button still works on its own. The copy describes what is on screen and claims no results.
+- **Hook block**: three 2-second silent loops side by side on computers, one with a switcher on phones. "Play full ad" loads the whole ad with sound.
+- **Comparison**: on phones Plimvy against one alternative at a time.
+- **"What you get for one ad"** replaces "What's in every ad". The three formats are all stills of the same end card (not one video and two stills as in the spec), because the same picture three times explains formats faster. They are made from the 9:16 ad until real 4:5 and 1:1 exports arrive.
+- **"Product shot"** is a clean frame from the Dewlin ad until there is a real product photo, so it isn't labelled "Your photo".
+- Ad length ("15–30 s") is no longer stated: the portfolio runs 13–16 s and the owner hasn't confirmed the number.
+- "3 hooks" in the dark block became "1 round of revisions", which the FAQ already promises.
+- On phones the large card on the home page is 4:5 instead of 9:16, to keep the page shorter.
