@@ -43,7 +43,7 @@ m = n + len(sfx)
 inputs += ['-i', A + 'music.mp3']
 fc.append(f'[{m}:a]atrim={MUSIC_SS:.3f}:{MUSIC_SS + DUR:.3f},asetpts=PTS-STARTPTS,aresample=48000,'
           f"aformat=channel_layouts=stereo,volume=-6dB,volume='if(lt(t,2),1.6,1)':eval=frame[mus]")
-fc.append(''.join(vo_lbl) + f'amix=inputs={len(vo_lbl)}:normalize=0,volume=2dB,asplit=2[vo][key]')
+fc.append(''.join(vo_lbl) + f'amix=inputs={len(vo_lbl)}:normalize=0,volume=2dB,apad=whole_dur={DUR},asplit=2[vo][key]')  # pad: sidechaincompress ends with its key
 fc.append('[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=250[duck]')
 fc.append(''.join(sfx_lbl) + f'amix=inputs={len(sfx_lbl)}:normalize=0[fx]')
 fc.append(f'[duck][vo][fx]amix=inputs=3:normalize=0,atrim=0:{DUR},alimiter=limit=0.9[out]')
