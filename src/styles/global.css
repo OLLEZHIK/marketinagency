@@ -7,13 +7,14 @@
 :root {
   /* Palette "forest and pink": deep forest carries the dark grounds and the text,
      pink is the colour block and the final band, lime is only for buttons and small marks. */
-  --white: #ffffff;
+  --white: #ffffff; /* text on ink, form fields, menu panel */
+  --page: #f6fae4; /* page ground: white with a touch of the lime accent */
   --ink: #0e241e;
   --hook: #e2f154; /* lime accent: actions and the hook segment; always with ink text */
   --pink: #f4c2d1;
-  --grey: #5f5f68; /* secondary text, AA on white */
-  --line: #e4e4e0;
-  --mist: #f2f2ef; /* quiet panel ground */
+  --grey: #5f5f68; /* secondary text, AA on white, page and mist */
+  --line: #dae1c0;
+  --mist: #ebf1d0; /* quiet panel ground */
   --on-dark-dim: color-mix(in srgb, #fff 70%, var(--ink)); /* secondary text on ink */
   --on-dark: color-mix(in srgb, #fff 90%, var(--ink)); /* body text on ink */
   --line-dark: color-mix(in srgb, var(--ink), #fff 14%); /* hairlines on ink */
@@ -63,7 +64,7 @@ html {
 }
 
 body {
-  background: var(--white);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--step-0);
