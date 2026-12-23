@@ -229,3 +229,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Custom** is the fourth price card, by quote, in place of the line "Need more? Email us".
 - No blog: it needs real articles, not filler.
 - **Page ground** is a pale lime (`--page`, #fbfcf5) instead of white, lightened after the owner found #f6fae4 too green, on every page so they match. Quiet cards, panels and hairlines got the same tint. Form fields and the menu panel stay white.
+- **`leads.email_status`** keeps the result of the owner's email for each lead, so a silent failure shows next to the lead. Email addresses in error texts are replaced before saving. Migration 0003 only adds a column.
