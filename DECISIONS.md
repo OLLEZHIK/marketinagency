@@ -228,4 +228,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Home** is shorter on comparison (now on `/why-plimvy`) and shows six questions. The "Ads are where we start" block became part of "What we make".
 - **Custom** is the fourth price card, by quote, in place of the line "Need more? Email us".
 - No blog: it needs real articles, not filler.
-- **Page ground** is a pale lime (`--page`, #f6fae4) instead of white, picked by the owner from three strengths, on every page so they match. Quiet cards, panels and hairlines got the same tint. Form fields and the menu panel stay white.
+- **Page ground** is a pale lime (`--page`, #fbfcf5) instead of white, lightened after the owner found #f6fae4 too green, on every page so they match. Quiet cards, panels and hairlines got the same tint. Form fields and the menu panel stay white.
