@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Compare from '../components/Compare.astro';
+import Promises from '../components/Promises.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+/* Honest on both sides, and no invented prices or timings for other people's services. */
+const versus = [
+  { t: 'AI video tools', us: 'You want finished ads. We write, produce, check and edit, and you get files to upload.', them: 'You enjoy making videos yourself and have the hours to learn the tool.' },
+  { t: 'A freelancer', us: 'You need a steady number of ads at one fixed price, with three hooks in each.', them: 'You already work with someone who knows your brand and has time for you.' },
+  { t: 'An agency', us: 'You need ads, not a retainer, and you’d rather send a link than sit in meetings.', them: 'You want strategy, media buying and creative in one place. We only make the creative.' },
+];
+const rules = [
+  { t: 'No fake customers', d: 'AI presenters show the product. They never pretend to have bought it.' },
+  { t: 'No lookalikes', d: 'If a shot shows something close to your product but not your product, it doesn’t ship.' },
+  { t: 'No surprise about AI', d: 'We say our ads are AI-made and tell you where a platform may want a label.' },
+  { t: 'No use without a yes', d: 'Your ads go in our portfolio only if you agree in writing.' },
+];
+---
+<Base
+  title="Plimvy vs. AI tools, freelancers and agencies"
+  description="When a done-for-you AI ad studio makes sense, and when an AI video tool, a freelancer or an agency is the better choice. Plus the rules we follow with AI."
+  image="/og/why-plimvy.png"
+>
+  <PageHero title={"Not a tool.\nNot a retainer.\nFinished ads."} lead="A person directs, AI produces, and you pay a fixed price per ad. Here is when that suits you and when it doesn’t." second={{ href: '/work', label: 'See the work' }} projects={['dewlin', 'kirro']} />
+  <Compare />
+  <section class="section" aria-labelledby="vs-title">
+    <div class="container">
+      <div class="section-head"><h2 id="vs-title">Which one is right for you</h2></div>
+      <ul class="vs">
+        {versus.map((v) => (
+          <li>
+            <h3>{v.t}</h3>
+            <div class="vs__us"><h4>Choose Plimvy when</h4><p>{v.us}</p></div>
+            <div><h4>Choose {v.t.replace(/^A/, 'a').replace(/^aI/, 'AI')} when</h4><p>{v.them}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="rules" aria-labelledby="rules-title">
+    <div class="container">
+      <h2 id="rules-title">Our rules for AI</h2>
+      <ul>{rules.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}</ul>
+    </div>
+  </section>
+  <Promises />
+  <FAQ ids={['all-ai', 'cheap-ai', 'agency', 'run-ads', 'results']} />
+  <CTA />
+</Base>
+
+<style>
+  .vs { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+  .vs > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: 1rem clamp(1rem, 2.4vw, 2rem); padding: 1.5rem 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .vs h3 { font-size: var(--step-2); }
+  .vs h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .vs div { padding: 1.25rem; border-radius: 12px; background: var(--mist); height: 100%; }
+  .vs .vs__us { background: var(--hook); }
+  .vs h3 + div { grid-column: 2; }
+  .rules { background: var(--pink); padding-block: var(--section); }
+  .rules ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem clamp(1rem, 2.4vw, 2rem); margin-top: clamp(1.75rem, 4vw, 3rem); }
+  .rules li { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+  .rules h3 { margin-bottom: 0.5rem; }
+  @media (max-width: 900px) {
+    .rules ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vs > li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vs h3 { grid-column: 1 / -1; }
+    .vs h3 + div { grid-column: 1; }
+  }
+  @media (max-width: 560px) { .rules ul, .vs > li { grid-template-columns: minmax(0, 1fr); } }
+</style>

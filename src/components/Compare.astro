@@ -21,7 +21,7 @@ const icon: Record<Mark, { d: string; t: string }> = {
 ---
 <section class="section compare" aria-labelledby="compare-title" data-compare data-vs="1">
   <div class="container">
-    <h2 id="compare-title">Plimvy vs. the alternatives</h2>
+    <h2 id="compare-title">Side by side</h2>
     <div class="cmp__pick" role="group" aria-label="Compare Plimvy with" hidden>
       {cols.slice(1).map((c, i) => <button type="button" data-vs-pick={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
     </div>
@@ -90,7 +90,7 @@ const icon: Record<Mark, { d: string; t: string }> = {
   .cmp__cta { margin-top: 3.25rem; }
 
   /* Phones: Plimvy against one alternative at a time. */
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .cmp__pick:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 1.25rem; }
     .cmp__pick button { min-height: 44px; padding: 0 0.25rem; border: 1px solid var(--grey); border-radius: var(--r); background: none; font-weight: 650; font-size: 0.95rem; cursor: pointer; }
     .cmp__pick [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }

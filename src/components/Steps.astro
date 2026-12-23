@@ -9,8 +9,9 @@ const steps = [
 ---
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="container">
-    <div class="section-head">
+    <div class="how__head">
       <h2 id="how-title">How it works</h2>
+      <a class="btn btn--line" href="/how-it-works">See every step</a>
     </div>
     <ol class="steps">
       {steps.map((s) => (
@@ -25,6 +26,7 @@ const steps = [
 </section>
 
 <style>
+  .how__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
   .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.5rem; position: relative; }
   .steps li { display: grid; gap: 0.6rem; align-content: start; padding-top: 2rem; position: relative; border-top: 3px solid var(--ink); }
   .steps li::before { content: ''; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--white); border: 3px solid var(--ink); }

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AdTypes from '../components/AdTypes.astro';
+import WhatYouGet from '../components/WhatYouGet.astro';
+import IndustryLinks from '../components/IndustryLinks.astro';
+import HookSwitcher from '../components/HookSwitcher.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { otherVideo } from '../data/services';
+import { mailto } from '../config';
+---
+<Base
+  title="Services — AI video ads and brand video by Plimvy"
+  description="Three types of AI video ads made from your product photos: problem to solution, product demo and product hero. Plus explainers, tutorials, AI characters and social content."
+  image="/og/services.png"
+>
+  <PageHero
+    title={"One product.\nThe right kind of ad."}
+    lead="We make three types of video ads for Meta and TikTok. You bring the product, we suggest the type that suits it."
+    second={{ href: '/work', label: 'See the work' }}
+    projects={['squishi', 'tundro']}
+  />
+  <section class="section" id="ads" aria-labelledby="types-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="types-title">Three types of video ads</h2>
+        <p>Not sure which one you need? Send the product link and we’ll choose with you.</p>
+      </div>
+      <AdTypes />
+    </div>
+  </section>
+  <HookSwitcher />
+  <WhatYouGet />
+  <section class="section other" id="other" aria-labelledby="other-title">
+    <div class="container other__grid">
+      <div class="other__head">
+        <h2 id="other-title">Ads are where we start.</h2>
+        <p>These are made to order. Tell us what you need and we send one price before any work begins.</p>
+        <a class="btn btn--primary" href={mailto('Video project')}>Tell us what you need</a>
+      </div>
+      <dl>{otherVideo.map((o) => <div><dt>{o.t}</dt><dd>{o.d}</dd></div>)}</dl>
+    </div>
+  </section>
+  <IndustryLinks />
+  <FAQ ids={['one-ad', 'my-product', 'need', 'scripts', 'platforms']} />
+  <CTA />
+</Base>
+
+<style>
+  .other { background: var(--mist); }
+  .other__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
+  .other__head { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+  .other__head p { color: var(--grey); font-size: var(--step-1); line-height: 1.45; max-width: 34ch; }
+  .other dl { border-top: 2px solid var(--ink); }
+  .other dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+  .other dt { font-weight: 700; font-size: var(--step-1); }
+  .other dd { margin: 0; color: var(--grey); }
+  @media (max-width: 900px) { .other__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .other dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

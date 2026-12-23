@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoToAd from '../components/PhotoToAd.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { FREE_AD_TIME, FREE_AD_PATH } from '../config';
+import { plans } from '../data/pricing';
+
+/* Times and rules repeat sections 2 and 3 of /terms. */
+const steps = [
+  { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and what the ad should say. No call.' },
+  { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds of your real product. No payment, no card, and you keep it either way.' },
+  { t: 'You pick a plan', when: 'When you’re ready', d: `A ${plans[0].ads.replace(' ads', '-ad')} pilot or a monthly batch. We send an invoice and ask for your photos, offer and anything you can’t claim.` },
+  { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'Scripts, three hooks per ad, shots, voice, music, captions and edit. Monthly batches arrive on a date we agree at the start.' },
+  { t: 'You ask for changes', when: 'Within 7 days of delivery', d: 'Each ad includes one round of revisions on the script and the edit.' },
+  { t: 'You launch', when: 'Any time', d: 'You get each ad in three formats, plus the hook, body and call to action as separate files. You or your media buyer publish them.' },
+];
+const checks = [
+  { t: 'The product', d: 'Shape, color and label match your photos in every shot.' },
+  { t: 'Hands and faces', d: 'Warped fingers and plastic skin mean the shot is made again.' },
+  { t: 'Text on screen', d: 'Captions and labels are readable and spelled right.' },
+  { t: 'Sound off', d: 'The ad still makes sense on mute.' },
+  { t: 'Claims', d: 'Nothing you told us you can’t say.' },
+];
+const you = ['A link to the product', 'Photos: front, back and a close-up of the label', 'Your current offer', 'Anything you can’t claim', 'Ads you like, if you have any'];
+const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot, voice and track', 'Captions and editing', 'Checking each frame before you see it'];
+---
+<Base
+  title="How it works — Plimvy AI video ads"
+  description={`From a product link to finished ads: a free test ad within ${FREE_AD_TIME}, a pilot in ${plans[0].delivery}, one round of revisions and files ready to upload.`}
+  image="/og/how-it-works.png"
+>
+  <PageHero title={"You send a link.\nWe send finished ads."} lead="Six steps, by email, with a free test ad before you pay for anything." second={{ href: '/pricing', label: 'See pricing' }} projects={['chewdy']} />
+
+  <section class="section" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head"><h2 id="steps-title">From link to launch</h2></div>
+      <ol class="path">
+        {steps.map((s, i) => (
+          <li>
+            <span class="path__n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <div>
+              <p class="path__when">{s.when}</p>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="split-title">
+    <div class="container">
+      <h2 id="split-title">Who does what</h2>
+      <div class="split__grid">
+        <div class="split__you"><h3>You send</h3><ul>{you.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="split__us"><h3>We do</h3><ul>{us.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <PhotoToAd />
+
+  <section class="section" aria-labelledby="check-title">
+    <div class="container check">
+      <div class="check__head">
+        <h2 id="check-title">What we check before you see it</h2>
+        <p class="muted">A person goes through every ad with this list.</p>
+        <a class="btn btn--primary" href={FREE_AD_PATH}>Get a free test ad</a>
+      </div>
+      <dl>{checks.map((c) => <div><dt>{c.t}</dt><dd>{c.d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <FAQ ids={['need', 'time', 'revisions', 'late', 'call', 'agency']} />
+  <CTA />
+</Base>
+
+<style>
+  .path { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+  .path li { display: grid; grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 6fr); gap: 0.5rem 1.5rem; align-items: baseline; padding: clamp(1.25rem, 2.5vw, 1.9rem) 0; border-bottom: 1px solid var(--line); }
+  .path__n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-3); line-height: 1; }
+  .path h3 { font-size: var(--step-2); }
+  .path__when { font-weight: 700; margin-bottom: 0.25rem; }
+  .path__when + p { color: var(--grey); max-width: 52ch; }
+
+  .split { background: var(--pink); padding-block: var(--section); }
+  .split__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(1.75rem, 4vw, 3rem); border-radius: 16px; overflow: hidden; }
+  .split__grid > div { padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+  .split__you { background: var(--white); }
+  .split__us { background: var(--ink); color: #fff; }
+  .split h3 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .split__us h3 { color: var(--hook); }
+  .split ul { list-style: none; padding: 0; }
+  .split li { padding: 0.75rem 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-weight: 550; }
+
+  .check { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
+  .check__head { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+  .check dl { border-top: 2px solid var(--ink); }
+  .check dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+  .check dt { font-weight: 700; font-size: var(--step-1); }
+  .check dd { margin: 0; color: var(--grey); }
+  @media (max-width: 900px) { .check { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .path li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+    .path li > div { grid-column: 2; }
+    .split__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) { .check dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

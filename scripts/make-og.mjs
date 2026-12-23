@@ -43,5 +43,15 @@ const shot = async (out, ...args) => {
 await shot('og.png', 'Video ads built from your real product.', 'AI-native video ad studio for brands, plimvy.com', img('dewlin/product.jpg'));
 mkdirSync(path.join(root, 'public/og'), { recursive: true });
 for (const p of work) await shot(`og/${p.slug}.png`, `${p.idea}.`, `${p.brand}, a spec ad by Plimvy`, img(`${p.slug}/${p.file}.jpg`));
+const pages = {
+  pricing: ['Pay per ad. Know the price first.', 'dewlin'],
+  services: ['One product. The right kind of ad.', 'squishi'],
+  'how-it-works': ['You send a link. We send finished ads.', 'tundro'],
+  'why-plimvy': ['Not a tool. Not a retainer. Finished ads.', 'kirro'],
+  faq: ['Questions and answers', 'chewdy'],
+};
+for (const [out, [title, slug]] of Object.entries(pages)) {
+  await shot(`og/${out}.png`, title, 'AI video ads for brands, plimvy.com', img(`${slug}/${work.find((w) => w.slug === slug).file}.jpg`));
+}
 await browser.close();
 console.log('wrote public/og.png and public/og/*');

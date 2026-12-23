@@ -4,12 +4,12 @@ import Hero from '../components/Hero.astro';
 import PhotoToAd from '../components/PhotoToAd.astro';
 import HookSwitcher from '../components/HookSwitcher.astro';
 import WorkGrid from '../components/WorkGrid.astro';
-import Compare from '../components/Compare.astro';
 import Steps from '../components/Steps.astro';
 import WhatYouGet from '../components/WhatYouGet.astro';
+import WhatWeMake from '../components/WhatWeMake.astro';
+import IndustryLinks from '../components/IndustryLinks.astro';
 import Pricing from '../components/Pricing.astro';
 import Promises from '../components/Promises.astro';
-import NotJustAds from '../components/NotJustAds.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import { FREE_AD_TIME } from '../config';
@@ -24,11 +24,11 @@ import { FREE_AD_TIME } from '../config';
   <HookSwitcher />
   <PhotoToAd />
   <WhatYouGet />
-  <Compare />
+  <WhatWeMake />
+  <IndustryLinks />
   <Steps />
   <Promises />
-  <Pricing />
-  <NotJustAds />
-  <FAQ />
+  <Pricing more />
+  <FAQ ids={['all-ai', 'my-product', 'one-ad', 'need', 'usage', 'cancel']} />
   <CTA />
 </Base>

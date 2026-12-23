@@ -217,3 +217,14 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Branch previews** never built, because Cloudflare needs a `previews` block in `wrangler.jsonc`. It is there now and empty, so previews can't write to the real leads.
 - "Tell us what you need" is an outline button, not a bold link: next to the bold list it could not be told apart.
 - "2 days" is wider than "48 h", so the big numbers in the dark block are smaller on 900-1400 px windows.
+
+## Site structure (reference: superside.com/pricing)
+- Taken from the reference: the order of the menu, a pricing page made of cards, a plan table, "every plan includes", a dark block of facts and a two-column FAQ, and separate pages per service. Not taken: its look, texts, client logos, project counters and ratings. Plimvy has no such numbers yet, so the dark block keeps the terms we can be held to.
+- **Menu:** Services, Industries, Work, Pricing, Why us. Before, Pricing and FAQ only scrolled the home page.
+- **Services are ad types** (problem to solution, demo, hero) because that is what the finished ads show. Other video is one section with "price by quote": no examples and no fixed price exist for it.
+- **Industries** are only those with finished spec ads: beauty, pets, kitchen.
+- **FAQ:** 29 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length (15 to 30 seconds) is the one in the terms.
+- **AI demos are not proof:** copy says an ad shows what the product really does, never that it proves it or was filmed.
+- **Home** is shorter on comparison (now on `/why-plimvy`) and shows six questions. The "Ads are where we start" block became part of "What we make".
+- **Custom** is the fourth price card, by quote, in place of the line "Need more? Email us".
+- No blog: it needs real articles, not filler.

@@ -1,0 +1,68 @@
+---
+/** Dark top of an inner page: heading, one sentence, a button and one to three finished ads. */
+import PhoneVideo from './PhoneVideo.astro';
+import { projectBySlug } from '../data/work';
+import { FREE_AD_PATH } from '../config';
+interface Props {
+  title: string;
+  lead: string;
+  cta?: { href: string; label: string };
+  second?: { href: string; label: string };
+  projects?: string[];
+}
+const { title, lead, cta = { href: FREE_AD_PATH, label: 'Get a free test ad' }, second, projects = [] } = Astro.props;
+const ads = projects.map(projectBySlug);
+---
+<section class:list={['ph on-dark', { 'ph--plain': !ads.length }]} aria-labelledby="page-title">
+  <div class="container ph__grid">
+    <div class="ph__copy">
+      <h1 id="page-title">{title.split('\n').map((line) => <><span>{line}</span>{' '}</>)}</h1>
+      <p>{lead}</p>
+      <div class="ph__actions">
+        <a class="btn btn--hook btn--lg" href={cta.href}>{cta.label}</a>
+        {second && <a class="btn btn--line btn--lg" href={second.href}>{second.label}</a>}
+      </div>
+    </div>
+    {ads.length > 0 && (
+      <ul class={`ph__ads ph__ads--${ads.length}`}>
+        {ads.map((w) => (
+          <li class="is-card">
+            <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} eager />
+            <p><a class="card-link" href={`/work/${w.slug}`}><strong>{w.brand}</strong> Spec ad</a></p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .ph { background: var(--ink); color: #fff; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .ph--plain { padding-block: clamp(3rem, 7vw, 6.5rem); }
+  .ph__grid { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  .ph:not(.ph--plain) .ph__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ph__copy { display: grid; gap: 1.5rem; }
+  /* A line break in the title starts a new line, and each line is balanced so no word is left alone. */
+  .ph h1 span { display: block; text-wrap: balance; }
+  .ph h1 { color: #fff; font-size: clamp(2.3rem, 1.5rem + 3.1vw, 4.25rem); line-height: 1; max-width: 17ch; }
+  .ph--plain h1 { max-width: 18ch; }
+  .ph__copy > p { font-size: var(--step-1); line-height: 1.45; color: var(--on-dark); max-width: 42ch; }
+  .ph__actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 0.5rem; }
+  .ph__ads { list-style: none; padding: 0; display: grid; gap: clamp(0.75rem, 1.5vw, 1.25rem); justify-content: end; grid-template-columns: repeat(var(--n, 1), minmax(0, 260px)); }
+  .ph__ads--2 { --n: 2; }
+  .ph__ads--3 { --n: 3; }
+  .ph__ads p { margin-top: 0.6rem; font-size: 0.9rem; color: var(--on-dark-dim); }
+  .ph__ads strong { color: #fff; }
+  /* Three small videos: the sound button would cover the captions. Sound is on the project page. */
+  .ph__ads--3 :global(.phone__sound) { display: none; }
+  @media (max-width: 480px) {
+    .ph__actions .btn { padding-inline: 1.05rem; font-size: 1rem; }
+    .ph__actions { gap: 0.6rem; }
+    .ph__ads--3 strong { display: block; }
+  }
+  @media (max-width: 860px) {
+    .ph:not(.ph--plain) .ph__grid { grid-template-columns: minmax(0, 1fr); }
+    .ph__ads { justify-content: start; }
+    .ph__ads--1 { grid-template-columns: minmax(0, 200px); }
+  }
+</style>

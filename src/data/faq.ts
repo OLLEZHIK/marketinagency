@@ -1,14 +1,128 @@
-export interface Faq { q: string; a: string }
+/**
+ * Every question on the site. /faq shows all groups; other pages pick questions by id with `pick()`.
+ * Answers about delivery, money and rights repeat /terms: change both together.
+ */
+import { ADS_PER_PLAN, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
+import { plans } from './pricing';
 
-export const faq: Faq[] = [
-  { q: 'Is it really all AI?', a: 'Yes. No actors or shoots. We generate every shot from your real product photos, and a human directs, edits and checks every ad.' },
-  { q: 'Will it look like cheap AI?', a: 'That’s the problem we’re built to solve. Every shot is checked against your product photos, and anything with AI tells (warped hands, melted text, plastic skin) gets regenerated. The free 10-second ad lets you judge for yourself.' },
-  { q: 'What do you need from me?', a: 'A product link and photos, your offer, and anything you can’t claim. Optional: ads you like.' },
-  { q: 'Do you write the scripts?', a: 'Yes, scripts and hooks are included. If you or your agency already have a strategy, we follow it.' },
-  { q: 'Can I use the ads anywhere?', a: 'Yes. You get full usage rights for paid and organic use, with no expiry.' },
-  { q: 'Revisions?', a: 'Each ad includes one round of revisions on script and edit.' },
-  { q: 'Do you run the ads?', a: 'No. We make the creative. You or your media buyer run it, and we’ll happily work with your agency.' },
-  { q: 'Are AI presenters allowed?', a: 'Yes, as presenters. They demonstrate your product; they never pretend to be customers or give testimonials. Platforms may require an AI label; we tell you where.' },
-  { q: 'How do I pay?', a: 'By card or bank transfer against an invoice from our EU company. Prices in USD; EUR on request.' },
-  { q: 'How do I cancel?', a: 'Email us. That’s it.' },
+export interface Faq { id: string; q: string; a: string[] }
+export interface FaqGroup { id: string; title: string; items: Faq[] }
+
+const plan = (k: 'pilot' | 'starter' | 'growth') => plans.find((p) => p.key === k)!;
+
+export const faqGroups: FaqGroup[] = [
+  {
+    id: 'ads', title: 'The ads',
+    items: [
+      { id: 'all-ai', q: 'Is everything really made with AI?', a: [
+        'Every shot and every presenter is. There are no actors and no shoots, so you don’t send samples or book a studio.',
+        'The decisions are not. A person directs the ad, edits it and checks it before you see it.',
+      ] },
+      { id: 'cheap-ai', q: 'Will it look like cheap AI?', a: [
+        'That is the problem we work on most. Warped hands, melted text and plastic skin are the usual giveaways, and a shot that has them gets made again.',
+        'You don’t have to take our word for it. The free test ad shows you the quality on your own product.',
+      ] },
+      { id: 'my-product', q: 'Will the ad show my exact product?', a: [
+        'Yes. We build the shots from your product photos and compare every shot with them: the shape, the color, the label. If the product drifts, we redo the shot.',
+        'Clear photos help. The front, the back and a close-up of the label are a good start.',
+      ] },
+      { id: 'one-ad', q: 'What exactly do I get for one ad?', a: [
+        'One idea with three different openings, in 9:16, 4:5 and 1:1, with captions, voice and music.',
+        'You also get the hook, the body and the call to action as separate files, so you or your media buyer can recombine them later.',
+      ] },
+      { id: 'three-hooks', q: 'Why three hooks in every ad?', a: [
+        'A hook is the first two seconds, the part that decides if anyone watches the rest. Nobody can tell in advance which one will work for your buyers.',
+        'With three openings of the same ad you can test that, instead of paying for three separate ads.',
+      ] },
+      { id: 'length', q: 'How long are the ads?', a: ['Between 15 and 30 seconds. The free test ad is 10 seconds.'] },
+      { id: 'platforms', q: 'Which platforms are they for?', a: [
+        'We make them for Meta and TikTok. 9:16 fits Reels, Stories and TikTok, and 4:5 and 1:1 fit the feed.',
+        'The files are yours to use elsewhere too: your website, email or YouTube Shorts.',
+      ] },
+      { id: 'other-video', q: 'Do you make anything besides ads?', a: [
+        `Yes: explainers, tutorials, AI characters and social content. These don’t have a fixed price, so write to ${CONTACT_EMAIL} with what you need and we’ll quote it.`,
+      ] },
+    ],
+  },
+  {
+    id: 'process', title: 'Working together',
+    items: [
+      { id: 'need', q: 'What do you need from me?', a: [
+        'A link to the product, your photos, your current offer, and anything you can’t claim. Ads you like are welcome but not required.',
+      ] },
+      { id: 'scripts', q: 'Do you write the scripts?', a: [
+        'Yes. Scripts and hooks are part of every ad. If you or your agency already have a strategy, we follow it.',
+      ] },
+      { id: 'time', q: 'How long does it take?', a: [
+        `The free test ad takes up to ${FREE_AD_TIME}. The pilot takes ${plan('pilot').delivery}, counted from payment and your product materials.`,
+        'Monthly plans arrive on a fixed date each month, which we agree when you start.',
+      ] },
+      { id: 'revisions', q: 'Can I ask for changes?', a: [
+        'Yes. Each ad includes one round of revisions on the script and the edit. Send them within 7 days of delivery.',
+        'A new concept, a different product or a new brief after you approved the first one counts as a new ad.',
+      ] },
+      { id: 'late', q: 'What if you are late?', a: [
+        'If a paid batch misses its date because of us, we add 2 extra ads to it at no charge. If your materials or approval come late, the date moves by the same amount.',
+      ] },
+      { id: 'call', q: 'Do we need a call?', a: ['No. You can send a product link today and do the rest by email.'] },
+      { id: 'agency', q: 'Can you work with my agency or media buyer?', a: [
+        'Yes. They can send the brief and get the files directly. We make the creative and leave the media plan to them.',
+      ] },
+      { id: 'run-ads', q: 'Do you run the ads too?', a: ['No. We make the ads. You or your media buyer publish them and manage the budget.'] },
+    ],
+  },
+  {
+    id: 'price', title: 'Price and payment',
+    items: [
+      { id: 'free', q: 'Is the test ad really free?', a: [
+        'Yes. No payment, no card, and nothing you have to buy afterwards. The ad is yours to keep and use.',
+        'We follow up once by email. After that it’s your call.',
+      ] },
+      { id: 'which-plan', q: 'Which plan should I start with?', a: [
+        `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads}, paid once, ${plan('pilot').price}.`,
+        `Starter fits brands that need new ads every month: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for your 3 weakest ads.`,
+      ] },
+      { id: 'credits', q: 'Are there credits or hidden fees?', a: [
+        'No. You pay a fixed price for a fixed number of ads. Scripts, hooks, formats, voice, music and one round of revisions are included.',
+        'Prices don’t include VAT, which is added where it applies.',
+      ] },
+      { id: 'pay', q: 'How do I pay?', a: [
+        'By card, or by bank transfer against an invoice from our EU company. The pilot is paid up front and monthly plans at the start of each month. Prices are in USD, or EUR on request.',
+      ] },
+      { id: 'cancel', q: 'How do I cancel a monthly plan?', a: [
+        'Send us an email, any time. You keep the month you’ve paid for and we don’t charge you again.',
+        'We also email you 3 days before each renewal, so it never comes as a surprise.',
+      ] },
+      { id: 'rollover', q: 'Do unused ads carry over?', a: ['No, not unless we agreed on it in writing. If you see a quiet month coming, tell us early.'] },
+      { id: 'more-ads', q: `What if I need more than ${ADS_PER_PLAN.growth} ads a month?`, a: [`Write to ${CONTACT_EMAIL} with the number and the products, and we’ll send a price.`] },
+    ],
+  },
+  {
+    id: 'rights', title: 'Rights and rules',
+    items: [
+      { id: 'usage', q: 'Where can I use the ads, and for how long?', a: [
+        'Anywhere, with no end date. Once an ad is paid for, you can publish it, edit it and run it as paid or organic content worldwide. The voice and music are licensed for advertising.',
+      ] },
+      { id: 'portfolio', q: 'Will you show my ads in your portfolio?', a: ['Only if you say yes in writing. It’s a separate checkbox in our form and it’s off by default.'] },
+      { id: 'presenters', q: 'Are AI presenters allowed?', a: [
+        'Yes, as presenters. Ours show the product and explain it. They never pretend to be a customer and never give a testimonial.',
+      ] },
+      { id: 'label', q: 'Do I have to label the ads as AI?', a: [
+        'Meta and TikTok may ask for a label on AI-made content. We tell you where one is likely needed, and you switch it on when you publish.',
+      ] },
+      { id: 'claims', q: 'Who checks the claims in the ad?', a: [
+        'You approve them before the ad runs, because you know what you can prove. Tell us what you can’t say and we keep it out of the script.',
+      ] },
+      { id: 'results', q: 'Do you guarantee results?', a: [
+        'No. Sales also depend on your offer, your site and your budget, and we don’t control those. We promise good creative, on time.',
+      ] },
+    ],
+  },
 ];
+
+const all = faqGroups.flatMap((g) => g.items);
+export const pick = (...ids: string[]): Faq[] => ids.map((id) => {
+  const f = all.find((x) => x.id === id);
+  if (!f) throw new Error(`No question "${id}" in src/data/faq.ts`);
+  return f;
+});
