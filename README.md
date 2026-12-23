@@ -108,7 +108,7 @@ New schema changes go in `migrations/000N_*.sql`, applied with `npm run db:migra
 
 ### Emails about leads
 
-`worker/email.ts` runs after a lead is saved. If an email fails, the lead is still saved, the visitor still sees the success message, and the Worker's logs show the lead id and the reason.
+`worker/email.ts` runs after a lead is saved. If an email fails, the lead is still saved, the visitor still sees the success message, and the reason is in the Worker's logs and in the lead's `email_status` column: `sent` (Cloudflare accepted the email, which is not proof that it reached the inbox) or `failed: …`.
 
 **You get an email about every lead.** One-time setup, free on every plan:
 

@@ -11,7 +11,6 @@ import { isEmail, isUrl, normUrl } from '../src/lib/validate';
 
 interface Env extends EmailEnv {
   ASSETS: Fetcher;
-  DB: D1Database;
   /** Secret used to hash IPs for rate limiting (wrangler secret put IP_SALT). */
   IP_SALT?: string;
 }

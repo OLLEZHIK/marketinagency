@@ -1,6 +1,6 @@
 /**
  * Emails about a new lead, sent with the Cloudflare `send_email` binding.
- * Runs after the lead is saved and never throws: a failed email only leaves a log line.
+ * Runs after the lead is saved and never throws: a failed email leaves a log line and `leads.email_status`.
  */
 import { BRAND, CONTACT_EMAIL, DOMAIN, FREE_AD_TIME } from '../src/config';
 
@@ -20,6 +20,7 @@ export interface Lead {
 }
 
 export interface EmailEnv {
+  DB: D1Database;
   EMAIL: SendEmail;
   /** Secret: where to send new leads. Must be a verified destination address in Email Routing. */
   LEAD_NOTIFY_EMAIL?: string;
@@ -31,23 +32,40 @@ const FROM = { email: `leads@${DOMAIN}`, name: BRAND };
 const oneLine = (s: string) => s.replace(/[\p{Cc}\u2028\u2029]+/gu, ' ').trim();
 
 export async function sendLeadEmails(env: EmailEnv, lead: Lead) {
-  const jobs = [attempt(lead.id, 'notification', () => notifyOwner(env, lead))];
+  const jobs: Promise<unknown>[] = [
+    attempt(lead.id, 'notification', () => notifyOwner(env, lead)).then((status) => saveStatus(env, lead.id, status)),
+  ];
   if (env.SEND_LEAD_CONFIRMATION === 'true') {
     jobs.push(attempt(lead.id, 'confirmation', () => confirmToLead(env, lead)));
   }
   await Promise.all(jobs);
 }
 
+/** Returns "sent" (Cloudflare took the email, not proof of delivery) or "failed: <code> <reason>". */
 async function attempt(id: number, kind: string, send: () => Promise<unknown>) {
   try {
     await send();
+    return 'sent';
   } catch (e) {
-    console.error(`Lead ${id}: ${kind} email failed`, e instanceof Error ? e.message : e);
+    const code = (e as { code?: unknown } | null)?.code;
+    const reason = [code, e instanceof Error ? e.message : e].filter(Boolean).join(' ');
+    console.error(`Lead ${id}: ${kind} email failed`, reason);
+    // No addresses in the database copy: the owner's one is a secret.
+    return `failed: ${oneLine(reason).replace(/[^\s<>"']+@[^\s<>"']+/g, '[address]')}`.slice(0, 300);
   }
 }
 
-function notifyOwner(env: EmailEnv, lead: Lead) {
-  if (!env.LEAD_NOTIFY_EMAIL) throw new Error('LEAD_NOTIFY_EMAIL is not set');
+async function saveStatus(env: EmailEnv, id: number, status: string) {
+  try {
+    await env.DB.prepare('UPDATE leads SET email_status = ?1 WHERE id = ?2').bind(status, id).run();
+  } catch (e) {
+    console.error(`Lead ${id}: email status not saved`, e instanceof Error ? e.message : e);
+  }
+}
+
+async function notifyOwner(env: EmailEnv, lead: Lead) {
+  const to = env.LEAD_NOTIFY_EMAIL?.trim();
+  if (!to) throw new Error('LEAD_NOTIFY_EMAIL is not set');
   const rows: [string, string | number][] = [
     ['Lead', lead.id],
     ['Plan', lead.plan],
@@ -64,7 +82,7 @@ function notifyOwner(env: EmailEnv, lead: Lead) {
   ];
   return env.EMAIL.send({
     from: FROM,
-    to: env.LEAD_NOTIFY_EMAIL,
+    to,
     replyTo: lead.email,
     subject: oneLine(`New lead: ${lead.website} (${lead.plan}, ${lead.ad_spend})`).slice(0, 300),
     text: rows.map(([k, v]) => `${k}: ${v || '-'}`).join('\n'),
