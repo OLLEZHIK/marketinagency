@@ -205,3 +205,14 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Prices changed by the owner: Pilot $300, Starter $800, Growth $1,300 (per ad $100, $80, $65).
 - On phones the ribbon moves right to left at about 44 px/s and a tap no longer stops it (hover pause is for a mouse only). With the system setting "Reduce Motion" on, it stays still and can be swiped.
 - "Your product, not a lookalike" now pairs Tundro: a photo of the tumbler in its box next to the Tundro ad, because both show the front, the engraving and the handle from the same side. The photo is captioned "Spec product": it is AI-made and the brand is invented.
+
+## Audit v3: leads, promises, pilot
+- **Every lead is emailed to the owner** after it is saved in D1. The address is a Worker secret. The confirmation to the lead is built and off, see README. It repeats only the links, not the free text, so nobody can use the form to send their own message to a stranger.
+- **"2 business days"** is the one promise for the free ad, from `FREE_AD_TIME`.
+- **Claims match a one-person studio**: "A person directs", "Recommended" instead of "Most popular", first comparison row "Who does the work". Call booking and Cal.com appear in the privacy policy only when `BOOKING_URL` is set.
+- **`/pilot`** shares its form and layout with `/free-ad`. "What happens next" there repeats sections 2 and 3 of the terms.
+- **Source** is `utm_source` or the referring host, carried between pages as `?src=`. Links to a section of the same page are left alone, or they would reload it.
+- **Same field rules in the browser and the Worker** (`src/lib/validate.ts`). Without JavaScript the Worker shows the form again with the error, the marked field and everything already typed; before, the error was invisible there.
+- **Tundro in "Your product, not a lookalike"** starts at second 2.0, where the colour matches the photo.
+- "Tell us what you need" is an outline button, not a bold link: next to the bold list it could not be told apart.
+- "2 days" is wider than "48 h", so the big numbers in the dark block are smaller on 900-1400 px windows.

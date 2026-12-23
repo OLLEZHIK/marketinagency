@@ -1,6 +1,6 @@
 ---
 import { plans } from '../data/pricing';
-import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
+import { BOOKING_URL, FREE_AD_PATH, PILOT_PATH, CONTACT_EMAIL } from '../config';
 ---
 <section class="section" id="pricing" aria-labelledby="pricing-title">
   <div class="container">
@@ -12,7 +12,7 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
         <li class:list={['plan', { 'plan--featured': p.featured }]}>
           <div class="plan__top">
             <h3>{p.name}</h3>
-            {p.featured && <span class="plan__badge">Most popular</span>}
+            {p.featured && <span class="plan__badge">Recommended</span>}
           </div>
           <p class="plan__price"><span class="plan__amount">{p.price}</span> <span class="plan__period">{p.period}</span></p>
           <p class="plan__perad"><strong>{p.ads}</strong>, {p.perAd} per ad</p>
@@ -23,7 +23,14 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
             {p.extras && <div><dt>Extras</dt><dd>{p.extras}</dd></div>}
           </dl>
           <div class="plan__cta">
-            <a class={`btn ${p.featured ? 'btn--hook' : 'btn--primary'}`} href={FREE_AD_PATH}>Start with a free test ad</a>
+            {p.key === 'pilot' ? (
+              <>
+                <a class="btn btn--primary" href={PILOT_PATH}>Start the pilot</a>
+                <a class="text-link plan__alt" href={FREE_AD_PATH}>or get a free test ad first</a>
+              </>
+            ) : (
+              <a class={`btn ${p.featured ? 'btn--hook' : 'btn--primary'}`} href={FREE_AD_PATH}>Start with a free test ad</a>
+            )}
             {BOOKING_URL && <a class="btn btn--line plan__call" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>}
           </div>
         </li>
@@ -65,7 +72,7 @@ import { BOOKING_URL, FREE_AD_PATH, CONTACT_EMAIL } from '../config';
   .plan--featured .btn--line { border-color: #fff; color: #fff; }
   .plan--featured .btn--line:hover { background: #fff; color: var(--ink); }
   .plan--featured .text-link { color: #fff; }
-  .plan__call { font-size: 0.95rem; }
+  .plan__call, .plan__alt { font-size: 0.95rem; }
   .plans__note { margin-top: 1.5rem; max-width: 60ch; }
   @media (max-width: 900px) {
     .plans { grid-template-columns: minmax(0, 1fr); }

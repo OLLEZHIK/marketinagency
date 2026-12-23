@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { FREE_AD_TIME } from '../config';
 ---
-<Base title="Thank you — Plimvy" description="Your free ad request is in." indexable={false}>
+<Base title="Thank you — Plimvy" description="Your request is in." indexable={false}>
   <section class="section">
     <div class="container" style="display:grid;gap:1.5rem;justify-items:start;max-width:52rem">
       <h1>Got it. Thank you.</h1>
-      <p class="lead">We’ll reply within one business day. Your free 10-second ad lands in your inbox within 48 hours (business days).</p>
+      <p class="lead">We’ll reply within one business day with the next step. Free test ads arrive within {FREE_AD_TIME}.</p>
       <a class="btn btn--line" href="/#work">See more work while you wait</a>
     </div>
   </section>

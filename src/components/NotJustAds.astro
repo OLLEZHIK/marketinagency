@@ -1,9 +1,11 @@
 ---
+import { mailto } from '../config';
 ---
 <section class="more" aria-labelledby="more-title">
   <div class="container more__inner">
     <h2 id="more-title">Ads are where we start.</h2>
-    <p>We also make <span>explainers, tutorials, AI characters and social content.</span> Ask for samples.</p>
+    <p>We can also make <span>explainers, tutorials, AI characters and social content.</span></p>
+    <a class="btn btn--line more__cta" href={mailto()}>Tell us what you need</a>
   </div>
 </section>
 
@@ -11,7 +13,8 @@
   .more { background: var(--mist); padding-block: clamp(2.5rem, 5vw, 4rem); }
   .more__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem 3rem; align-items: baseline; }
   .more h2 { font-size: var(--step-2); letter-spacing: 0.01em; word-spacing: 0.1em; }
+  .more__cta { grid-column: 2; justify-self: start; margin-top: 0.5rem; }
   .more p { font-size: var(--step-1); line-height: 1.45; color: var(--grey); }
   .more p span { color: var(--ink); font-weight: 600; }
-  @media (max-width: 800px) { .more__inner { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 800px) { .more__inner { grid-template-columns: minmax(0, 1fr); } .more__cta { grid-column: 1; } }
 </style>

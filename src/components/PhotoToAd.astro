@@ -2,6 +2,7 @@
 import PhoneVideo from './PhoneVideo.astro';
 import { projectBySlug } from '../data/work';
 const ad = projectBySlug('tundro');
+/* The ad from second 2.0 on: the opening car selfie makes the tumbler look brighter than the photo next to it. */
 ---
 <section class="section proof" aria-labelledby="proof-title">
   <div class="container proof__grid">
@@ -20,7 +21,7 @@ const ad = projectBySlug('tundro');
         <figcaption>Spec product</figcaption>
       </figure>
       <figure>
-        <PhoneVideo id={ad.slug} file={ad.file} label={`${ad.brand} ad: ${ad.idea}`} />
+        <PhoneVideo id={ad.slug} file="tundro_proof_9x16" label={`${ad.brand} ad: ${ad.idea}`} />
         <figcaption>The ad</figcaption>
       </figure>
     </div>

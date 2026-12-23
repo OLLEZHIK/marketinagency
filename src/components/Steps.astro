@@ -1,7 +1,8 @@
 ---
+import { FREE_AD_TIME } from '../config';
 const steps = [
   { when: 'Today', t: 'Send a product link.', d: 'Two minutes, no call.' },
-  { when: 'Within 48 hours', t: 'Get a free test ad.', d: 'No payment, no card.' },
+  { when: `Within ${FREE_AD_TIME}`, t: 'Get a free test ad.', d: 'No payment, no card.' },
   { when: 'When you’re ready', t: 'Pick a plan.', d: 'A 3-ad pilot or monthly.' },
   { when: 'Same date each month', t: 'Get your batch.', d: 'Ready to upload.' },
 ];

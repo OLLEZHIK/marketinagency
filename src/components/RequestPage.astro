@@ -1,0 +1,41 @@
+---
+/* Shared layout of the two request pages, /free-ad and /pilot: heading, form (slot), "What happens next". */
+interface Props { heading: string; lead: string; next: { t: string; d?: string }[] }
+const { heading, lead, next } = Astro.props;
+---
+<section class="section free">
+  <div class="container free__grid">
+    <div class="free__main">
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+
+    <aside class="free__next" aria-labelledby="next-title">
+      <h2 id="next-title">What happens next</h2>
+      <ol>
+        {next.map((n, i) => (
+          <li>
+            <span class="free__n" aria-hidden="true">{i + 1}</span>
+            <div><strong>{n.t}</strong>{n.d && <p class="muted">{n.d}</p>}</div>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .free { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .free__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem clamp(1rem, 2.4vw, 2rem); }
+  .free__main { grid-column: 1 / span 7; display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+  .free__next { grid-column: 9 / span 4; align-self: start; padding: 2rem; background: var(--mist); border-radius: var(--r); }
+  .free__next h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
+  .free__next ol { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+  .free__next li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.75rem; }
+  .free__n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.6rem; line-height: 1; color: var(--accent-on-light); }
+  .free__next p { font-size: 0.95rem; margin-top: 0.2rem; }
+  @media (max-width: 1000px) {
+    .free__main, .free__next { grid-column: 1 / -1; }
+  }
+</style>

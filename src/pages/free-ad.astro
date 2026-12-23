@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import FreeAdForm from '../components/FreeAdForm.astro';
-import { FREE_AD_FORM_URL, BOOKING_URL } from '../config';
+import RequestPage from '../components/RequestPage.astro';
+import { FREE_AD_FORM_URL, FREE_AD_TIME, BOOKING_URL } from '../config';
 
 /*
  * Tally form (created by the owner) should have these fields, in this order:
@@ -27,72 +28,41 @@ const toEmbed = (u: string) => {
 const embedSrc = FREE_AD_FORM_URL ? toEmbed(FREE_AD_FORM_URL) : null;
 
 const next = [
-  { t: 'We reply within one business day.', d: '' },
-  { t: 'Your ad arrives within 48 hours.', d: 'Yours to keep.' },
-  { t: 'You decide.', d: 'No follow-up chasing.' },
+  { t: 'We reply within one business day.' },
+  { t: `Your ad arrives within ${FREE_AD_TIME}.`, d: 'Yours to keep.' },
+  { t: 'You decide.', d: 'One follow-up from us, then it’s your call.' },
 ];
 ---
 <Base
   title="Get a free test ad — Plimvy"
-  description="Send a product link and get a free 10-second AI video ad of your real product within 48 hours. No payment, no card, no call needed."
+  description={`Send a product link and get a free 10-second AI video ad of your real product within ${FREE_AD_TIME}. No payment, no card, no call needed.`}
 >
-  <section class="section free">
-    <div class="container free__grid">
-      <div class="free__main">
-        <h1>Get a free test ad</h1>
-        <p class="lead">A 10-second ad of your product, ready in 48 hours. No payment, no card.</p>
-
-        {embedSrc ? (
-          <div class="free__form">
-            <iframe
-              data-tally-src={embedSrc}
-              src={embedSrc}
-              loading="lazy"
-              width="100%"
-              height="620"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-              title="Free 10-second ad request form"
-            ></iframe>
-            <script is:inline async src="https://tally.so/widgets/embed.js" onload="window.Tally && window.Tally.loadEmbeds()"></script>
-          </div>
-        ) : (
-          <FreeAdForm />
-        )}
-        {BOOKING_URL && (
-          <p class="free__call muted">Rather talk first? <a class="text-link" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>.</p>
-        )}
+  <RequestPage heading="Get a free test ad" lead={`A 10-second ad of your product, ready in ${FREE_AD_TIME}. No payment, no card.`} next={next}>
+    {embedSrc ? (
+      <div class="free__form">
+        <iframe
+          data-tally-src={embedSrc}
+          src={embedSrc}
+          loading="lazy"
+          width="100%"
+          height="620"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Free 10-second ad request form"
+        ></iframe>
+        <script is:inline async src="https://tally.so/widgets/embed.js" onload="window.Tally && window.Tally.loadEmbeds()"></script>
       </div>
-
-      <aside class="free__next" aria-labelledby="next-title">
-        <h2 id="next-title">What happens next</h2>
-        <ol>
-          {next.map((n, i) => (
-            <li>
-              <span class="free__n" aria-hidden="true">{i + 1}</span>
-              <div><strong>{n.t}</strong>{n.d && <p class="muted">{n.d}</p>}</div>
-            </li>
-          ))}
-        </ol>
-      </aside>
-    </div>
-  </section>
+    ) : (
+      <FreeAdForm />
+    )}
+    {BOOKING_URL && (
+      <p class="free__call muted">Rather talk first? <a class="text-link" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>.</p>
+    )}
+  </RequestPage>
 </Base>
 
 <style>
-  .free { padding-top: clamp(2.5rem, 6vw, 5rem); }
-  .free__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem clamp(1rem, 2.4vw, 2rem); }
-  .free__main { grid-column: 1 / span 7; display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
   .free__form { width: 100%; }
   .free__form iframe { width: 100%; border: 0; min-height: 520px; }
-  .free__next { grid-column: 9 / span 4; align-self: start; padding: 2rem; background: var(--mist); border-radius: var(--r); }
-  .free__next h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
-  .free__next ol { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
-  .free__next li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.75rem; }
-  .free__n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.6rem; line-height: 1; color: var(--accent-on-light); }
-  .free__next p { font-size: 0.95rem; margin-top: 0.2rem; }
-  @media (max-width: 1000px) {
-    .free__main, .free__next { grid-column: 1 / -1; }
-  }
 </style>

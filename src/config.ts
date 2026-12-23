@@ -33,6 +33,9 @@ export const ADS_PER_PLAN = {
   growth: 20,
 } as const;
 
+/** When the free test ad arrives. Used in every place that promises it. */
+export const FREE_AD_TIME = '2 business days';
+
 /** Company details for the footer, terms and privacy. Empty → line is omitted. */
 export const COMPANY_LEGAL_NAME = ''; // TODO: Estonian OÜ name
 export const COMPANY_REG_CODE = ''; // TODO
@@ -68,6 +71,8 @@ export const mailto = (subject?: string, body?: string) => {
 
 /** Primary CTA destination for the free ad. */
 export const FREE_AD_PATH = '/free-ad';
+/** Where the pilot is ordered. */
+export const PILOT_PATH = '/pilot';
 
 export const companyLine = () =>
   [
