@@ -41,7 +41,8 @@ Each project is one entry in `src/data/work.ts` and gets a card on the home page
 | `<slug>/scenes/N.jpg` | Scene pictures on the project page (generated) |
 | `chewdy/chewdy_H0N_9x16_hook.mp4` + `.jpg` | Silent 2-second openings in the hook block (generated) |
 | `<slug>/<file>_reel.mp4` + `.jpg` | Small silent 8-second clips for the home page ribbon (generated) |
-| `dewlin/product.jpg` | "Your product, not a lookalike": AI-made photo of the invented product |
+| `tundro/product.jpg` | "Your product, not a lookalike": AI-made photo of the invented product, next to the Tundro ad |
+| `dewlin/product.jpg` | Social picture `og.png` (`npm run og`) |
 | `dewlin/format_9x16.jpg`, `_4x5`, `_1x1` | "What you get for one ad": one AI-made photo framed three ways |
 
 **Add a project:** put the `.mp4` and `.jpg` in `public/media/<slug>/`, add an entry to `src/data/work.ts`, then run:

@@ -1,7 +1,7 @@
 ---
 import PhoneVideo from './PhoneVideo.astro';
 import { projectBySlug } from '../data/work';
-const ad = projectBySlug('dewlin');
+const ad = projectBySlug('tundro');
 ---
 <section class="section proof" aria-labelledby="proof-title">
   <div class="container proof__grid">
@@ -16,8 +16,8 @@ const ad = projectBySlug('dewlin');
     </div>
     <div class="proof__pair">
       <figure>
-        <div class="phone"><img src="/media/dewlin/product.jpg" width="720" height="1280" alt="Dewlin barrier serum: a pink glass bottle on an oak table by a window" loading="lazy" /></div>
-        <figcaption>Product photo</figcaption>
+        <div class="phone"><img src="/media/tundro/product.jpg" width="720" height="1280" alt="Tundro 40 oz tumbler, light blue with an orange straw, in its open white box" loading="lazy" /></div>
+        <figcaption>Spec product</figcaption>
       </figure>
       <figure>
         <PhoneVideo id={ad.slug} file={ad.file} label={`${ad.brand} ad: ${ad.idea}`} />

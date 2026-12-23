@@ -201,6 +201,7 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 
 ## Ribbon, photos and prices
 - The ribbon at the top never shows the same product twice in a row, also where it loops. All its clips play at once from the start; to keep that light they are 8-second silent copies (432 px wide), without a sound button. The sound is on the project page.
-- "What you get for one ad" and "Your product, not a lookalike" use realistic photos of the Dewlin range, generated from the ad's own product so labels match.
+- "What you get for one ad" uses realistic photos of the Dewlin range, generated from the ad's own product so labels match.
 - Prices changed by the owner: Pilot $300, Starter $800, Growth $1,300 (per ad $100, $80, $65).
 - On phones the ribbon moves right to left at about 44 px/s and a tap no longer stops it (hover pause is for a mouse only). With the system setting "Reduce Motion" on, it stays still and can be swiped.
+- "Your product, not a lookalike" now pairs Tundro: a photo of the tumbler in its box next to the Tundro ad, because both show the front, the engraving and the handle from the same side. The photo is captioned "Spec product": it is AI-made and the brand is invented.
