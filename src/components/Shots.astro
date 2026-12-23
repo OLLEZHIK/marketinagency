@@ -1,0 +1,37 @@
+---
+/** Four stills from finished ads, each with the job it does. */
+import type { Shot } from '../data/services';
+import { projectBySlug } from '../data/work';
+interface Props { title: string; shots: Shot[]; ordered?: boolean }
+const { title, shots, ordered = false } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
+---
+<section class="section" aria-labelledby="shots-title">
+  <div class="container">
+    <div class="section-head"><h2 id="shots-title">{title}</h2></div>
+    <List class="shots">
+      {shots.map((s) => (
+        <li>
+          <img src={`/media/${s.project}/scenes/${s.scene}.jpg`} width="360" height="640" loading="lazy" alt={`Shot from the ${projectBySlug(s.project).brand} spec ad`} />
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </List>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .shots { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(1rem, 2vw, 1.75rem); }
+  .shots img { width: 100%; height: auto; border-radius: var(--r-phone); margin-bottom: 1.1rem; }
+  .shots h3 { margin-bottom: 0.4rem; }
+  .shots p { color: var(--grey); }
+  @media (max-width: 800px) {
+    .shots { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .shots li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+    .shots img { margin: 0; border-radius: 10px; }
+  }
+</style>

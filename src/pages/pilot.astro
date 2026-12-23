@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import RequestPage from '../components/RequestPage.astro';
+import FreeAdForm from '../components/FreeAdForm.astro';
+import { ADS_PER_PLAN, PRICES, formatPrice } from '../config';
+import { plans } from '../data/pricing';
+
+const ads = ADS_PER_PLAN.pilot;
+const price = formatPrice(PRICES.pilot);
+const { delivery } = plans.find((p) => p.key === 'pilot')!;
+
+/* Same terms as sections 2 and 3 of /terms. */
+const next = [
+  { t: 'We reply within one business day.', d: 'With your invoice and next steps.' },
+  { t: `Your ${ads} ads arrive in ${delivery}.`, d: 'Counted from payment and your product materials.' },
+  { t: 'You ask for changes.', d: 'One round of revisions per ad is included.' },
+];
+---
+<Base
+  title="Start your pilot — Plimvy"
+  description={`${ads} AI video ads of your real product for ${price}, delivered in ${delivery}. Three hooks and three formats in every ad.`}
+>
+  <RequestPage
+    heading="Start your pilot"
+    lead={`${ads} ads for ${price}, delivered in ${delivery}. Send the product and we reply with an invoice.`}
+    next={next}
+  >
+    <FreeAdForm plan="pilot" />
+  </RequestPage>
+</Base>

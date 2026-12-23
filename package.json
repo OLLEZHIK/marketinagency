@@ -12,7 +12,7 @@
     "stills": "node scripts/make-stills.mjs",
     "og": "node scripts/make-og.mjs",
     "dev:worker": "astro build && wrangler d1 migrations apply plimvy-leads --local && wrangler dev",
-    "leads": "wrangler d1 execute plimvy-leads --remote --command \"SELECT id, created_at, name, email, website, product_url, platforms, ad_spend, status FROM leads ORDER BY id DESC LIMIT 50\"",
+    "leads": "wrangler d1 execute plimvy-leads --remote --command \"SELECT id, created_at, name, email, website, product_url, platforms, ad_spend, plan, source, portfolio_ok, status FROM leads ORDER BY id DESC LIMIT 50\"",
     "db:migrate": "wrangler d1 migrations apply plimvy-leads --remote"
   },
   "dependencies": {

@@ -1,0 +1,23 @@
+---
+/** Four things that are part of every plan. */
+const items = [
+  { t: 'Scripts and hooks', d: 'We write them. If you already have a strategy, we follow it.' },
+  { t: 'Your real product', d: 'Every shot is compared with your photos before you see it.' },
+  { t: 'Full usage rights', d: 'Paid and organic, worldwide, with no end date.' },
+  { t: 'Files you can recombine', d: 'Hook, body and call to action also come as separate files.' },
+];
+---
+<section class="section" aria-labelledby="inc-title">
+  <div class="container">
+    <div class="section-head"><h2 id="inc-title">Every plan includes</h2></div>
+    <ul class="inc">{items.map((i) => <li><h3>{i.t}</h3><p>{i.d}</p></li>)}</ul>
+  </div>
+</section>
+<style>
+  .inc { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem clamp(1rem, 2.4vw, 2rem); }
+  .inc li { border-top: 2px solid var(--ink); padding-top: 1.1rem; }
+  .inc h3 { margin-bottom: 0.5rem; }
+  .inc p { color: var(--grey); }
+  @media (max-width: 900px) { .inc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .inc { grid-template-columns: minmax(0, 1fr); } }
+</style>

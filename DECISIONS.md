@@ -205,3 +205,27 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - Prices changed by the owner: Pilot $300, Starter $800, Growth $1,300 (per ad $100, $80, $65).
 - On phones the ribbon moves right to left at about 44 px/s and a tap no longer stops it (hover pause is for a mouse only). With the system setting "Reduce Motion" on, it stays still and can be swiped.
 - "Your product, not a lookalike" now pairs Tundro: a photo of the tumbler in its box next to the Tundro ad, because both show the front, the engraving and the handle from the same side. The photo is captioned "Spec product": it is AI-made and the brand is invented.
+
+## Audit v3: leads, promises, pilot
+- **Every lead is emailed to the owner** after it is saved in D1. The address is a Worker secret. The confirmation to the lead is built and off, see README. It repeats only the links, not the free text, so nobody can use the form to send their own message to a stranger.
+- **"2 business days"** is the one promise for the free ad, from `FREE_AD_TIME`.
+- **Claims match a one-person studio**: "A person directs", "Recommended" instead of "Most popular", first comparison row "Who does the work". Call booking and Cal.com appear in the privacy policy only when `BOOKING_URL` is set.
+- **`/pilot`** shares its form and layout with `/free-ad`. "What happens next" there repeats sections 2 and 3 of the terms.
+- **Source** is `utm_source` or the referring host, carried between pages as `?src=`. Links to a section of the same page are left alone, or they would reload it.
+- **Same field rules in the browser and the Worker** (`src/lib/validate.ts`). Without JavaScript the Worker shows the form again with the error, the marked field and everything already typed; before, the error was invisible there.
+- **Tundro in "Your product, not a lookalike"** starts at second 2.0, where the colour matches the photo.
+- **Branch previews** never built, because Cloudflare needs a `previews` block in `wrangler.jsonc`. It is there now and empty, so previews can't write to the real leads.
+- "Tell us what you need" is an outline button, not a bold link: next to the bold list it could not be told apart.
+- "2 days" is wider than "48 h", so the big numbers in the dark block are smaller on 900-1400 px windows.
+
+## Site structure (reference: superside.com/pricing)
+- Taken from the reference: the order of the menu, a pricing page made of cards, a plan table, "every plan includes", a dark block of facts and a two-column FAQ, and separate pages per service. Not taken: its look, texts, client logos, project counters and ratings. Plimvy has no such numbers yet, so the dark block keeps the terms we can be held to.
+- **Menu:** Services, Industries, Work, Pricing, Why us. Before, Pricing and FAQ only scrolled the home page.
+- **Services are ad types** (problem to solution, demo, hero) because that is what the finished ads show. Other video is one section with "price by quote": no examples and no fixed price exist for it.
+- **Industries** are only those with finished spec ads: beauty, pets, kitchen.
+- **FAQ:** 29 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length (15 to 30 seconds) is the one in the terms.
+- **AI demos are not proof:** copy says an ad shows what the product really does, never that it proves it or was filmed.
+- **Home** is shorter on comparison (now on `/why-plimvy`) and shows six questions. The "Ads are where we start" block became part of "What we make".
+- **Custom** is the fourth price card, by quote, in place of the line "Need more? Email us".
+- No blog: it needs real articles, not filler.
+- **Page ground** is a pale lime (`--page`, #fbfcf5) instead of white, lightened after the owner found #f6fae4 too green, on every page so they match. Quiet cards, panels and hairlines got the same tint. Form fields and the menu panel stay white.

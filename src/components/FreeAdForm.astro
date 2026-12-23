@@ -1,14 +1,30 @@
 ---
 /**
- * Native free-ad form. Posts to /api/free-ad (worker/index.ts), which stores
- * the request in Cloudflare D1 (table `leads`). Works without JS (303 → /thanks);
- * with JS it submits in place and shows the result.
+ * Request form of /free-ad and /pilot. Posts to /api/free-ad (worker/index.ts), which stores
+ * the request in Cloudflare D1 (table `leads`). Without JS the Worker answers with /thanks or
+ * with this form and the error; with JS it submits in place and shows the result.
  */
-import { CONTACT_EMAIL, FREE_AD_MAILTO_SUBJECT, mailto } from '../config';
+import { CONTACT_EMAIL, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto } from '../config';
+interface Props { plan?: 'free' | 'pilot' }
+const { plan = 'free' } = Astro.props;
+const text = {
+  free: {
+    consent: 'my free ad',
+    subject: FREE_AD_MAILTO_SUBJECT,
+    done: `We’ll reply within one business day. Your free 10-second ad lands in your inbox within ${FREE_AD_TIME}.`,
+  },
+  pilot: {
+    consent: 'my order',
+    subject: 'Plimvy pilot',
+    done: 'We’ll reply within one business day with your invoice and next steps.',
+  },
+}[plan];
 const spend = ['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet'];
 const platforms = ['Meta', 'TikTok', 'Other'];
 ---
-<form class="fa" id="form" method="post" action="/api/free-ad" data-free-ad novalidate>
+<form class="fa" id="form" method="post" action="/api/free-ad" data-free-ad>
+  <input type="hidden" name="plan" value={plan} />
+  <input type="hidden" name="source" data-source />
   <p class="fa__error" role="alert" hidden data-error></p>
 
   <div class="fa__row">
@@ -47,7 +63,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
 
   <label class="fa__field">
     <span>Monthly ad spend</span>
-    <select name="ad_spend">
+    <select name="ad_spend" required>
       <option value="">Choose a range</option>
       {spend.map((s) => <option value={s}>{s}</option>)}
     </select>
@@ -59,23 +75,31 @@ const platforms = ['Meta', 'TikTok', 'Other'];
 
   <label class="fa__check fa__consent">
     <input type="checkbox" name="consent" value="1" required />
-    <span>I agree that Plimvy may store these details and email me about my free ad. See the <a href="/privacy">privacy policy</a>.</span>
+    <span>I agree that Plimvy may store these details and email me about {text.consent}. See the <a href="/privacy">privacy policy</a>.</span>
+  </label>
+
+  <label class="fa__check fa__consent">
+    <input type="checkbox" name="portfolio_ok" value="1" />
+    <span>You may show this ad in your portfolio. <em>Optional</em></span>
   </label>
 
   <div class="fa__actions">
     <button class="btn btn--primary btn--lg" type="submit" data-submit>Send my product</button>
-    <a class="btn btn--line" href={mailto(FREE_AD_MAILTO_SUBJECT)}>Or email {CONTACT_EMAIL}</a>
+    <a class="btn btn--line" href={mailto(text.subject)}>Or email {CONTACT_EMAIL}</a>
   </div>
 </form>
 
 <div class="fa__done" hidden data-done tabindex="-1">
   <h2>Got it. Thank you.</h2>
-  <p>We’ll reply within one business day. Your free 10-second ad lands in your inbox within 48 hours (business days).</p>
+  <p>{text.done}</p>
 </div>
 
 <script>
+  import { isEmail, isUrl, normUrl } from '../lib/validate';
+
   const form = document.querySelector<HTMLFormElement>('[data-free-ad]');
   if (form) {
+    form.noValidate = true; // our own messages below; without JS the browser's checks stay on
     const err = form.querySelector<HTMLElement>('[data-error]')!;
     const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const done = document.querySelector<HTMLElement>('[data-done]')!;
@@ -86,22 +110,29 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false');
     });
 
-    const qp = new URLSearchParams(location.search).get('error');
-    if (qp) showError(qp);
+    type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const isBox = (el: Field) => el.type === 'checkbox';
+    const labels = (els: Field[]) => els.map((el) => el.closest('label')?.querySelector('span')?.textContent?.trim()).join(', ');
+    const rules: Record<string, (v: string) => boolean> = {
+      email: isEmail,
+      website: (v) => isUrl(normUrl(v)),
+      product_url: (v) => isUrl(normUrl(v)),
+    };
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       err.hidden = true;
-      const required = Array.from(form.querySelectorAll<HTMLInputElement>('[required]'));
-      const bad = required.filter((el) =>
-        el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+      const required = Array.from(form.querySelectorAll<Field>('[required]'));
+      const empty = required.filter((el) => (isBox(el) ? !(el as HTMLInputElement).checked : !el.value.trim()));
+      const wrong = required.filter((el) => !empty.includes(el) && rules[el.name] && !rules[el.name](el.value.trim()));
+      const bad = required.filter((el) => empty.includes(el) || wrong.includes(el));
       required.forEach((el) => el.setAttribute('aria-invalid', String(bad.includes(el))));
       if (bad.length) {
-        const fields = bad.filter((el) => el.type !== 'checkbox');
-        const names = fields.map((el) => el.closest('label')?.querySelector('span')?.textContent?.trim()).filter(Boolean);
+        const fill = empty.filter((el) => !isBox(el));
         const parts = [];
-        if (names.length) parts.push(`Fill in: ${names.join(', ')}.`);
-        if (bad.some((el) => el.type === 'checkbox')) parts.push('Tick the consent box.');
+        if (fill.length) parts.push(`Fill in: ${labels(fill)}.`);
+        if (wrong.length) parts.push(`Please check: ${labels(wrong)}.`);
+        if (empty.some(isBox)) parts.push('Tick the consent box.');
         showError(parts.join(' '));
         bad[0].focus();
         return;
@@ -110,13 +141,19 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       btn.textContent = 'Sending…';
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-        if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please email us instead.');
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; field?: string };
+        if (!res.ok || !out.ok) {
+          showError(out.error || 'Something went wrong. Please email us instead.');
+          const field = out.field ? form.querySelector<Field>(`[name="${out.field}"]`) : null;
+          field?.setAttribute('aria-invalid', 'true');
+          field?.focus();
+          return;
+        }
         form.hidden = true;
         done.hidden = false;
         done.focus();
-      } catch (x) {
-        showError((x as Error).message);
+      } catch {
+        showError('Could not send the form. Check your connection and try again, or email us.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Send my product';
@@ -142,11 +179,12 @@ const platforms = ['Meta', 'TikTok', 'Other'];
   .fa__check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 500; cursor: pointer; }
   .fa__check input { width: 20px; height: 20px; margin-top: 0.15rem; accent-color: var(--ink); flex: none; }
   .fa__consent { font-size: 0.92rem; font-weight: 400; color: var(--ink); }
+  .fa__consent em { font-style: normal; color: var(--grey); }
   .fa__consent a { font-weight: 700; text-decoration: none; }
   .fa__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
   .fa__actions .btn[disabled] { opacity: 0.7; cursor: progress; }
-  .fa input[aria-invalid='true'], .fa textarea[aria-invalid='true'] { border-color: #c0392b; background: #fff7f6; }
+  .fa input[aria-invalid='true'], .fa textarea[aria-invalid='true'], .fa select[aria-invalid='true'] { border-color: #c0392b; background: #fff7f6; }
   .fa input[type='checkbox'][aria-invalid='true'] { outline: 2px solid #c0392b; outline-offset: 2px; }
   .fa__error { background: #fdecea; color: #8a1c12; border-radius: 6px; padding: 0.8rem 1rem; font-weight: 500; }
   .fa__done { display: grid; gap: 0.75rem; padding: 2rem; border-radius: var(--r); background: var(--ink); color: #fff; }

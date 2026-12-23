@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Shots from '../../components/Shots.astro';
+import WhatYouGet from '../../components/WhatYouGet.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { adTypes, adType, type AdType } from '../../data/services';
+import { projectBySlug } from '../../data/work';
+export const getStaticPaths = () => adTypes.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+interface Props { t: AdType }
+const { t } = Astro.props;
+const other = adType(t.other.slug);
+const lead = projectBySlug(t.projects[0]);
+const main = t.shots[0].project;
+---
+<Base title={`${t.name} video ads — Plimvy`} description={t.description} image={`/og/${lead.slug}.png`}>
+  <PageHero title={t.title} lead={t.lead} second={{ href: '/pricing', label: 'See pricing' }} projects={t.projects} />
+
+  <section class="section" aria-labelledby="fit-title">
+    <div class="container fit">
+      <h2 id="fit-title">When it’s the right choice</h2>
+      <div>
+        <ul class="fit__good">
+          {t.good.map((g) => <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{g}</li>)}
+        </ul>
+        <div class="fit__other">
+          <h3>When it isn’t</h3>
+          <p>{t.other.text}</p>
+          <a class="btn btn--line" href={`/services/${other.slug}`}>See {other.name.toLowerCase()} ads</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Shots title={t.shotsTitle} shots={t.shots} ordered>
+    <a class="btn btn--primary breakdown" href={`/work/${main}`}>See every scene of the {projectBySlug(main).brand} ad</a>
+  </Shots>
+  <WhatYouGet />
+  <FAQ ids={t.faq} />
+  <CTA />
+</Base>
+
+<style>
+  .fit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
+  .fit__good { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+  .fit__good li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); font-size: var(--step-1); line-height: 1.4; font-weight: 600; }
+  .fit__other { margin-top: 1.75rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); background: var(--pink); border-radius: 16px; display: grid; gap: 0.6rem; justify-items: start; }
+  .fit__other .btn { margin-top: 0.5rem; white-space: normal; }
+  .breakdown { margin-top: 2.25rem; white-space: normal; text-align: center; }
+  @media (max-width: 900px) { .fit { grid-template-columns: minmax(0, 1fr); } }
+</style>

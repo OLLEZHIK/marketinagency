@@ -1,0 +1,40 @@
+---
+import type { Faq } from '../data/faq';
+interface Props { items: Faq[]; columns?: 1 | 2 }
+const { items, columns = 1 } = Astro.props;
+const half = Math.ceil(items.length / columns);
+const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items];
+---
+<div class:list={['faq', { 'faq--two': columns === 2 }]}>
+  {cols.map((c) => (
+    <div>
+      {c.map((f) => (
+        <details id={`q-${f.id}`}>
+          <summary>
+            <span>{f.q}</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq__a">{f.a.map((p) => <p>{p}</p>)}</div>
+        </details>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .faq--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 4vw, 4rem); align-items: start; }
+  details { border-bottom: 1px solid var(--line); }
+  .faq > div > details:first-child { border-top: 2px solid var(--ink); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    min-height: 44px; padding-block: 1.1rem; font-weight: 700; font-size: 1.1rem; line-height: 1.35;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; transition: transform 200ms var(--ease); }
+  details[open] summary svg { transform: rotate(45deg); }
+  .faq__a { padding-bottom: 1.4rem; max-width: 62ch; color: var(--grey); display: grid; gap: 0.7rem; }
+  @media (max-width: 900px) {
+    .faq--two { grid-template-columns: minmax(0, 1fr); }
+    .faq--two > div + div > details:first-child { border-top: 0; }
+  }
+</style>

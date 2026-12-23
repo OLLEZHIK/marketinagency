@@ -1,0 +1,35 @@
+---
+/** The three ad types as cards. */
+import PhoneVideo from './PhoneVideo.astro';
+import { adTypes } from '../data/services';
+import { projectBySlug } from '../data/work';
+---
+<ul class="types">
+  {adTypes.map((t) => {
+    const w = projectBySlug(t.projects[0]);
+    return (
+      <li class="is-card">
+        <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} class="types__video" />
+        <div class="types__text">
+          <h3><a class="card-link" href={`/services/${t.slug}`}>{t.name}</a></h3>
+          <p>{t.short}.</p>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .types { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+  .types :global(.types__video) { aspect-ratio: 4 / 5; }
+  .types__text { margin-top: 1rem; display: grid; gap: 0.35rem; }
+  .types h3 { font-size: var(--step-2); }
+  .types li:hover h3 { opacity: 0.7; }
+  .types p { color: var(--grey); max-width: 30ch; }
+  @media (max-width: 720px) {
+    .types { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .types li { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1.1rem; align-items: center; }
+    .types__text { margin-top: 0; }
+    .types :global(.phone__sound) { display: none; }
+  }
+</style>

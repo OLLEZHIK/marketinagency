@@ -1,17 +1,40 @@
 ---
 import { FREE_AD_PATH } from '../config';
-const nav = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#pricing', label: 'Pricing' },
-  { href: '/#faq', label: 'FAQ' },
-];
+import { nav, isGroup, type NavItem } from '../data/nav';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const here = (href: string) => (path === href ? 'page' : undefined);
+const inside = (n: NavItem) => isGroup(n)
+  ? n.links.some((l) => l.href === path) || n.all?.href === path
+  : path === n.href || path.startsWith(`${n.href}/`);
 ---
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a href="/" class="wordmark" aria-label="Plimvy home">plimvy</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {nav.map((n, i) => isGroup(n) ? (
+          <li class="drop" data-drop>
+            <button type="button" class:list={['site-nav__top', { 'is-here': inside(n) }]} aria-expanded="false" aria-controls={`drop-${i}`}>
+              {n.label}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+            </button>
+            <div class="drop__panel" id={`drop-${i}`}>
+              <ul>
+                {n.links.map((l) => (
+                  <li>
+                    <a href={l.href} aria-current={here(l.href)}>
+                      {l.image && <img src={l.image} width="360" height="640" alt="" loading="lazy" />}
+                      <span><strong>{l.label}</strong>{l.text && <small>{l.text}</small>}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {n.all && <a class="drop__all" href={n.all.href} aria-current={here(n.all.href)}>{n.all.label}</a>}
+            </div>
+          </li>
+        ) : (
+          <li><a class:list={['site-nav__top', { 'is-here': inside(n) }]} href={n.href} aria-current={here(n.href)}>{n.label}</a></li>
+        ))}
       </ul>
     </nav>
     <div class="site-header__cta">
@@ -32,7 +55,21 @@ const nav = [
     </div>
     <nav class="container mobile-menu__nav" aria-label="Mobile">
       <ul>
-        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        {nav.map((n) => isGroup(n) ? (
+          <li>
+            <details name="mobile-menu">
+              <summary>
+                {n.label}
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </summary>
+              <ul>
+                {[...n.links, ...(n.all ? [n.all] : [])].map((l) => <li><a href={l.href} data-menu-link aria-current={here(l.href)}>{l.label}</a></li>)}
+              </ul>
+            </details>
+          </li>
+        ) : (
+          <li><a class="mobile-menu__one" href={n.href} data-menu-link aria-current={here(n.href)}>{n.label}</a></li>
+        ))}
       </ul>
       <a class="btn btn--hook btn--lg" href={FREE_AD_PATH} data-menu-link>Get a free test ad</a>
     </nav>
@@ -44,6 +81,30 @@ const nav = [
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Drop-down panels: click, tap or keyboard opens one at a time; a mouse also opens on hover.
+  const drops = Array.from(document.querySelectorAll<HTMLElement>('[data-drop]'));
+  const btn = (d: HTMLElement) => d.querySelector('button')!;
+  const openDrop = (which: HTMLElement | null) => drops.forEach((d) => btn(d).setAttribute('aria-expanded', String(d === which)));
+  const isOpen = (d: HTMLElement) => btn(d).getAttribute('aria-expanded') === 'true';
+  drops.forEach((d) => {
+    let timer = 0;
+    let hoveredAt = 0;
+    d.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (!isOpen(d)) hoveredAt = Date.now();
+      openDrop(d);
+    });
+    d.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') timer = window.setTimeout(() => isOpen(d) && openDrop(null), 180);
+    });
+    // Hover has just opened it: the click that follows must not close it again.
+    btn(d).addEventListener('click', () => { if (Date.now() - hoveredAt > 400) openDrop(isOpen(d) ? null : d); });
+    d.addEventListener('focusout', (e) => { if (e.relatedTarget && !d.contains(e.relatedTarget as Node)) openDrop(null); });
+    d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) openDrop(null); });
+  });
+  document.addEventListener('pointerdown', (e) => { if (!(e.target as HTMLElement).closest('[data-drop]')) openDrop(null); });
 
   const menu = document.querySelector<HTMLElement>('[data-menu]')!;
   const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
@@ -61,7 +122,12 @@ const nav = [
     openBtn.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
   }));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!menu.hidden) return setOpen(false);
+    const d = drops.find(isOpen);
+    if (d) { openDrop(null); if (d.contains(document.activeElement)) btn(d).focus(); }
+  });
 </script>
 
 <style>
@@ -77,11 +143,36 @@ const nav = [
     font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.65rem; letter-spacing: -0.04em;
     color: #fff; text-decoration: none; line-height: 1;
   }
-  .site-nav { margin-left: auto; }
-  .site-nav ul { display: flex; gap: 1.8rem; list-style: none; padding: 0; }
-  .site-nav a { text-decoration: none; font-weight: 500; font-size: 0.98rem; }
-  .site-nav a { color: #fff; }
-  .site-nav a:hover { color: var(--hook); }
+  .site-nav { margin-inline: auto; }
+  .site-nav ul { list-style: none; padding: 0; }
+  .site-nav > ul { display: flex; gap: 0.25rem; }
+  .site-nav__top {
+    display: flex; align-items: center; gap: 0.3rem; height: 44px; padding: 0 0.85rem; border: 0; background: none; border-radius: var(--r);
+    color: #fff; text-decoration: none; font-weight: 500; font-size: 0.98rem; cursor: pointer;
+  }
+  .site-nav__top:hover, .site-nav__top[aria-expanded='true'], .site-nav__top.is-here { color: var(--hook); }
+  .site-nav__top svg { transition: transform 150ms var(--ease); }
+  .site-nav__top[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+  .drop { position: relative; }
+  .drop__panel {
+    display: none; position: absolute; top: calc(100% + 10px); left: 0; width: 340px; padding: 0.6rem;
+    background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -18px rgb(14 36 30 / 0.45);
+  }
+  .site-nav__top[aria-expanded='true'] + .drop__panel { display: block; }
+  @media (scripting: none) { .drop:is(:hover, :focus-within) .drop__panel { display: block; } }
+  /* Bridge between the button and the panel, so the mouse doesn't fall through the gap. */
+  .drop__panel::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
+  .drop__panel li a { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 0.75rem; border-radius: var(--r); text-decoration: none; }
+  .drop__panel li a:hover, .drop__panel li a[aria-current] { background: var(--mist); }
+  .drop__panel img { width: 44px; height: 56px; object-fit: cover; border-radius: 6px; flex: none; }
+  .drop__panel span { display: grid; gap: 0.1rem; }
+  .drop__panel strong { font-weight: 650; line-height: 1.3; }
+  .drop__panel small { font-size: 0.88rem; line-height: 1.35; color: var(--grey); }
+  .drop__all { display: flex; align-items: center; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; border-top: 1px solid var(--line); font-weight: 650; text-decoration: none; }
+  .drop__all:hover { opacity: 0.7; }
+  .site-header .drop__panel :focus-visible { outline-color: var(--ink); outline-offset: -2px; }
+
   .site-header__cta { display: flex; align-items: center; gap: 0.5rem; }
   .menu-btn {
     display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
@@ -94,15 +185,21 @@ const nav = [
     display: flex; flex-direction: column; overflow-y: auto;
   }
   .mobile-menu[hidden] { display: none; }
-  .mobile-menu__top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
+  .mobile-menu__top { height: var(--header-h); flex: none; display: flex; align-items: center; justify-content: space-between; }
   .mobile-menu__top .menu-btn { display: grid; }
-  .mobile-menu__nav { padding-top: 2rem; display: grid; gap: 2.5rem; align-content: start; }
-  .mobile-menu__nav ul { list-style: none; padding: 0; display: grid; }
-  .mobile-menu__nav li { border-bottom: 1px solid var(--line-dark); }
-  .mobile-menu__nav li a {
-    display: block; padding: 1rem 0; text-decoration: none;
-    font-family: var(--font-display); font-weight: var(--display-weight); font-size: 2rem; letter-spacing: -0.02em; color: #fff;
+  .mobile-menu__nav { padding-block: 1.25rem 2.5rem; display: grid; gap: 2rem; align-content: start; }
+  .mobile-menu__nav ul { list-style: none; padding: 0; }
+  .mobile-menu__nav > ul > li { border-bottom: 1px solid var(--line-dark); }
+  .mobile-menu summary, .mobile-menu__one {
+    display: flex; align-items: center; justify-content: space-between; min-height: 60px; list-style: none; cursor: pointer; text-decoration: none;
+    font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.6rem; color: #fff;
   }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu summary svg { transition: transform 200ms var(--ease); }
+  .mobile-menu details[open] summary svg { transform: rotate(45deg); }
+  .mobile-menu details ul { padding-bottom: 0.9rem; }
+  .mobile-menu details a { display: flex; align-items: center; min-height: 46px; text-decoration: none; font-size: 1.08rem; color: var(--on-dark); }
+  .mobile-menu [aria-current] { color: var(--hook); }
 
   @media (max-width: 860px) {
     .site-nav { display: none; }

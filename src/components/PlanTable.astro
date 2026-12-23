@@ -1,0 +1,77 @@
+---
+/** "What changes between plans": the same facts as the terms, side by side. */
+import { plans } from '../data/pricing';
+const by = (f: (p: (typeof plans)[number]) => string) => plans.map(f);
+const rows: { k: string; v: string[] }[] = [
+  { k: 'Price', v: by((p) => `${p.price} ${p.key === 'pilot' ? 'once' : 'a month'}`) },
+  { k: 'Finished ads', v: by((p) => p.ads.replace(' / ', ' a ')) },
+  { k: 'Price per ad', v: by((p) => p.perAd) },
+  { k: 'Hooks', v: by((p) => p.hooks) },
+  { k: 'Formats', v: by((p) => p.formats) },
+  { k: 'Scripts, voice, music and captions', v: by(() => 'yes') },
+  { k: 'Hook, body and call to action as separate files', v: by(() => 'yes') },
+  { k: 'Revisions', v: by(() => 'One round per ad') },
+  { k: 'Usage rights', v: by(() => 'Worldwide, no end date') },
+  { k: 'Delivery', v: by((p) => (p.key === 'pilot' ? p.delivery : 'Fixed date each month')) },
+  { k: '2 extra ads if a batch is late', v: by(() => 'yes') },
+  { k: 'New hooks for your 3 weakest ads', v: by((p) => (p.extras ? 'yes' : 'no')) },
+  { k: 'Commitment', v: by((p) => (p.key === 'pilot' ? 'None' : 'Cancel any month')) },
+];
+---
+<section class="section pt" aria-labelledby="pt-title">
+  <div class="container">
+    <div class="pt__head">
+      <h2 id="pt-title">What changes between plans</h2>
+      <p>Every ad is made the same way. A bigger plan gives you more of them, for less each.</p>
+    </div>
+    <div class="pt__wrap">
+      <table>
+        <thead><tr><td></td>{plans.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.k}</th>
+              {r.v.map((v, i) => (
+                <td data-plan={plans[i].name}>
+                  {v === 'yes' || v === 'no' ? (
+                    <>
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={v === 'yes' ? 'M5 12.5l4.5 4.5L19 7.5' : 'M7 12h10'} /></svg>
+                      <span class="sr-only">{v === 'yes' ? 'Included' : 'Not included'}</span>
+                    </>
+                  ) : v}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pt__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .pt__head p { color: var(--grey); font-size: var(--step-1); line-height: 1.45; }
+  .pt__wrap { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  :is(th, td) { text-align: left; padding: 1rem 1.35rem; line-height: 1.4; }
+  thead { background: var(--ink); color: #fff; }
+  thead td { width: 34%; }
+  thead th { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.25rem; }
+  tbody th { font-weight: 600; }
+  tbody tr:nth-child(even) { background: var(--mist); }
+  tbody td { border-left: 1px solid var(--line); }
+  @media (max-width: 800px) {
+    .pt__head { grid-template-columns: minmax(0, 1fr); }
+    /* Phones: the row name goes on its own line above the three values. */
+    table, tbody { display: block; }
+    thead { display: block; position: sticky; top: var(--header-h); }
+    .pt__wrap { overflow: clip; }
+    tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    thead td { display: none; }
+    tbody th { grid-column: 1 / -1; padding: 0.9rem 0.9rem 0; }
+    td, thead th { padding: 0.5rem 0.9rem 0.9rem; font-size: 0.95rem; }
+    thead th { padding-block: 0.8rem; font-size: 1.05rem; }
+    tbody td { border-left: 0; }
+  }
+</style>

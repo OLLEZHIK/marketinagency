@@ -1,6 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, companyLine } from '../config';
+import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyLine } from '../config';
 const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
 const details = companyLine();
 ---
@@ -13,7 +13,7 @@ const details = companyLine();
 
   <h2>2. Delivery</h2>
   <ul>
-    <li>Free sample: within 48 hours (business days) of receiving what we need.</li>
+    <li>Free sample: within {FREE_AD_TIME} of receiving what we need.</li>
     <li>Pilot: within 5 business days of payment and receiving your product materials.</li>
     <li>Monthly plans: on a fixed delivery date each month, agreed when you start.</li>
   </ul>
@@ -32,7 +32,7 @@ const details = companyLine();
   </ul>
 
   <h2>5. Usage rights</h2>
-  <p>Once an ad is paid for, you receive full, worldwide rights to use, edit and publish it for paid and organic purposes, with no time limit. Music and AI voiceovers we include are licensed for advertising use. Until payment, the work remains ours. We may show your ads in our portfolio only with your written permission.</p>
+  <p>Once an ad is paid for, you receive full, worldwide rights to use, edit and publish it for paid and organic purposes, with no time limit. Music and AI voiceovers we include are licensed for advertising use. Until payment, the work remains ours. We may show your ads in our portfolio only with your written permission. Ticking “You may show this ad in your portfolio” in our request form counts as that permission.</p>
 
   <h2>6. Your materials and your claims</h2>
   <p>You confirm that you have the right to give us the product photos, logos and other materials you send. You are responsible for the claims your ads make (for example health, performance or pricing claims) and for approving them before you run them. Tell us anything you cannot claim; we follow your instructions.</p>

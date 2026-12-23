@@ -1,15 +1,17 @@
 ---
+import { FREE_AD_TIME } from '../config';
 const steps = [
   { when: 'Today', t: 'Send a product link.', d: 'Two minutes, no call.' },
-  { when: 'Within 48 hours', t: 'Get a free test ad.', d: 'No payment, no card.' },
+  { when: `Within ${FREE_AD_TIME}`, t: 'Get a free test ad.', d: 'No payment, no card.' },
   { when: 'When you’re ready', t: 'Pick a plan.', d: 'A 3-ad pilot or monthly.' },
   { when: 'Same date each month', t: 'Get your batch.', d: 'Ready to upload.' },
 ];
 ---
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="container">
-    <div class="section-head">
+    <div class="how__head">
       <h2 id="how-title">How it works</h2>
+      <a class="btn btn--line" href="/how-it-works">See every step</a>
     </div>
     <ol class="steps">
       {steps.map((s) => (
@@ -24,9 +26,10 @@ const steps = [
 </section>
 
 <style>
+  .how__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
   .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.5rem; position: relative; }
   .steps li { display: grid; gap: 0.6rem; align-content: start; padding-top: 2rem; position: relative; border-top: 3px solid var(--ink); }
-  .steps li::before { content: ''; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--white); border: 3px solid var(--ink); }
+  .steps li::before { content: ''; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--page); border: 3px solid var(--ink); }
   .steps li:nth-child(2)::before { background: var(--hook); }
   .steps__when { font-weight: 700; color: var(--accent-on-light); font-size: 0.95rem; }
   .steps p { color: var(--grey); }

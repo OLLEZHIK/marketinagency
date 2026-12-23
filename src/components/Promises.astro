@@ -1,10 +1,11 @@
 ---
+import { FREE_AD_TIME } from '../config';
 /*
  * Proof block. Plimvy has no client logos or reviews yet, so this shows
  * terms we commit to and can be held to, not invented results.
  */
 const facts = [
-  { n: '48 h', d: 'From product link to your free test ad.' },
+  { n: FREE_AD_TIME.replace('business ', ''), d: 'Business days from product link to your free test ad.' },
   { n: '1', d: 'Round of revisions in every ad, included.' },
   { n: '+2', d: 'Free ads if a batch is late.' },
   { n: '0', d: 'Credits, contracts or seat fees.' },
@@ -37,6 +38,8 @@ const facts = [
     font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
     line-height: 0.9; letter-spacing: -0.03em; color: var(--hook);
   }
+  /* Four across: "2 days" must stay on one line in a quarter of the window. */
+  @media (min-width: 901px) { .facts__list strong { font-size: clamp(3rem, 7.4vw - 1.2rem, 5.5rem); } }
   .facts__list span { color: var(--on-dark); max-width: 22ch; }
   .facts__not { margin-top: 1.75rem; color: var(--on-dark-dim); font-size: 0.95rem; }
   @media (max-width: 900px) {
@@ -50,4 +53,5 @@ const facts = [
     .facts__list strong { font-size: 2.6rem; }
     .facts__list span { font-size: 0.92rem; }
   }
+  @media (max-width: 340px) { .facts__list strong { font-size: 2.3rem; } }
 </style>

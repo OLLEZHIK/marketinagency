@@ -1,41 +1,36 @@
 ---
-import { BRAND, CONTACT_EMAIL, FREE_AD_PATH, companyLine } from '../config';
+import { BRAND, CONTACT_EMAIL, companyLine } from '../config';
+import { footer } from '../data/nav';
 const year = new Date().getFullYear();
 const legal = companyLine();
-const cols = [
-  { h: 'Studio', links: [['Work', '/work'], ['How it works', '/#how'], ['Pricing', '/#pricing'], ['Free ad', FREE_AD_PATH]] },
-  { h: 'Legal', links: [['Terms', '/terms'], ['Privacy', '/privacy']] },
-];
 ---
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a href="/" class="wordmark">plimvy</a>
-      <p>AI-native video ad studio for brands. People direct, AI produces.</p>
+      <p>AI-native video ad studio for brands. A person directs, AI produces.</p>
+      <p class="site-footer__mail"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>Replies within one business day</p>
     </div>
-    {cols.map((c) => (
-      <nav class="site-footer__col" aria-label={c.h}>
-        <h2>{c.h}</h2>
-        <ul>{c.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
-      </nav>
-    ))}
-    <div class="site-footer__col">
-      <h2>Contact</h2>
-      <ul>
-        <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
-        <li class="muted">Replies within one business day</li>
-      </ul>
+    <div class="site-footer__cols">
+      {footer.map((c) => (
+        <nav class="site-footer__col" aria-label={c.h}>
+          <h2>{c.h}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
     </div>
     <div class="site-footer__legal">
       <p>© {year} {BRAND}</p>
       {legal && <p>{legal}</p>}
+      <ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer { background: var(--ink); color: #fff; padding-block: 3.5rem 2rem; font-size: 0.95rem; }
-  .site-footer__grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 2.5rem 2rem; }
+  .site-footer__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem 3rem; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
   .site-footer__brand { display: grid; gap: 0.9rem; align-content: start; }
   .site-footer__brand p { color: var(--on-dark-dim); max-width: 36ch; }
   .wordmark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.9rem; letter-spacing: -0.04em; color: #fff; text-decoration: none; line-height: 1; }
@@ -43,12 +38,18 @@ const cols = [
   .site-footer__col ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
   .site-footer__col a { color: var(--on-dark); text-decoration: none; }
   .site-footer__col a:hover { color: var(--hook); }
-  .site-footer .muted { color: var(--on-dark-dim); }
+  .site-footer__mail { display: grid; gap: 0.2rem; }
+  .site-footer__mail a { color: #fff; font-weight: 650; text-decoration: none; justify-self: start; }
+  .site-footer__mail a:hover, .site-footer__legal a:hover { color: var(--hook); }
+  .site-footer__legal ul { display: flex; gap: 1.5rem; list-style: none; padding: 0; }
+  .site-footer__legal a { color: var(--on-dark); text-decoration: none; }
   .site-footer__legal { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--line-dark); color: var(--on-dark-dim); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-size: 0.88rem; }
   .site-footer :focus-visible { outline-color: var(--hook); }
+  @media (max-width: 1000px) { .site-footer__grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 800px) {
-    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .site-footer__brand { grid-column: 1 / -1; }
+    .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer .wordmark, .site-footer__mail a, .site-footer__legal a { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; }
+    .site-footer__legal { align-items: center; }
     /* Finger-sized tap targets. */
     .site-footer__col ul { gap: 0; }
     .site-footer__col a { display: inline-flex; align-items: center; min-height: 44px; }

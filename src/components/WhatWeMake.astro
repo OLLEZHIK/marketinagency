@@ -1,0 +1,24 @@
+---
+/** Home: the ad types, with a way to all services. */
+import AdTypes from './AdTypes.astro';
+import { mailto } from '../config';
+---
+<section class="section make" aria-labelledby="make-title">
+  <div class="container">
+    <div class="make__head">
+      <h2 id="make-title">What we make</h2>
+      <a class="btn btn--line" href="/services">All services</a>
+    </div>
+    <AdTypes />
+    <div class="make__more">
+      <p><strong>Ads are where we start.</strong> We can also make explainers, tutorials, AI characters and social content.</p>
+      <a class="btn btn--primary" href={mailto('Video project')}>Tell us what you need</a>
+    </div>
+  </div>
+</section>
+<style>
+  .make { background: var(--mist); }
+  .make__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .make__more { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 2px solid var(--ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; }
+  .make__more p { font-size: var(--step-1); line-height: 1.45; max-width: 46ch; }
+</style>
