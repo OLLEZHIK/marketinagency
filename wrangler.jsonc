@@ -32,5 +32,8 @@
     // "true" also sends a confirmation to the lead. Read README → "Emails about leads" first.
     "SEND_LEAD_CONFIRMATION": "false"
   },
+  // Branch previews (`wrangler preview`) need this block. No database or email here on purpose:
+  // pages can be reviewed, but a form sent from a preview is not saved among the real leads.
+  "previews": {},
   "observability": { "enabled": true }
 }

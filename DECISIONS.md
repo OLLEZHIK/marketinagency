@@ -214,5 +214,6 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Source** is `utm_source` or the referring host, carried between pages as `?src=`. Links to a section of the same page are left alone, or they would reload it.
 - **Same field rules in the browser and the Worker** (`src/lib/validate.ts`). Without JavaScript the Worker shows the form again with the error, the marked field and everything already typed; before, the error was invisible there.
 - **Tundro in "Your product, not a lookalike"** starts at second 2.0, where the colour matches the photo.
+- **Branch previews** never built, because Cloudflare needs a `previews` block in `wrangler.jsonc`. It is there now and empty, so previews can't write to the real leads.
 - "Tell us what you need" is an outline button, not a bold link: next to the bold list it could not be told apart.
 - "2 days" is wider than "48 h", so the big numbers in the dark block are smaller on 900-1400 px windows.

@@ -120,7 +120,7 @@ Production is a Cloudflare **Worker with static assets**, configured in `wrangle
 - custom domains: `plimvy.com` and `www.plimvy.com`; the Worker 301-redirects www and plain http to `https://plimvy.com`
 - `404.html` is served for unknown pages
 
-Deploys run through Cloudflare's Git integration (Workers Builds): every push to `main` builds and deploys, and other branches get a preview URL on workers.dev.
+Deploys run through Cloudflare's Git integration (Workers Builds): every push to `main` builds and deploys, and other branches get a preview URL on workers.dev. Previews show the pages only: they have no database or email (`previews` in `wrangler.jsonc`), so sending a form there ends in an error.
 
 ### First deploy (dashboard, one time)
 
@@ -131,7 +131,7 @@ Deploys run through Cloudflare's Git integration (Workers Builds): every push to
    - Production branch: `main`
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-   - Non-production branch deploy command: `npx wrangler versions upload` (the default)
+   - Preview command (other branches): `npx wrangler preview` (the default)
    - Root directory: `/`
 4. **Deploy**. The first build creates the Worker, connects the D1 database and attaches `plimvy.com` + `www.plimvy.com` as custom domains (from `routes` in `wrangler.jsonc`).
 5. Open `https://plimvy.com` and `https://www.plimvy.com` (the latter should redirect), then send one test request from `/free-ad` and check it in D1.
