@@ -35,8 +35,7 @@ export const ADS_PER_PLAN = {
 
 /**
  * Stripe Payment Links, one per pack, e.g. 'https://buy.stripe.com/abc123'.
- * Set: the "Buy" buttons open the payment page, which also asks for the product link.
- * Empty: they open the order page, and we reply with an invoice.
+ * Set: after the order form the buyer goes straight to payment. Empty: we reply with an invoice.
  */
 export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = {
   pilot: 'https://buy.stripe.com/14A7sMeibcpP5qZ8z20x200',
@@ -100,3 +99,13 @@ export const companyDetails = () =>
 /** "Plimvy is a brand of X OÜ, registry code …, address, Estonia". Empty while the name is not set. */
 export const companyLine = () =>
   COMPANY_LEGAL_NAME && `${BRAND} is a brand of ${[COMPANY_LEGAL_NAME, companyDetails()].filter(Boolean).join(', ')}`;
+
+/** Payment page for an order, with the buyer's email and our lead number filled in. '' while no link is set. */
+export function payUrl(plan: string, email: string, leadId: number | string) {
+  const link = Object.hasOwn(PAYMENT_LINKS, plan) ? PAYMENT_LINKS[plan as keyof typeof PAYMENT_LINKS] : '';
+  if (!link) return '';
+  const url = new URL(link);
+  url.searchParams.set('prefilled_email', email);
+  url.searchParams.set('client_reference_id', `lead-${leadId}`);
+  return url.href;
+}

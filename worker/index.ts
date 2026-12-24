@@ -8,6 +8,7 @@
  */
 
 import { sendLeadEmails, type EmailEnv } from './email';
+import { payUrl } from '../src/config';
 import { isEmail, isUrl, normUrl } from '../src/lib/validate';
 
 interface Env extends EmailEnv {
@@ -103,7 +104,7 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
   if (!isEmail(data.email)) return fail('Please check your work email.', 'email');
   if (!isUrl(data.website)) return fail('Please check your brand website.', 'website');
   if (!isUrl(data.product_url)) return fail('Please check the product URL.', 'product_url');
-  if (!data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
+  if (data.plan === 'free' && !data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
   if (!data.consent) return fail('Please tick the consent box.', 'consent');
   for (const [k, max] of Object.entries(LIMITS)) {
     if ((data as Record<string, unknown>)[k] && String((data as Record<string, unknown>)[k]).length > max) {
@@ -150,8 +151,9 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
   // The lead is safe now; email problems are logged and never reach the visitor.
   ctx.waitUntil(sendLeadEmails(env, { ...data, id: saved.meta.last_row_id, country }));
 
-  if (wantsJson) return json({ ok: true });
-  return redirect(url, '/thanks');
+  const pay = payUrl(data.plan, data.email, saved.meta.last_row_id);
+  if (wantsJson) return json(pay ? { ok: true, pay } : { ok: true });
+  return redirect(url, pay || '/thanks');
 }
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');

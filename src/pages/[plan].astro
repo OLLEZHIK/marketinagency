@@ -14,12 +14,16 @@ const paid = Boolean(PAYMENT_LINKS[p.key]);
 
 /* Same terms as sections 2, 3 and 4 of /terms. */
 const next = [
-  paid
-    ? { t: 'You pay by card.', d: 'On a secure Stripe page, with a link to your product. Nothing renews.' }
-    : { t: 'We reply within one business day.', d: 'With your invoice and next steps.' },
+  ...(paid
+    ? [
+        { t: 'You send the product.', d: 'This form. It takes about a minute.' },
+        { t: 'You pay by card.', d: `${p.price} on a secure Stripe page. Nothing renews.` },
+        { t: 'We contact you again.', d: 'By email, within one business day of your payment.' },
+      ]
+    : [{ t: 'We reply within one business day.', d: 'With your invoice and next steps.' }]),
   p.key === 'pilot'
     ? { t: `Your ${ads} ads arrive in ${p.delivery}.`, d: 'Counted from payment and your product materials.' }
-    : { t: 'We agree the dates.', d: 'By email, within one business day. Late because of us? You get 2 extra ads.' },
+    : { t: 'We agree the dates.', d: 'Late because of us? You get 2 extra ads.' },
   { t: 'You ask for changes.', d: 'One round of revisions per ad is included.' },
 ];
 const title = p.key === 'pilot' ? 'Start your pilot' : `Buy ${p.ads}`;
@@ -29,21 +33,7 @@ const when = p.key === 'pilot' ? `, delivered in ${p.delivery}` : `, ${p.perAd} 
   title={`${title} — Plimvy`}
   description={`${p.ads} of your real product, made with AI, for ${p.price}${when}. One payment, no subscription. Three hooks and three formats in every ad.`}
 >
-  <RequestPage heading={title} lead={`${p.ads} for ${p.price}${when}. One payment, no subscription.${paid ? '' : ' Send the product first. We reply with an invoice.'}`} next={next}>
-    {paid && (
-      <>
-        <a class="btn btn--hook btn--lg" href={PAYMENT_LINKS[p.key]}>Pay {p.price} by card</a>
-        <div class="invoice">
-          <h2>Prefer an invoice?</h2>
-          <p>Send the product. We reply within one business day with an invoice for a bank transfer.</p>
-        </div>
-      </>
-    )}
+  <RequestPage heading={title} lead={`${p.ads} for ${p.price}${when}. One payment, no subscription.${paid ? ' Tell us about your product first, then pay by card.' : ' Send the product first. We reply with an invoice.'}`} next={next}>
     <FreeAdForm plan={p.key} />
   </RequestPage>
 </Base>
-
-<style>
-  .invoice { width: 100%; display: grid; gap: 0.5rem; margin-top: 1.5rem; padding-top: 2rem; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
-  .invoice h2 { font-size: var(--step-2); }
-</style>
