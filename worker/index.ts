@@ -1,6 +1,7 @@
 /**
  * plimvy.com Worker.
  * - http:// and www.plimvy.com → 301 to https://plimvy.com
+ * - /industries/* (removed pages) → 301 to /work
  * - POST /api/free-ad → validates the request, stores it in D1 (table `leads`) and emails the owner.
  *   Used by the forms on /free-ad and /pilot, with and without JavaScript.
  * - everything else → static site (dist/, Astro build)
@@ -43,6 +44,12 @@ export default {
     if (!isLocal && (url.protocol === 'http:' || url.hostname === `www.${APEX}`)) {
       url.protocol = 'https:';
       url.hostname = APEX;
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // The industry pages were removed; their old addresses lead to the work they were built around.
+    if (/^\/industries(\/|$)/.test(url.pathname)) {
+      url.pathname = '/work';
       return Response.redirect(url.toString(), 301);
     }
 

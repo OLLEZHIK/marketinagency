@@ -23,7 +23,6 @@ const inside = (n: NavItem) => isGroup(n)
                 {n.links.map((l) => (
                   <li>
                     <a href={l.href} aria-current={here(l.href)}>
-                      {l.image && <img src={l.image} width="360" height="640" alt="" loading="lazy" />}
                       <span><strong>{l.label}</strong>{l.text && <small>{l.text}</small>}</span>
                     </a>
                   </li>
@@ -165,7 +164,6 @@ const inside = (n: NavItem) => isGroup(n)
   .drop__panel::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
   .drop__panel li a { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 0.75rem; border-radius: var(--r); text-decoration: none; }
   .drop__panel li a:hover, .drop__panel li a[aria-current] { background: var(--mist); }
-  .drop__panel img { width: 44px; height: 56px; object-fit: cover; border-radius: 6px; flex: none; }
   .drop__panel span { display: grid; gap: 0.1rem; }
   .drop__panel strong { font-weight: 650; line-height: 1.3; }
   .drop__panel small { font-size: 0.88rem; line-height: 1.35; color: var(--grey); }

@@ -1,10 +1,8 @@
 /** Site structure: the header menu, the phone menu and the footer are all built from this. */
 import { FREE_AD_PATH, PILOT_PATH } from '../config';
 import { adTypes } from './services';
-import { industries } from './industries';
-import { projectBySlug } from './work';
 
-export interface NavLink { href: string; label: string; text?: string; image?: string }
+export interface NavLink { href: string; label: string; text?: string }
 export interface NavGroup { label: string; links: NavLink[]; all?: NavLink }
 export type NavItem = NavLink | NavGroup;
 export const isGroup = (n: NavItem): n is NavGroup => 'links' in n;
@@ -17,14 +15,6 @@ export const nav: NavItem[] = [
       { href: '/services#other', label: 'Other video', text: 'Explainers, tutorials, characters, social' },
     ],
     all: { href: '/services', label: 'All services' },
-  },
-  {
-    label: 'Industries',
-    links: industries.map((i) => ({
-      href: `/industries/${i.slug}`, label: i.name,
-      text: i.projects.map((p) => projectBySlug(p).brand).join(' and '),
-      image: `/media/${i.projects[0]}/scenes/1.jpg`,
-    })),
   },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
@@ -40,7 +30,6 @@ export const nav: NavItem[] = [
 
 export const footer: { h: string; links: NavLink[] }[] = [
   { h: 'Services', links: [...adTypes.map((t) => ({ href: `/services/${t.slug}`, label: t.name })), { href: '/services#other', label: 'Other video' }] },
-  { h: 'Industries', links: industries.map((i) => ({ href: `/industries/${i.slug}`, label: i.name })) },
   { h: 'Studio', links: [
     { href: '/work', label: 'Work' }, { href: '/pricing', label: 'Pricing' }, { href: '/how-it-works', label: 'How it works' },
     { href: '/why-plimvy', label: 'Why Plimvy' }, { href: '/faq', label: 'FAQ' },

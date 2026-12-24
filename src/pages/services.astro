@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AdTypes from '../components/AdTypes.astro';
 import WhatYouGet from '../components/WhatYouGet.astro';
-import IndustryLinks from '../components/IndustryLinks.astro';
 import HookSwitcher from '../components/HookSwitcher.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
@@ -42,7 +41,6 @@ import { mailto } from '../config';
       <dl>{otherVideo.map((o) => <div><dt>{o.t}</dt><dd>{o.d}</dd></div>)}</dl>
     </div>
   </section>
-  <IndustryLinks />
   <FAQ ids={['one-ad', 'my-product', 'need', 'scripts', 'platforms']} />
   <CTA />
 </Base>

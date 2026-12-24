@@ -20,13 +20,14 @@ Menu, phone menu and footer are built from `src/data/nav.ts`.
 | Page | Content comes from |
 | --- | --- |
 | `/services`, `/services/<slug>` | `src/data/services.ts` (ad types) |
-| `/industries/<slug>` | `src/data/industries.ts` |
 | `/pricing` | `src/data/pricing.ts`, prices in `src/config.ts` |
 | `/faq` and the question blocks on other pages | `src/data/faq.ts`; pages pick questions by `id` |
 | `/how-it-works`, `/why-plimvy` | the page files in `src/pages` |
 | `/work`, `/work/<slug>` | `src/data/work.ts` |
 
-Add an entry to `services.ts` or `industries.ts` and its page, menu item and footer link appear on their own. Answers about delivery, money and rights repeat `/terms`: change both together.
+Old `/industries/*` addresses redirect to `/work` in `worker/index.ts`.
+
+Add an entry to `services.ts` and its page, menu item and footer link appear on their own. Answers about delivery, money and rights repeat `/terms`: change both together.
 
 ## Change prices, links, email, company details
 
