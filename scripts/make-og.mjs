@@ -46,6 +46,7 @@ for (const p of work) await shot(`og/${p.slug}.png`, `${p.idea}.`, `${p.brand}, 
 const pages = {
   pricing: ['Pay per ad. Know the price first.', 'dewlin'],
   services: ['One product. The right kind of ad.', 'squishi'],
+  performance: ['One good ad is not enough.', 'squishi'],
   'how-it-works': ['You send a link. We send finished ads.', 'tundro'],
   'why-plimvy': ['Not a tool. Not a retainer. Finished ads.', 'kirro'],
   faq: ['Questions and answers', 'chewdy'],

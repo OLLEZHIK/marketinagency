@@ -223,10 +223,17 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Menu:** Services, Work, Pricing, Why us. Before, Pricing and FAQ only scrolled the home page.
 - **Services are ad types** (problem to solution, demo, hero) because that is what the finished ads show. Other video is one section with "price by quote": no examples and no fixed price exist for it.
 - **Industries removed** at the owner's request: menu item, footer column, the block on the home and services pages, and the three pages. Their old addresses redirect (301) to `/work`, where the same ads are.
-- **FAQ:** 29 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length is `AD_LENGTH` in `src/config.ts`, used in the FAQ and the terms: 10 to 30 seconds depending on the type of ad, confirmed by the owner.
+- **FAQ:** 30 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length is `AD_LENGTH` in `src/config.ts`, used in the FAQ and the terms: 10 to 30 seconds depending on the type of ad, confirmed by the owner.
 - **AI demos are not proof:** copy says an ad shows what the product really does, never that it proves it or was filmed.
 - **Home** is shorter on comparison (now on `/why-plimvy`) and shows six questions. The "Ads are where we start" block became part of "What we make".
 - **Custom** is the fourth price card, by quote, in place of the line "Need more? Email us".
 - No blog: it needs real articles, not filler.
 - **Page ground** is a pale lime (`--page`, #fbfcf5) instead of white, lightened after the owner found #f6fae4 too green, on every page so they match. Quiet cards, panels and hairlines got the same tint. Form fields and the menu panel stay white.
 - **`leads.email_status`** keeps the result of the owner's email for each lead, so a silent failure shows next to the lead. Email addresses in error texts are replaced before saving. Migration 0003 only adds a column.
+
+## Performance page
+- **`/performance`** explains why a brand needs many different ads. The menu says "Performance", as the owner suggested; the heading says what the page is about: "One good ad is not enough."
+- **Every number has a link to its source** right under it, and all facts live in `src/data/performance.ts`. Only Meta, TikTok and NCSolutions themselves are cited, not agency blogs that retell them.
+- **Honest about hooks:** Meta groups ads that look alike, so our three hooks are described as versions of one idea. Plans are counted in ideas.
+- **No promised results:** the page says we make the ads and don't run them, and that platforms earn from ads, so their advice is a direction.
+- Left out: Meta's figures on conversions from its own AI models. They measure Meta's system, not the effect of having more ads.
