@@ -91,16 +91,16 @@ async function notifyOwner(env: EmailEnv, lead: Lead) {
 
 /** Repeats only the links, not the free text, so the form can't be used to send someone else's message. */
 function confirmToLead(env: EmailEnv, lead: Lead) {
-  const pilot = lead.plan === 'pilot';
+  const order = lead.plan !== 'free';
   return env.EMAIL.send({
     from: FROM,
     to: lead.email,
     replyTo: CONTACT_EMAIL,
-    subject: pilot ? 'We got your pilot request' : 'We got your product',
+    subject: order ? `We got your ${lead.plan} request` : 'We got your product',
     text: [
       'Thank you. This is what we received:',
       `Website: ${lead.website}\nProduct: ${lead.product_url}`,
-      pilot
+      order
         ? 'We’ll reply within one business day with your invoice and next steps.'
         : `Your free 10-second ad arrives within ${FREE_AD_TIME}.`,
       'Anything to add or correct? Just reply to this email.',

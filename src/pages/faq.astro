@@ -14,7 +14,7 @@ const ld = {
 ---
 <Base
   title="FAQ — Plimvy AI video ads"
-  description="Straight answers about AI video ads from Plimvy: what one ad includes, what we need from you, delivery, revisions, price, cancelling and usage rights."
+  description="Straight answers about AI video ads from Plimvy: what one ad includes, what we need from you, delivery, revisions, price, payment and usage rights."
   image="/og/faq.png"
   ld={ld}
 >
@@ -41,7 +41,7 @@ const ld = {
 </Base>
 
 <script>
-  // A link to one question (/faq#q-cancel) opens it.
+  // A link to one question (/faq#q-pay) opens it.
   const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d instanceof HTMLDetailsElement) d.open = true; };
   open();
   addEventListener('hashchange', open);

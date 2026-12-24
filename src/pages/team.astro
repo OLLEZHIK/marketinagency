@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import { BRAND, CONTACT_EMAIL } from '../config';
+import { team } from '../data/team';
+---
+<Base
+  title="Our team — Plimvy"
+  description="Who makes your ads at Plimvy: a person directs every ad and checks every frame, AI makes the shots."
+  indexable={team.length > 0}
+>
+  <section class="section team" aria-labelledby="team-title">
+    <div class="container">
+      <h1 id="team-title">Our team</h1>
+      <p class="lead">AI makes the shots. A person decides what ships.</p>
+      <ul>
+        {team.map((m) => (
+          <li>
+            <img src={m.photo} width="800" height="800" alt={`${m.name}, ${m.role.toLowerCase()} of ${BRAND}`} />
+            <div class="team__copy">
+              <h2>{m.name}</h2>
+              <p class="team__role">{m.role}</p>
+              <p class="team__text">{m.text}</p>
+              <a class="btn btn--line" href={`mailto:${CONTACT_EMAIL}`}>Write to {m.name}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CTA />
+</Base>
+
+<style>
+  .team { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .team .lead { margin-top: 1.25rem; }
+  .team ul { list-style: none; padding: 0; margin-top: clamp(2rem, 5vw, 4rem); display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+  .team li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  .team img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .team__copy { display: grid; gap: 0.5rem; justify-items: start; }
+  .team__role { color: var(--grey); }
+  .team__text { font-size: var(--step-1); max-width: 34ch; margin-block: 0.75rem 1rem; }
+  @media (max-width: 700px) { .team li { grid-template-columns: minmax(0, 1fr); } }
+</style>
