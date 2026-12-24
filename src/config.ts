@@ -22,8 +22,8 @@ export const CURRENCY = { code: 'USD', symbol: '$' } as const;
 /** Prices in whole CURRENCY units. Per-ad prices are computed from these. */
 export const PRICES = {
   pilot: 300, // one-off, 3 ads
-  starter: 800, // per month, 10 ads
-  growth: 1300, // per month, 20 ads
+  starter: 800, // one-off, 10 ads
+  growth: 1300, // one-off, 20 ads
 } as const;
 
 /** Ads included in each plan (used to compute the per-ad price). */
@@ -32,6 +32,12 @@ export const ADS_PER_PLAN = {
   starter: 10,
   growth: 20,
 } as const;
+
+/**
+ * Stripe Payment Links, one per pack, e.g. 'https://buy.stripe.com/abc123'.
+ * Set: after the order form the buyer goes straight to payment. Empty: we reply with an invoice.
+ */
+export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = { pilot: '', starter: '', growth: '' };
 
 /** When the free test ad arrives. Used in every place that promises it. */
 export const FREE_AD_TIME = '2 business days';
@@ -71,6 +77,9 @@ export const mailto = (subject?: string, body?: string) => {
   return `mailto:${CONTACT_EMAIL}${q ? `?${q}` : ''}`;
 };
 
+/** The person shown in "Who makes your ads". The block appears only when the photo file exists in public/. */
+export const FOUNDER = { name: 'Vitalii', role: 'Founder', photo: '/team/vitalii.jpg' };
+
 /** Primary CTA destination for the free ad. */
 export const FREE_AD_PATH = '/free-ad';
 /** Where the pilot is ordered. */
@@ -89,3 +98,13 @@ export const companyDetails = () =>
 /** "Plimvy is a brand of X OÜ, registry code …, address, Estonia". Empty while the name is not set. */
 export const companyLine = () =>
   COMPANY_LEGAL_NAME && `${BRAND} is a brand of ${[COMPANY_LEGAL_NAME, companyDetails()].filter(Boolean).join(', ')}`;
+
+/** Payment page for an order, with the buyer's email and our lead number filled in. '' while no link is set. */
+export function payUrl(plan: string, email: string, leadId: number | string) {
+  const link = Object.hasOwn(PAYMENT_LINKS, plan) ? PAYMENT_LINKS[plan as keyof typeof PAYMENT_LINKS] : '';
+  if (!link) return '';
+  const url = new URL(link);
+  url.searchParams.set('prefilled_email', email);
+  url.searchParams.set('client_reference_id', `lead-${leadId}`);
+  return url.href;
+}

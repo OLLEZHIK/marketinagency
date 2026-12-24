@@ -1,0 +1,31 @@
+---
+/** Who makes your ads: the real person behind "a person directs". Hidden until the photo is in public/. */
+import { existsSync } from 'node:fs';
+import { BRAND, CONTACT_EMAIL, FOUNDER } from '../config';
+const ready = existsSync(`./public${FOUNDER.photo}`);
+---
+{ready && (
+  <section class="section" aria-labelledby="maker-title">
+    <div class="container maker">
+      <img src={FOUNDER.photo} width="800" height="800" loading="lazy" alt={`${FOUNDER.name}, ${FOUNDER.role.toLowerCase()} of ${BRAND}`} />
+      <div class="maker__copy">
+        <h2 id="maker-title">Who makes your ads</h2>
+        <p class="maker__name"><strong>{FOUNDER.name}</strong> {FOUNDER.role}</p>
+        <p class="lead">{FOUNDER.name} directs every ad and checks every frame before you see it. AI makes the shots, a person decides what ships.</p>
+        <a class="btn btn--line" href={`mailto:${CONTACT_EMAIL}`}>Write to {FOUNDER.name}</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .maker { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .maker img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .maker__copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .maker__name { color: var(--grey); }
+  .maker__name strong { display: block; color: var(--ink); font-size: var(--step-1); }
+  @media (max-width: 700px) {
+    .maker { grid-template-columns: minmax(0, 1fr); }
+    .maker img { max-width: 260px; }
+  }
+</style>

@@ -35,5 +35,5 @@ export const footer: { h: string; links: NavLink[] }[] = [
     { href: '/work', label: 'Work' }, { href: '/performance', label: 'Performance' }, { href: '/pricing', label: 'Pricing' }, { href: '/how-it-works', label: 'How it works' },
     { href: '/why-plimvy', label: 'Why Plimvy' }, { href: '/faq', label: 'FAQ' },
   ] },
-  { h: 'Start', links: [{ href: FREE_AD_PATH, label: 'Free test ad' }, { href: PILOT_PATH, label: 'Pilot' }] },
+  { h: 'Start', links: [{ href: FREE_AD_PATH, label: 'Free test ad' }, { href: PILOT_PATH, label: 'Pilot' }, { href: '/starter', label: 'Starter' }, { href: '/growth', label: 'Growth' }] },
 ];

@@ -3,8 +3,8 @@
 import { plans } from '../data/pricing';
 const by = (f: (p: (typeof plans)[number]) => string) => plans.map(f);
 const rows: { k: string; v: string[] }[] = [
-  { k: 'Price', v: by((p) => `${p.price} ${p.key === 'pilot' ? 'once' : 'a month'}`) },
-  { k: 'Finished ads', v: by((p) => p.ads.replace(' / ', ' a ')) },
+  { k: 'Price', v: by((p) => `${p.price} once`) },
+  { k: 'Finished ads', v: by((p) => p.ads) },
   { k: 'Price per ad', v: by((p) => p.perAd) },
   { k: 'Hooks', v: by((p) => p.hooks) },
   { k: 'Formats', v: by((p) => p.formats) },
@@ -12,10 +12,10 @@ const rows: { k: string; v: string[] }[] = [
   { k: 'Hook, body and call to action as separate files', v: by(() => 'yes') },
   { k: 'Revisions', v: by(() => 'One round per ad') },
   { k: 'Usage rights', v: by(() => 'Worldwide, no end date') },
-  { k: 'Delivery', v: by((p) => (p.key === 'pilot' ? p.delivery : 'Fixed date each month')) },
+  { k: 'Delivery', v: by((p) => p.delivery) },
   { k: '2 extra ads if a batch is late', v: by(() => 'yes') },
   { k: 'New hooks for your 3 weakest ads', v: by((p) => (p.extras ? 'yes' : 'no')) },
-  { k: 'Commitment', v: by((p) => (p.key === 'pilot' ? 'None' : 'Cancel any month')) },
+  { k: 'Commitment', v: by(() => 'None, one payment') },
 ];
 ---
 <section class="section pt" aria-labelledby="pt-title">

@@ -40,6 +40,8 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 | `FREE_AD_TIME` | When the free ad arrives ("2 business days"). Used everywhere it is promised. |
 | `AD_LENGTH` | Length of a paid ad ("10 to 30 seconds"). Used in the FAQ and the terms. |
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
+| `FOUNDER` | Person in the "Who makes your ads" block (home, Why Plimvy). The block shows only when the photo exists at `public/team/vitalii.jpg`. |
+| `PAYMENT_LINKS` | Stripe Payment Links (one-off price) for the three packs. Set = the order form leads to card payment. Empty = we send an invoice. The Stripe payment shows `lead-<id>`, the `id` in the `leads` table. |
 | `BOOKING_URL` | Cal.com link for the 15-min call. Empty = all "Book a call" links are hidden. |
 | `CONTACT_EMAIL` | Used in the footer, FAQ, mailto fallback, legal pages. |
 | `COMPANY_LEGAL_NAME`, `COMPANY_REG_CODE`, `COMPANY_ADDRESS` | Footer legal line, terms, privacy, FAQ about payment. Empty values are left out. |
@@ -95,9 +97,9 @@ ffmpeg -ss 1 -i out_9x16.mp4 -frames:v 1 -q:v 4 out_9x16.jpg
 
 ## Free-ad and pilot requests (Cloudflare D1)
 
-`/free-ad` and `/pilot` use the site's own form (`FreeAdForm.astro`). It posts to `/api/free-ad` (`worker/index.ts`), which checks the fields, blocks spam (a hidden honeypot field, max 5 requests per hour per IP) and saves the request in the D1 database **`plimvy-leads`** (Western Europe, table `leads`). The IP address itself is never stored, only a salted hash. The form also works without JavaScript.
+`/free-ad`, `/pilot`, `/starter` and `/growth` use the site's own form (`FreeAdForm.astro`). It posts to `/api/free-ad` (`worker/index.ts`), which checks the fields, blocks spam (a hidden honeypot field, max 5 requests per hour per IP) and saves the request in the D1 database **`plimvy-leads`** (Western Europe, table `leads`). The IP address itself is never stored, only a salted hash. The form also works without JavaScript.
 
-Besides the fields people fill in, each lead has `plan` (`free` or `pilot`), `portfolio_ok` (1 = the ad may be shown in the portfolio) and `source`: the `utm_source` of the link, or the website the visitor came from. Links you share can carry it: `https://plimvy.com/?utm_source=instagram`. The source travels between pages as `?src=`, never in cookies or browser storage.
+Besides the fields people fill in, each lead has `plan` (`free`, `pilot`, `starter` or `growth`), `portfolio_ok` (1 = the ad may be shown in the portfolio) and `source`: the `utm_source` of the link, or the website the visitor came from. Links you share can carry it: `https://plimvy.com/?utm_source=instagram`. The source travels between pages as `?src=`, never in cookies or browser storage.
 
 If you'd rather use Tally, set `FREE_AD_FORM_URL` in `src/config.ts` and the page embeds Tally instead.
 

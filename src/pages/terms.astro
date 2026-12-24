@@ -4,7 +4,7 @@ import { AD_LENGTH, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, comp
 const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
 const details = companyDetails();
 ---
-<Legal title="Terms of service — Plimvy" description="Plain-English service terms for Plimvy AI video ads: what an ad is, delivery, revisions, billing, cancellation and usage rights." heading="Terms of service">
+<Legal title="Terms of service — Plimvy" description="Plain-English service terms for Plimvy AI video ads: what an ad is, delivery, revisions, payment and usage rights." heading="Terms of service">
   <p>These terms cover the video work {BRAND} makes for you. “We” means {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. “You” means the business ordering the work. We’ve kept them short and plain. If anything is unclear, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before you order.</p>
 
   <h2>1. What we make</h2>
@@ -13,22 +13,20 @@ const details = companyDetails();
 
   <h2>2. Delivery</h2>
   <ul>
-    <li>Free sample: within {FREE_AD_TIME} of receiving what we need.</li>
+    <li>Free sample: within {FREE_AD_TIME} of receiving what we need. We make a limited number each week; if the week is full, we reply with a later date.</li>
     <li>Pilot: within 5 business days of payment and receiving your product materials.</li>
-    <li>Monthly plans: on a fixed delivery date each month, agreed when you start.</li>
+    <li>Packs of 10 and 20 ads: on delivery dates we agree with you by email after you order.</li>
   </ul>
   <p><strong>Late batches.</strong> If a paid batch arrives after its agreed date for reasons on our side, we add 2 extra ads to that batch at no charge. Delays caused by late materials or approvals from you move the date by the same amount.</p>
 
   <h2>3. Revisions</h2>
   <p>Each ad includes one round of revisions on script and edit, requested within 7 days of delivery. A new concept, a new product or a change to the brief after approval counts as a new ad.</p>
 
-  <h2>4. Payment, billing and cancellation</h2>
+  <h2>4. Payment</h2>
   <ul>
     <li>Prices are in USD (EUR on request), shown on our website, and exclude VAT where VAT applies.</li>
-    <li>The pilot is paid up front. Monthly plans are billed in advance each month, by card or by bank transfer against an invoice.</li>
-    <li>You can cancel a monthly plan at any time by email. Cancellation takes effect at the end of the current paid month; we don’t charge again after that.</li>
-    <li>We email you 3 days before each renewal.</li>
-    <li>Unused ads in a month do not carry over unless we agree in writing.</li>
+    <li>Every pack is a one-off payment, made before we start, by card or by bank transfer against an invoice.</li>
+    <li>There is no subscription. Nothing renews and we never charge you again without a new order.</li>
   </ul>
 
   <h2>5. Usage rights</h2>
@@ -50,7 +48,7 @@ const details = companyDetails();
   <p>These terms are governed by the laws of Estonia. Disputes go to the courts of Estonia, unless mandatory law gives you another option.</p>
 
   <h2>11. Changes</h2>
-  <p>We may update these terms. Changes apply to new orders and to monthly plans from the next billing month, and we will email active clients about material changes.</p>
+  <p>We may update these terms. Changes apply to new orders only. An order you have already paid keeps the terms it was made under.</p>
 
   <h2>Contact</h2>
   <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{COMPANY_LEGAL_NAME && <><br />{companyLine()}</>}</p>

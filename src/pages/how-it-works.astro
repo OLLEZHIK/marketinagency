@@ -11,8 +11,8 @@ import { plans } from '../data/pricing';
 const steps = [
   { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and what the ad should say. No call.' },
   { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds of your real product. No payment, no card, and you keep it either way.' },
-  { t: 'You pick a plan', when: 'When you’re ready', d: `A ${plans[0].ads.replace(' ads', '-ad')} pilot or a monthly batch. We send an invoice and ask for your photos, offer and anything you can’t claim.` },
-  { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'Scripts, three hooks per ad, shots, voice, music, captions and edit. Monthly batches arrive on a date we agree at the start.' },
+  { t: 'You pick a plan', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads, paid once. We ask for your photos, offer and anything you can’t claim.` },
+  { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'Scripts, three hooks per ad, shots, voice, music, captions and edit. For bigger packs we agree the dates with you.' },
   { t: 'You ask for changes', when: 'Within 7 days of delivery', d: 'Each ad includes one round of revisions on the script and the edit.' },
   { t: 'You launch', when: 'Any time', d: 'You get each ad in three formats, plus the hook, body and call to action as separate files. You or your media buyer publish them.' },
 ];

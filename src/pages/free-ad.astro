@@ -28,7 +28,7 @@ const toEmbed = (u: string) => {
 const embedSrc = FREE_AD_FORM_URL ? toEmbed(FREE_AD_FORM_URL) : null;
 
 const next = [
-  { t: 'We reply within one business day.' },
+  { t: 'We reply within one business day.', d: 'We make a limited number of free ads each week. If this one is full, we tell you the date.' },
   { t: `Your ad arrives within ${FREE_AD_TIME}.`, d: 'Yours to keep.' },
   { t: 'You decide.', d: 'One follow-up from us, then it’s your call.' },
 ];

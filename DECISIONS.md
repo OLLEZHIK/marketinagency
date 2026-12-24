@@ -243,3 +243,13 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Zhelitrade OÜ** (registry code 16667746) is named in the footer, terms, privacy policy and the FAQ about payment. The owner supplied the company; name, code and address match the Estonian e-Business Register on 24 December 2026.
 - The footer says "Plimvy is a brand of Zhelitrade OÜ", because the invoice carries a different name from the site.
 - No VAT number is shown: the register lists none.
+
+## Ordering a plan, free ad limit, the maker
+- **Starter and Growth can be ordered** at `/starter` and `/growth`, with the form of `/pilot` (all three come from `src/pages/[plan].astro`). Before, their buttons led to the free ad and the chosen plan was lost. The free ad stays the main button everywhere else and is linked right under the plans.
+- **Free ads are limited per week**, stated on the form page, in the FAQ and the terms, without a number until the owner names one. The 2 business days stay the normal case.
+- **"Who makes your ads"** names one person, not a team. It stays hidden until a photo file is added, so no placeholder can go live.
+
+## No subscription, packs paid once
+- The owner dropped the monthly plans on 24 December 2026. Pilot, Starter and Growth are one-off packs of 3, 10 and 20 ads at the same prices. Everything about renewal, cancelling and unused ads is gone from the site and the terms.
+- **Delivery of 10 and 20 ads** is "dates agreed with you", because no fixed time has been set by the owner.
+- **Card payment** uses Stripe Payment Links (`PAYMENT_LINKS` in `src/config.ts`), not our own checkout: no card data or secret keys in this site. The form comes first, so a paid order always has a product attached, then the buyer goes to Stripe with the email and `lead-<id>` filled in. While a link is empty the pack is ordered by invoice.
