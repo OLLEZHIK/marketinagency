@@ -1,0 +1,16 @@
+---
+/** Link to the source of a number, right under it. */
+import { source } from '../data/performance';
+interface Props { id: string }
+const s = source(Astro.props.id);
+---
+<a class="src" href={s.href} target="_blank" rel="noopener">
+  <span>Source: {s.by}{s.date && `, ${s.date}`}</span><span class="sr-only">: {s.title} (opens in a new tab)</span>
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg>
+</a>
+
+<style>
+  .src { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-size: 0.92rem; font-weight: 650; text-decoration: none; }
+  .src:hover { opacity: 0.7; }
+  .src svg { flex: none; }
+</style>
