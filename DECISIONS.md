@@ -237,3 +237,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Honest about hooks:** Meta groups ads that look alike, so our three hooks are described as versions of one idea. Plans are counted in ideas.
 - **No promised results:** the page says we make the ads and don't run them, and that platforms earn from ads, so their advice is a direction.
 - Left out: Meta's figures on conversions from its own AI models. They measure Meta's system, not the effect of having more ads.
+- **Phone menu below 980 px** (was 860), so the top menu has room for Performance and one more item.
