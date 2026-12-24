@@ -5,8 +5,8 @@ import { BRAND, CONTACT_EMAIL, COMPANY_ADDRESS, COMPANY_LEGAL_NAME, COMPANY_REG_
 import { team } from '../data/team';
 
 /* Only what the rest of the site and the terms already promise. No invented experience, clients or numbers. */
-const person = ['Picks the idea and writes the script', 'Chooses the three hooks', 'Edits the ad and adds captions', 'Checks every frame against your photos', 'Answers your emails'];
-const ai = ['Makes the shots from your product photos', 'Creates the presenters', 'Records the voiceover'];
+const person = ['Pick the idea and write the script', 'Choose the three hooks', 'Edit the ad and add captions', 'Check every frame against your photos', 'Answer your emails'];
+const ai = ['Make the shots from your product photos', 'Create the presenters', 'Record the voiceover'];
 const rules = [
   { t: 'Your real product', d: 'Shape, color and label match your photos. If they don’t, the shot is made again.' },
   { t: 'No fake customers', d: 'AI presenters show your product. They never pretend to have bought it.' },
@@ -16,26 +16,27 @@ const rules = [
 ---
 <Base
   title="Our team — Plimvy"
-  description="Who makes your ads at Plimvy: a person directs every ad and checks every frame, AI makes the shots."
+  description="Who makes your ads at Plimvy: people write, direct and check every ad, AI makes the shots."
   indexable={team.length > 0}
 >
   <section class="section team" aria-labelledby="team-title">
     <div class="container">
       <h1 id="team-title">Our team</h1>
-      <p class="lead">AI makes the shots. A person decides what ships.</p>
+      <p class="lead">AI makes the shots. People decide what ships.</p>
       <ul>
-        {team.map((m) => (
+        {team.map((m, i) => (
           <li>
             <img src={m.photo} width="800" height="800" alt={`${m.name}, ${m.role.toLowerCase()} of ${BRAND}`} />
             <div class="team__copy">
               <h2>{m.name}</h2>
               <p class="team__role">{m.role}</p>
               {m.text.map((t) => <p class="team__text">{t}</p>)}
-              <a class="btn btn--line" href={`mailto:${CONTACT_EMAIL}`}>Write to {m.name}</a>
+              {i === 0 && <a class="btn btn--line" href={`mailto:${CONTACT_EMAIL}`}>Write to {m.name}</a>}
             </div>
           </li>
         ))}
       </ul>
+      <p class="team__note muted">Portraits enhanced with AI.</p>
     </div>
   </section>
 
@@ -43,7 +44,7 @@ const rules = [
     <div class="container">
       <h2 id="split-title">Who makes what</h2>
       <div class="split__grid">
-        <div class="split__person"><h3>A person</h3><ul>{person.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="split__person"><h3>Our team</h3><ul>{person.map((x) => <li>{x}</li>)}</ul></div>
         <div class="split__ai"><h3>AI</h3><ul>{ai.map((x) => <li>{x}</li>)}</ul></div>
       </div>
     </div>
@@ -75,6 +76,12 @@ const rules = [
   .team .lead { margin-top: 1.25rem; }
   .team ul { list-style: none; padding: 0; margin-top: clamp(2rem, 5vw, 4rem); display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
   .team li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  .team li:not(:first-child) { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .team__note { margin-top: 2rem; font-size: 0.92rem; }
+  @media (min-width: 701px) {
+    .team ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+    .team li:first-child { grid-column: 1 / -1; }
+  }
   .team img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
   .team__copy { display: grid; gap: 0.5rem; justify-items: start; }
   .team__role { color: var(--grey); }
@@ -100,7 +107,7 @@ const rules = [
   .company__copy .lead { margin: 0; }
   @media (max-width: 900px) { .rules { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 700px) {
-    .team li, .split__grid { grid-template-columns: minmax(0, 1fr); }
+    .team li:first-child, .split__grid { grid-template-columns: minmax(0, 1fr); }
     .rules dl div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

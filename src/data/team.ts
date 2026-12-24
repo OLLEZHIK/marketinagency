@@ -7,9 +7,22 @@ const members: Member[] = [
   {
     name: 'Vitalii', role: 'Founder', photo: '/team/vitalii.jpg',
     text: [
-      'Vitalii founded Plimvy and directs every ad: the idea, the three hooks, the shots and the edit.',
-      'Before you see an ad, Vitalii goes through it frame by frame. If the product looks wrong, the shot is made again.',
-      'Your emails go to Vitalii too. You talk to the person who makes your ads, not to an account manager.',
+      'Vitalii founded Plimvy, directs every ad and has the last word on it. If the product looks wrong in a single frame, the ad doesn’t ship.',
+      'Your emails go to Vitalii too. You talk to the founder, not to an account manager.',
+    ],
+  },
+  {
+    name: 'Eduard', role: 'Scriptwriter', photo: '/team/eduard.jpg',
+    text: [
+      'Eduard has worked in advertising for 6 years, with brands in many industries.',
+      'Every order goes through Eduard. The angle, the hooks and the script are settled before a single shot is made.',
+    ],
+  },
+  {
+    name: 'Rachel', role: 'AI video producer', photo: '/team/rachel.jpg',
+    text: [
+      'Rachel has worked with AI for more than 3 years and specializes in image and video generation.',
+      'Rachel turns the script into finished shots, and makes a shot again when the product doesn’t look like yours.',
     ],
   },
 ];
