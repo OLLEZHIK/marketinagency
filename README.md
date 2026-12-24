@@ -17,6 +17,8 @@ Node 20+ (built with Node 22).
 
 Menu, phone menu and footer are built from `src/data/nav.ts`.
 
+People on `/team` are in `src/data/team.ts`, their photos in `public/team/`. While no photo is there, the page is not linked and not in search.
+
 | Page | Content comes from |
 | --- | --- |
 | `/services`, `/services/<slug>` | `src/data/services.ts` (ad types) |
@@ -40,7 +42,6 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 | `FREE_AD_TIME` | When the free ad arrives ("2 business days"). Used everywhere it is promised. |
 | `AD_LENGTH` | Length of a paid ad ("10 to 30 seconds"). Used in the FAQ and the terms. |
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
-| `FOUNDER` | Person in the "Who makes your ads" block (home, Why Plimvy). The block shows only when the photo exists at `public/team/vitalii.jpg`. |
 | `PAYMENT_LINKS` | Stripe Payment Links (one-off price) for the three packs. Set = the order form leads to card payment. Empty = we send an invoice. The Stripe payment shows `lead-<id>`, the `id` in the `leads` table. |
 | `BOOKING_URL` | Cal.com link for the 15-min call. Empty = all "Book a call" links are hidden. |
 | `CONTACT_EMAIL` | Used in the footer, FAQ, mailto fallback, legal pages. |

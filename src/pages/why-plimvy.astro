@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Compare from '../components/Compare.astro';
-import Maker from '../components/Maker.astro';
 import Promises from '../components/Promises.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
@@ -47,7 +46,6 @@ const rules = [
       <ul>{rules.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}</ul>
     </div>
   </section>
-  <Maker />
   <Promises />
   <FAQ ids={['all-ai', 'cheap-ai', 'agency', 'run-ads', 'results']} />
   <CTA />

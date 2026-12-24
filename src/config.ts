@@ -77,9 +77,6 @@ export const mailto = (subject?: string, body?: string) => {
   return `mailto:${CONTACT_EMAIL}${q ? `?${q}` : ''}`;
 };
 
-/** The person shown in "Who makes your ads". The block appears only when the photo file exists in public/. */
-export const FOUNDER = { name: 'Vitalii', role: 'Founder', photo: '/team/vitalii.jpg' };
-
 /** Primary CTA destination for the free ad. */
 export const FREE_AD_PATH = '/free-ad';
 /** Where the pilot is ordered. */
