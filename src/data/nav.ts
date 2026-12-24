@@ -18,6 +18,7 @@ export const nav: NavItem[] = [
   },
   { href: '/work', label: 'Work' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/for-agencies', label: 'For agencies' },
   {
     label: 'Why us',
     links: [
@@ -32,7 +33,7 @@ export const footer: { h: string; links: NavLink[] }[] = [
   { h: 'Services', links: [...adTypes.map((t) => ({ href: `/services/${t.slug}`, label: t.name })), { href: '/services#other', label: 'Other video' }] },
   { h: 'Studio', links: [
     { href: '/work', label: 'Work' }, { href: '/pricing', label: 'Pricing' }, { href: '/how-it-works', label: 'How it works' },
-    { href: '/why-plimvy', label: 'Why Plimvy' }, { href: '/faq', label: 'FAQ' },
+    { href: '/why-plimvy', label: 'Why Plimvy' }, { href: '/for-agencies', label: 'For agencies' }, { href: '/faq', label: 'FAQ' },
   ] },
   { h: 'Start', links: [{ href: FREE_AD_PATH, label: 'Free test ad' }, { href: PILOT_PATH, label: 'Pilot' }] },
 ];
