@@ -8,7 +8,6 @@
  */
 
 import { sendLeadEmails, type EmailEnv } from './email';
-import { payUrl } from '../src/config';
 import { isEmail, isUrl, normUrl } from '../src/lib/validate';
 
 interface Env extends EmailEnv {
@@ -151,9 +150,8 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
   // The lead is safe now; email problems are logged and never reach the visitor.
   ctx.waitUntil(sendLeadEmails(env, { ...data, id: saved.meta.last_row_id, country }));
 
-  const pay = payUrl(data.plan, data.email, saved.meta.last_row_id);
-  if (wantsJson) return json(pay ? { ok: true, pay } : { ok: true });
-  return redirect(url, pay || '/thanks');
+  if (wantsJson) return json({ ok: true });
+  return redirect(url, '/thanks');
 }
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');

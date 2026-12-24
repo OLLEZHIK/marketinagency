@@ -24,7 +24,7 @@ const details = companyDetails();
 
   <h2>Who processes data for us</h2>
   <ul>
-    {Object.values(PAYMENT_LINKS).some(Boolean) && <li><strong>Stripe</strong>: takes card payments. Stripe gets your email and card details; we never see the card number.</li>}
+    {Object.values(PAYMENT_LINKS).some(Boolean) && <li><strong>Stripe</strong>: takes card payments. Stripe gets your name, email, card details and the product link you enter; we never see the card number.</li>}
     <li><strong>Cloudflare</strong>: hosts this website, stores free ad and plan requests in a database located in Western Europe (Cloudflare D1), emails each request to us, and provides cookieless analytics.</li>
     {BOOKING_URL && <li><strong>Cal.com</strong>: handles call bookings; calls take place on Google Meet.</li>}
     <li><strong>Our email provider</strong>: stores the emails we exchange.</li>
