@@ -36,6 +36,7 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 |---|---|
 | `PRICES`, `ADS_PER_PLAN` | Plan prices and ad counts. Per-ad prices on the pricing cards are computed from these. |
 | `FREE_AD_TIME` | When the free ad arrives ("2 business days"). Used everywhere it is promised. |
+| `AD_LENGTH` | Length of a paid ad ("10 to 30 seconds"). Used in the FAQ and the terms. |
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
 | `BOOKING_URL` | Cal.com link for the 15-min call. Empty = all "Book a call" links are hidden. |
 | `CONTACT_EMAIL` | Used in the footer, FAQ, mailto fallback, legal pages. |

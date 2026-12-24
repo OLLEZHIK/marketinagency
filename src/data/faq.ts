@@ -2,7 +2,7 @@
  * Every question on the site. /faq shows all groups; other pages pick questions by id with `pick()`.
  * Answers about delivery, money and rights repeat /terms: change both together.
  */
-import { ADS_PER_PLAN, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
+import { AD_LENGTH, ADS_PER_PLAN, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
 import { plans } from './pricing';
 
 export interface Faq { id: string; q: string; a: string[] }
@@ -34,7 +34,7 @@ export const faqGroups: FaqGroup[] = [
         'A hook is the first two seconds, the part that decides if anyone watches the rest. Nobody can tell in advance which one will work for your buyers.',
         'With three openings of the same ad you can test that, instead of paying for three separate ads.',
       ] },
-      { id: 'length', q: 'How long are the ads?', a: ['Between 15 and 30 seconds. The free test ad is 10 seconds.'] },
+      { id: 'length', q: 'How long are the ads?', a: [`From ${AD_LENGTH}, depending on the type of ad. The free test ad is 10 seconds.`] },
       { id: 'platforms', q: 'Which platforms are they for?', a: [
         'We make them for Meta and TikTok. 9:16 fits Reels, Stories and TikTok, and 4:5 and 1:1 fit the feed.',
         'The files are yours to use elsewhere too: your website, email or YouTube Shorts.',
