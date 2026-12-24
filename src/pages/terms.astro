@@ -1,8 +1,8 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { AD_LENGTH, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyLine } from '../config';
+import { AD_LENGTH, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyDetails, companyLine } from '../config';
 const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
-const details = companyLine();
+const details = companyDetails();
 ---
 <Legal title="Terms of service — Plimvy" description="Plain-English service terms for Plimvy AI video ads: what an ad is, delivery, revisions, billing, cancellation and usage rights." heading="Terms of service">
   <p>These terms cover the video work {BRAND} makes for you. “We” means {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. “You” means the business ordering the work. We’ve kept them short and plain. If anything is unclear, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before you order.</p>
@@ -53,5 +53,5 @@ const details = companyLine();
   <p>We may update these terms. Changes apply to new orders and to monthly plans from the next billing month, and we will email active clients about material changes.</p>
 
   <h2>Contact</h2>
-  <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{details && <><br />{details}</>}</p>
+  <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{COMPANY_LEGAL_NAME && <><br />{companyLine()}</>}</p>
 </Legal>

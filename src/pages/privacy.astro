@@ -1,8 +1,8 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { BOOKING_URL, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, companyLine } from '../config';
+import { BOOKING_URL, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, companyDetails } from '../config';
 const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
-const details = companyLine();
+const details = companyDetails();
 ---
 <Legal title="Privacy policy — Plimvy" description="How Plimvy handles personal data under the GDPR: what we collect, why, who processes it, and your rights. No cookies, no ad trackers." heading="Privacy policy">
   <p>This policy explains what personal data {BRAND} collects and what we do with it. The data controller is {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

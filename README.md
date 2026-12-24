@@ -42,7 +42,7 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
 | `BOOKING_URL` | Cal.com link for the 15-min call. Empty = all "Book a call" links are hidden. |
 | `CONTACT_EMAIL` | Used in the footer, FAQ, mailto fallback, legal pages. |
-| `COMPANY_LEGAL_NAME`, `COMPANY_REG_CODE`, `COMPANY_ADDRESS` | Footer legal line, terms, privacy. Empty values are left out. |
+| `COMPANY_LEGAL_NAME`, `COMPANY_REG_CODE`, `COMPANY_ADDRESS` | Footer legal line, terms, privacy, FAQ about payment. Empty values are left out. |
 | `CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics token. Empty = no analytics script. |
 | `MEDIA_BASE_URL` | `/media` (files in `public/media`). Later `https://media.plimvy.com` (R2). |
 

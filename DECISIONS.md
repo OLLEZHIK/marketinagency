@@ -238,3 +238,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **No promised results:** the page says we make the ads and don't run them, and that platforms earn from ads, so their advice is a direction.
 - Left out: Meta's figures on conversions from its own AI models. They measure Meta's system, not the effect of having more ads.
 - **Phone menu below 980 px** (was 860), so the top menu has room for Performance and one more item.
+
+## Company details
+- **Zhelitrade OÜ** (registry code 16667746) is named in the footer, terms, privacy policy and the FAQ about payment. The owner supplied the company; name, code and address match the Estonian e-Business Register on 24 December 2026.
+- The footer says "Plimvy is a brand of Zhelitrade OÜ", because the invoice carries a different name from the site.
+- No VAT number is shown: the register lists none.

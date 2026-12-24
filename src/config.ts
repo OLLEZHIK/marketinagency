@@ -39,9 +39,9 @@ export const FREE_AD_TIME = '2 business days';
 export const AD_LENGTH = '10 to 30 seconds';
 
 /** Company details for the footer, terms and privacy. Empty → line is omitted. */
-export const COMPANY_LEGAL_NAME = ''; // TODO: Estonian OÜ name
-export const COMPANY_REG_CODE = ''; // TODO
-export const COMPANY_ADDRESS = ''; // TODO
+export const COMPANY_LEGAL_NAME = 'Zhelitrade OÜ';
+export const COMPANY_REG_CODE = '16667746';
+export const COMPANY_ADDRESS = 'Veskiposti tn 2-1002, 10138 Tallinn';
 
 /**
  * Where videos and posters are served from. '/media' = files in public/media.
@@ -76,12 +76,16 @@ export const FREE_AD_PATH = '/free-ad';
 /** Where the pilot is ordered. */
 export const PILOT_PATH = '/pilot';
 
-export const companyLine = () =>
+/** Registry code, address and country, without the name. */
+export const companyDetails = () =>
   [
-    COMPANY_LEGAL_NAME,
     COMPANY_REG_CODE && `registry code ${COMPANY_REG_CODE}`,
     COMPANY_ADDRESS,
     (COMPANY_LEGAL_NAME || COMPANY_ADDRESS) && 'Estonia',
   ]
     .filter(Boolean)
     .join(', ');
+
+/** "Plimvy is a brand of X OÜ, registry code …, address, Estonia". Empty while the name is not set. */
+export const companyLine = () =>
+  COMPANY_LEGAL_NAME && `${BRAND} is a brand of ${[COMPANY_LEGAL_NAME, companyDetails()].filter(Boolean).join(', ')}`;

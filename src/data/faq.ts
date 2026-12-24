@@ -2,7 +2,7 @@
  * Every question on the site. /faq shows all groups; other pages pick questions by id with `pick()`.
  * Answers about delivery, money and rights repeat /terms: change both together.
  */
-import { AD_LENGTH, ADS_PER_PLAN, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
+import { AD_LENGTH, ADS_PER_PLAN, COMPANY_LEGAL_NAME, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
 import { plans } from './pricing';
 
 export interface Faq { id: string; q: string; a: string[] }
@@ -91,7 +91,7 @@ export const faqGroups: FaqGroup[] = [
         'Prices don’t include VAT, which is added where it applies.',
       ] },
       { id: 'pay', q: 'How do I pay?', a: [
-        'By card, or by bank transfer against an invoice from our EU company. The pilot is paid up front and monthly plans at the start of each month. Prices are in USD, or EUR on request.',
+        `By card, or by bank transfer against an invoice from ${COMPANY_LEGAL_NAME ? `${COMPANY_LEGAL_NAME}, our company in Estonia` : 'us'}. The pilot is paid up front and monthly plans at the start of each month. Prices are in USD, or EUR on request.`,
       ] },
       { id: 'cancel', q: 'How do I cancel a monthly plan?', a: [
         'Send us an email, any time. You keep the month you’ve paid for and we don’t charge you again.',
