@@ -2,7 +2,7 @@
  * Every question on the site. /faq shows all groups; other pages pick questions by id with `pick()`.
  * Answers about delivery, money and rights repeat /terms: change both together.
  */
-import { AD_LENGTH, ADS_PER_PLAN, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
+import { AD_LENGTH, ADS_PER_PLAN, COMPANY_LEGAL_NAME, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
 import { plans } from './pricing';
 
 export interface Faq { id: string; q: string; a: string[] }
@@ -59,7 +59,7 @@ export const faqGroups: FaqGroup[] = [
       ] },
       { id: 'time', q: 'How long does it take?', a: [
         `The free test ad takes up to ${FREE_AD_TIME}. The pilot takes ${plan('pilot').delivery}, counted from payment and your product materials.`,
-        'Monthly plans arrive on a fixed date each month, which we agree when you start.',
+        'For 10 or 20 ads we agree the delivery dates with you by email after you order.',
       ] },
       { id: 'revisions', q: 'Can I ask for changes?', a: [
         'Yes. Each ad includes one round of revisions on the script and the edit. Send them within 7 days of delivery.',
@@ -80,25 +80,25 @@ export const faqGroups: FaqGroup[] = [
     items: [
       { id: 'free', q: 'Is the test ad really free?', a: [
         'Yes. No payment, no card, and nothing you have to buy afterwards. The ad is yours to keep and use.',
+        'We make a limited number each week. If this week is full, we reply within one business day with your date.',
         'We follow up once by email. After that it’s your call.',
       ] },
       { id: 'which-plan', q: 'Which plan should I start with?', a: [
         `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads}, paid once, ${plan('pilot').price}.`,
-        `Starter fits brands that need new ads every month: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for your 3 weakest ads.`,
+        `Starter is enough ideas for a real test: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for your 3 weakest ads.`,
       ] },
       { id: 'credits', q: 'Are there credits or hidden fees?', a: [
         'No. You pay a fixed price for a fixed number of ads. Scripts, hooks, formats, voice, music and one round of revisions are included.',
         'Prices don’t include VAT, which is added where it applies.',
       ] },
       { id: 'pay', q: 'How do I pay?', a: [
-        'By card, or by bank transfer against an invoice from our EU company. The pilot is paid up front and monthly plans at the start of each month. Prices are in USD, or EUR on request.',
+        `By card, or by bank transfer against an invoice from ${COMPANY_LEGAL_NAME ? `${COMPANY_LEGAL_NAME}, our company in Estonia` : 'us'}. You pay once, before we start. Prices are in USD, or EUR on request.`,
       ] },
-      { id: 'cancel', q: 'How do I cancel a monthly plan?', a: [
-        'Send us an email, any time. You keep the month you’ve paid for and we don’t charge you again.',
-        'We also email you 3 days before each renewal, so it never comes as a surprise.',
+      { id: 'subscription', q: 'Is this a subscription?', a: [
+        'No. You buy a number of ads and pay once. Nothing renews, so there is nothing to cancel.',
+        'When you need new ads, you order again.',
       ] },
-      { id: 'rollover', q: 'Do unused ads carry over?', a: ['No, not unless we agreed on it in writing. If you see a quiet month coming, tell us early.'] },
-      { id: 'more-ads', q: `What if I need more than ${ADS_PER_PLAN.growth} ads a month?`, a: [`Write to ${CONTACT_EMAIL} with the number and the products, and we’ll send a price.`] },
+      { id: 'more-ads', q: `What if I need more than ${ADS_PER_PLAN.growth} ads?`, a: [`Write to ${CONTACT_EMAIL} with the number and the products, and we’ll send a price.`] },
     ],
   },
   {

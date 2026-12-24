@@ -11,13 +11,13 @@ import { PRICES, ADS_PER_PLAN, formatPrice } from '../config';
 ---
 <Base
   title="Pricing — Plimvy AI video ads"
-  description={`Fixed prices for AI video ads: a ${ADS_PER_PLAN.pilot}-ad pilot for ${formatPrice(PRICES.pilot)}, or ${ADS_PER_PLAN.starter} ads a month for ${formatPrice(PRICES.starter)}. Three hooks and three formats in every ad. No credits, no contracts.`}
+  description={`Fixed prices for AI video ads: a ${ADS_PER_PLAN.pilot}-ad pilot for ${formatPrice(PRICES.pilot)}, or ${ADS_PER_PLAN.starter} ads for ${formatPrice(PRICES.starter)}. Three hooks and three formats in every ad. No subscription, no credits.`}
   image="/og/pricing.png"
   jsonLd
 >
   <PageHero
     title={"Pay per ad.\nKnow the price first."}
-    lead="No credits, no hourly rates and no contracts. Pick a number of ads and get them on the date we agreed."
+    lead="No subscription, no credits and no hourly rates. Pick a number of ads and get them on the date we agreed."
     second={{ href: '#pricing', label: 'See the plans' }}
     projects={['dewlin', 'kirro', 'chewdy']}
   />
@@ -28,7 +28,7 @@ import { PRICES, ADS_PER_PLAN, formatPrice } from '../config';
   <FAQ
     title="Questions about price"
     columns={2}
-    ids={['which-plan', 'credits', 'free', 'pay', 'cancel', 'one-ad', 'revisions', 'late', 'rollover', 'more-ads']}
+    ids={['which-plan', 'credits', 'free', 'pay', 'subscription', 'one-ad', 'revisions', 'late', 'more-ads']}
   />
   <CTA />
 </Base>

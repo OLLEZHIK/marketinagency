@@ -1,0 +1,36 @@
+---
+/* Order pages of the three plans: /pilot, /starter and /growth. */
+import Base from '../layouts/Base.astro';
+import RequestPage from '../components/RequestPage.astro';
+import FreeAdForm from '../components/FreeAdForm.astro';
+import { ADS_PER_PLAN, PAYMENT_LINKS } from '../config';
+import { plans, type Plan } from '../data/pricing';
+
+export const getStaticPaths = () => plans.map((p) => ({ params: { plan: p.key }, props: { p } }));
+const { p } = Astro.props as { p: Plan };
+const ads = ADS_PER_PLAN[p.key];
+
+const paid = Boolean(PAYMENT_LINKS[p.key]);
+const after = paid ? 'Then you pay by card.' : 'We reply with an invoice.';
+
+/* Same terms as sections 2, 3 and 4 of /terms. */
+const next = [
+  paid
+    ? { t: 'You pay by card.', d: 'One payment on a Stripe page. Nothing renews.' }
+    : { t: 'We reply within one business day.', d: 'With your invoice and next steps.' },
+  p.key === 'pilot'
+    ? { t: `Your ${ads} ads arrive in ${p.delivery}.`, d: 'Counted from payment and your product materials.' }
+    : { t: 'We agree the dates.', d: 'By email, within one business day. Late because of us? You get 2 extra ads.' },
+  { t: 'You ask for changes.', d: 'One round of revisions per ad is included.' },
+];
+const title = p.key === 'pilot' ? 'Start your pilot' : `Buy ${p.ads}`;
+const when = p.key === 'pilot' ? `, delivered in ${p.delivery}` : `, ${p.perAd} each`;
+---
+<Base
+  title={`${title} — Plimvy`}
+  description={`${p.ads} of your real product, made with AI, for ${p.price}${when}. One payment, no subscription. Three hooks and three formats in every ad.`}
+>
+  <RequestPage heading={title} lead={`${p.ads} for ${p.price}${when}. One payment, no subscription. Send the product first. ${after}`} next={next}>
+    <FreeAdForm plan={p.key} />
+  </RequestPage>
+</Base>

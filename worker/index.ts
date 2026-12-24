@@ -3,11 +3,12 @@
  * - http:// and www.plimvy.com → 301 to https://plimvy.com
  * - /industries/* (removed pages) → 301 to /work
  * - POST /api/free-ad → validates the request, stores it in D1 (table `leads`) and emails the owner.
- *   Used by the forms on /free-ad and /pilot, with and without JavaScript.
+ *   Used by the forms on /free-ad, /pilot, /starter and /growth, with and without JavaScript.
  * - everything else → static site (dist/, Astro build)
  */
 
 import { sendLeadEmails, type EmailEnv } from './email';
+import { payUrl } from '../src/config';
 import { isEmail, isUrl, normUrl } from '../src/lib/validate';
 
 interface Env extends EmailEnv {
@@ -30,7 +31,7 @@ const LIMITS = {
 } as const;
 
 /** Known plans and the page each one is requested from. */
-const PLAN_PAGES: Record<string, string> = { free: '/free-ad', pilot: '/pilot' };
+const PLAN_PAGES: Record<string, string> = { free: '/free-ad', pilot: '/pilot', starter: '/starter', growth: '/growth' };
 const MAX_SOURCE = 100;
 const PLATFORMS = new Set(['Meta', 'TikTok', 'Other']);
 const SPEND = new Set(['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet']);
@@ -150,7 +151,9 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
   // The lead is safe now; email problems are logged and never reach the visitor.
   ctx.waitUntil(sendLeadEmails(env, { ...data, id: saved.meta.last_row_id, country }));
 
-  return wantsJson ? json({ ok: true }) : redirect(url, '/thanks');
+  const pay = payUrl(data.plan, data.email, saved.meta.last_row_id);
+  if (wantsJson) return json(pay ? { ok: true, pay } : { ok: true });
+  return redirect(url, pay || '/thanks');
 }
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
