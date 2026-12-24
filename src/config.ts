@@ -37,7 +37,11 @@ export const ADS_PER_PLAN = {
  * Stripe Payment Links, one per pack, e.g. 'https://buy.stripe.com/abc123'.
  * Set: after the order form the buyer goes straight to payment. Empty: we reply with an invoice.
  */
-export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = { pilot: '', starter: '', growth: '' };
+export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = {
+  pilot: 'https://buy.stripe.com/14A7sMeibcpP5qZ8z20x200',
+  starter: 'https://buy.stripe.com/eVq9AU4HBexXf1z5mQ0x201',
+  growth: 'https://buy.stripe.com/28E8wQa1V61rbPn4iM0x202',
+};
 
 /** When the free test ad arrives. Used in every place that promises it. */
 export const FREE_AD_TIME = '2 business days';
