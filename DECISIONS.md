@@ -247,7 +247,7 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 ## Ordering a plan, free ad limit, the maker
 - **Starter and Growth can be ordered** at `/starter` and `/growth`, with the form of `/pilot` (all three come from `src/pages/[plan].astro`). Before, their buttons led to the free ad and the chosen plan was lost. The free ad stays the main button everywhere else and is linked right under the plans.
 - **Free ads are limited per week**, stated on the form page, in the FAQ and the terms, without a number until the owner names one. The 2 business days stay the normal case.
-- **`/team`** is a page of its own, at the owner's request, linked from "Why us" and the footer. It is unlinked and out of search until a photo file is added, so no placeholder can go live.
+- **`/team`** is a page of its own, at the owner's request, linked from "Why us" and the footer. It is unlinked and out of search until a photo file is added, so no placeholder can go live. The founder's photo was supplied and confirmed by the owner; the file they sent carries Google's AI-generated mark.
 
 ## No subscription, packs paid once
 - The owner dropped the monthly plans on 24 December 2026. Pilot, Starter and Growth are one-off packs of 3, 10 and 20 ads at the same prices. Everything about renewal, cancelling and unused ads is gone from the site and the terms.
