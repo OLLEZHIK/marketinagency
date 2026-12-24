@@ -220,9 +220,9 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 
 ## Site structure (reference: superside.com/pricing)
 - Taken from the reference: the order of the menu, a pricing page made of cards, a plan table, "every plan includes", a dark block of facts and a two-column FAQ, and separate pages per service. Not taken: its look, texts, client logos, project counters and ratings. Plimvy has no such numbers yet, so the dark block keeps the terms we can be held to.
-- **Menu:** Services, Industries, Work, Pricing, Why us. Before, Pricing and FAQ only scrolled the home page.
+- **Menu:** Services, Work, Pricing, Why us. Before, Pricing and FAQ only scrolled the home page.
 - **Services are ad types** (problem to solution, demo, hero) because that is what the finished ads show. Other video is one section with "price by quote": no examples and no fixed price exist for it.
-- **Industries** are only those with finished spec ads: beauty, pets, kitchen.
+- **Industries removed** at the owner's request: menu item, footer column, the block on the home and services pages, and the three pages. Their old addresses redirect (301) to `/work`, where the same ads are.
 - **FAQ:** 29 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length is `AD_LENGTH` in `src/config.ts`, used in the FAQ and the terms: 10 to 30 seconds depending on the type of ad, confirmed by the owner.
 - **AI demos are not proof:** copy says an ad shows what the product really does, never that it proves it or was filmed.
 - **Home** is shorter on comparison (now on `/why-plimvy`) and shows six questions. The "Ads are where we start" block became part of "What we make".
