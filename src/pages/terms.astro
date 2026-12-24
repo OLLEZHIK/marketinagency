@@ -1,6 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyLine } from '../config';
+import { AD_LENGTH, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyLine } from '../config';
 const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
 const details = companyLine();
 ---
@@ -8,7 +8,7 @@ const details = companyLine();
   <p>These terms cover the video work {BRAND} makes for you. “We” means {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. “You” means the business ordering the work. We’ve kept them short and plain. If anything is unclear, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before you order.</p>
 
   <h2>1. What we make</h2>
-  <p>An “ad” is one creative concept, 15 to 30 seconds long, delivered with three visually different opening hooks and in three aspect ratios (9:16, 4:5 and 1:1). We also deliver the hook, body and call to action as separate files. Every ad is generated with AI from the product photos and information you give us; there are no human actors or shoots.</p>
+  <p>An “ad” is one creative concept, {AD_LENGTH} long depending on the type of ad, delivered with three visually different opening hooks and in three aspect ratios (9:16, 4:5 and 1:1). We also deliver the hook, body and call to action as separate files. Every ad is generated with AI from the product photos and information you give us; there are no human actors or shoots.</p>
   <p>The free 10-second ad is a sample. It is free, you are not obliged to buy anything, and you may use it.</p>
 
   <h2>2. Delivery</h2>

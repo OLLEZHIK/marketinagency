@@ -223,7 +223,7 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Menu:** Services, Industries, Work, Pricing, Why us. Before, Pricing and FAQ only scrolled the home page.
 - **Services are ad types** (problem to solution, demo, hero) because that is what the finished ads show. Other video is one section with "price by quote": no examples and no fixed price exist for it.
 - **Industries** are only those with finished spec ads: beauty, pets, kitchen.
-- **FAQ:** 29 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length (15 to 30 seconds) is the one in the terms.
+- **FAQ:** 29 questions in four groups. Every answer about time, money and rights comes from the terms. The ad length is `AD_LENGTH` in `src/config.ts`, used in the FAQ and the terms: 10 to 30 seconds depending on the type of ad, confirmed by the owner.
 - **AI demos are not proof:** copy says an ad shows what the product really does, never that it proves it or was filmed.
 - **Home** is shorter on comparison (now on `/why-plimvy`) and shows six questions. The "Ads are where we start" block became part of "What we make".
 - **Custom** is the fourth price card, by quote, in place of the line "Need more? Email us".

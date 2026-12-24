@@ -35,6 +35,8 @@ export const ADS_PER_PLAN = {
 
 /** When the free test ad arrives. Used in every place that promises it. */
 export const FREE_AD_TIME = '2 business days';
+/** Length of a paid ad, used in the FAQ and the terms. */
+export const AD_LENGTH = '10 to 30 seconds';
 
 /** Company details for the footer, terms and privacy. Empty → line is omitted. */
 export const COMPANY_LEGAL_NAME = ''; // TODO: Estonian OÜ name
