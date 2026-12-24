@@ -22,6 +22,7 @@ Menu, phone menu and footer are built from `src/data/nav.ts`.
 | `/services`, `/services/<slug>` | `src/data/services.ts` (ad types) |
 | `/pricing` | `src/data/pricing.ts`, prices in `src/config.ts` |
 | `/faq` and the question blocks on other pages | `src/data/faq.ts`; pages pick questions by `id` |
+| `/performance` | `src/data/performance.ts` (facts, numbers and their sources) and the page file |
 | `/how-it-works`, `/why-plimvy` | the page files in `src/pages` |
 | `/work`, `/work/<slug>` | `src/data/work.ts` |
 

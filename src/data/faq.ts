@@ -34,6 +34,10 @@ export const faqGroups: FaqGroup[] = [
         'A hook is the first two seconds, the part that decides if anyone watches the rest. Nobody can tell in advance which one will work for your buyers.',
         'With three openings of the same ad you can test that, instead of paying for three separate ads.',
       ] },
+      { id: 'how-many', q: 'How many ads do I need?', a: [
+        'More than one, and with different ideas. People tire of an ad they keep seeing, and Meta treats ads that look alike as one.',
+        'Three different ideas are a fair first test. After that, add new ones every month. The Performance page has the studies and the platforms’ own advice.',
+      ] },
       { id: 'length', q: 'How long are the ads?', a: [`From ${AD_LENGTH}, depending on the type of ad. The free test ad is 10 seconds.`] },
       { id: 'platforms', q: 'Which platforms are they for?', a: [
         'We make them for Meta and TikTok. 9:16 fits Reels, Stories and TikTok, and 4:5 and 1:1 fit the feed.',
