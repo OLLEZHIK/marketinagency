@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Split from '../components/Split.astro';
+import WhatYouGet from '../components/WhatYouGet.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { CONTACT_EMAIL, mailto } from '../config';
+
+const you = ['The client and the strategy', 'The brief, the photos and the offer', 'Approval of the claims', 'The media plan and the budget', 'Publishing and reporting'];
+const us = ['Scripts that follow your brief', 'Three hooks for every ad', 'Every shot, voice and track', 'Captions, editing and three formats', 'One round of revisions per ad'];
+
+/* Rights, claims and portfolio repeat sections 5 and 6 of /terms. */
+const terms = [
+  { t: 'One contact', d: 'You send the brief and get the files. We don’t need a call with your client.' },
+  { t: 'Usage rights', d: 'Once an ad is paid for, you can edit it and run it for your client, paid or organic, worldwide, with no end date.' },
+  { t: 'Client privacy', d: 'We show an ad in our portfolio only with written permission. If you don’t give it, the ad stays out.' },
+  { t: 'Claims', d: 'Tell us what your client can’t say and we keep it out of the script. You approve the claims before the ad runs.' },
+  { t: 'Price', d: 'A fixed price per ad, so you know your cost before you quote. What you charge your client is up to you.' },
+];
+---
+<Base
+  title="For agencies: AI video ads for your clients | Plimvy"
+  description="Plimvy makes video ads for agencies and media buyers. You keep the client, the strategy and the budget. We make the ads at a fixed price, with three hooks in each."
+  image="/og/for-agencies.png"
+>
+  <PageHero
+    title={"You run the ads.\nWe make them."}
+    lead="For agencies and media buyers whose clients need new video. We don’t buy media, so the client and the budget stay with you."
+    second={{ href: '/pricing', label: 'See pricing' }}
+    projects={['chewdy', 'tundro']}
+  />
+
+  <Split youTitle="You keep" usTitle="We make" you={you} us={us} />
+
+  <WhatYouGet />
+
+  <section class="deal" aria-labelledby="deal-title">
+    <div class="container deal__grid">
+      <div class="deal__head">
+        <h2 id="deal-title">When the ad is for your client</h2>
+        <p class="muted">Ordering for several clients? Send us the number of ads and the products, and we’ll send one price.</p>
+        <a class="btn btn--primary" href={mailto('Ads for our clients')}>Email {CONTACT_EMAIL}</a>
+      </div>
+      <dl>{terms.map((x) => <div><dt>{x.t}</dt><dd>{x.d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <FAQ ids={['scripts', 'time', 'revisions', 'late', 'label', 'results']} />
+  <CTA />
+</Base>
+
+<style>
+  .deal { background: var(--mist); padding-block: var(--section); }
+  .deal__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
+  .deal__head { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+  .deal dl { border-top: 2px solid var(--ink); }
+  .deal dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: 0.25rem 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+  .deal dt { font-weight: 700; font-size: var(--step-1); }
+  .deal dd { margin: 0; color: var(--grey); }
+  @media (max-width: 900px) { .deal__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .deal dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

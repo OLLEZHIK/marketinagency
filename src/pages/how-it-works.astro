@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoToAd from '../components/PhotoToAd.astro';
+import Split from '../components/Split.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import { FREE_AD_TIME, FREE_AD_PATH } from '../config';
@@ -51,15 +52,7 @@ const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot,
     </div>
   </section>
 
-  <section class="split" aria-labelledby="split-title">
-    <div class="container">
-      <h2 id="split-title">Who does what</h2>
-      <div class="split__grid">
-        <div class="split__you"><h3>You send</h3><ul>{you.map((x) => <li>{x}</li>)}</ul></div>
-        <div class="split__us"><h3>We do</h3><ul>{us.map((x) => <li>{x}</li>)}</ul></div>
-      </div>
-    </div>
-  </section>
+  <Split you={you} us={us} />
 
   <PhotoToAd />
 
@@ -86,16 +79,6 @@ const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot,
   .path__when { font-weight: 700; margin-bottom: 0.25rem; }
   .path__when + p { color: var(--grey); max-width: 52ch; }
 
-  .split { background: var(--pink); padding-block: var(--section); }
-  .split__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(1.75rem, 4vw, 3rem); border-radius: 16px; overflow: hidden; }
-  .split__grid > div { padding: clamp(1.5rem, 3.5vw, 2.75rem); }
-  .split__you { background: var(--white); }
-  .split__us { background: var(--ink); color: #fff; }
-  .split h3 { font-size: var(--step-2); margin-bottom: 1rem; }
-  .split__us h3 { color: var(--hook); }
-  .split ul { list-style: none; padding: 0; }
-  .split li { padding: 0.75rem 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-weight: 550; }
-
   .check { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
   .check__head { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
   .check dl { border-top: 2px solid var(--ink); }
@@ -106,7 +89,6 @@ const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot,
   @media (max-width: 720px) {
     .path li { grid-template-columns: 2.4rem minmax(0, 1fr); }
     .path li > div { grid-column: 2; }
-    .split__grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) { .check dl div { grid-template-columns: minmax(0, 1fr); } }
 </style>

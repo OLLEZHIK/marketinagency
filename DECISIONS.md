@@ -231,6 +231,12 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Page ground** is a pale lime (`--page`, #fbfcf5) instead of white, lightened after the owner found #f6fae4 too green, on every page so they match. Quiet cards, panels and hairlines got the same tint. Form fields and the menu panel stay white.
 - **`leads.email_status`** keeps the result of the owner's email for each lead, so a silent failure shows next to the lead. Email addresses in error texts are replaced before saving. Migration 0003 only adds a column.
 
+## Page for agencies
+- `/for-agencies` is its own item in the main menu, because agencies are a second type of customer next to brands. The owner confirmed that Plimvy only makes the ads for now and doesn't run them, so the page says the client, the strategy and the budget stay with the agency.
+- It promises only what the terms and the FAQ already say. No agency discount, white label or NDA is mentioned: the owner hasn't decided on them.
+- No separate form: the free test ad form works for a client's product, and orders for several clients go to email, priced by quote like Custom.
+- "Who does what" became the component `Split.astro`, shared with `/how-it-works`.
+
 ## Performance page
 - **`/performance`** explains why a brand needs many different ads. The menu says "Performance", as the owner suggested; the heading says what the page is about: "One good ad is not enough."
 - **Every number has a link to its source** right under it, and all facts live in `src/data/performance.ts`. Only Meta, TikTok and NCSolutions themselves are cited, not agency blogs that retell them.

@@ -49,6 +49,7 @@ const pages = {
   performance: ['One good ad is not enough.', 'squishi'],
   'how-it-works': ['You send a link. We send finished ads.', 'tundro'],
   'why-plimvy': ['Not a tool. Not a retainer. Finished ads.', 'kirro'],
+  'for-agencies': ['You run the ads. We make them.', 'chewdy'],
   faq: ['Questions and answers', 'chewdy'],
 };
 for (const [out, [title, slug]] of Object.entries(pages)) {
