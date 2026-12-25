@@ -1,4 +1,4 @@
-/** People on /team. Real people and real photos only. Used at build time, never in the browser. */
+/** People on /team. Real people only; the owner says the photos are AI-enhanced. Used at build time, never in the browser. */
 import { existsSync } from 'node:fs';
 
 export interface Member { name: string; role: string; photo: string; text: string[] }

@@ -256,3 +256,5 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The three links are live** since 24 December 2026, in the Plimvy Stripe account: $300, $800 and $1,300, one-off, cards and Link only, so the page matches "pay by card". No tax is added, because the company is not registered for VAT; if that changes, turn on automatic tax on the links.
 - **Our team** says only what is already promised elsewhere on the site or is in the Estonian business register. Experience, client names and numbers appear only when the owner supplies them.
 - **Eduard and Rachel** were added to `/team` on 24 December 2026. The owner says they are real people and that the photos are AI-enhanced versions, so the page says "Portraits enhanced with AI". Their years of experience are the owner's words.
+- **Vitalii's photo** on `/team` was replaced on 25 December 2026 with one the owner sent. It carries Google's AI mark. It is cropped so the unreadable sign in the background stays out.
+- **The note "Portraits enhanced with AI"** was removed from `/team` on 25 December 2026 at the owner's request.
