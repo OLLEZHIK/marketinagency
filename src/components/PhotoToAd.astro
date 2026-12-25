@@ -1,6 +1,7 @@
 ---
 import PhoneVideo from './PhoneVideo.astro';
 import { projectBySlug } from '../data/work';
+import { webpSet } from '../lib/media';
 const ad = projectBySlug('tundro');
 /* The ad from second 2.0 on: the opening car selfie makes the tumbler look brighter than the photo next to it. */
 ---
@@ -17,7 +18,7 @@ const ad = projectBySlug('tundro');
     </div>
     <div class="proof__pair">
       <figure>
-        <div class="phone"><img src="/media/tundro/product.jpg" width="720" height="1280" alt="Tundro 40 oz tumbler, light blue with an orange straw, in its open white box" loading="lazy" /></div>
+        <div class="phone"><img src="/media/tundro/product.jpg" srcset={webpSet('tundro/product', 720)} sizes="auto, (max-width: 700px) 50vw, 300px" width="720" height="1280" alt="Tundro 40 oz tumbler, light blue with an orange straw, in its open white box" loading="lazy" /></div>
         <figcaption>Spec product</figcaption>
       </figure>
       <figure>

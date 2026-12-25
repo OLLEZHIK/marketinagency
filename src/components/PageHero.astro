@@ -27,7 +27,7 @@ const ads = projects.map(projectBySlug);
       <ul class={`ph__ads ph__ads--${ads.length}`}>
         {ads.map((w) => (
           <li class="is-card">
-            <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} eager />
+            <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} light eager />
             <p><a class="card-link" href={`/work/${w.slug}`}><strong>{w.brand}</strong> Spec ad</a></p>
           </li>
         ))}

@@ -1,4 +1,5 @@
 ---
+import { webpSet } from '../../lib/media';
 import Base from '../../layouts/Base.astro';
 import PhoneVideo from '../../components/PhoneVideo.astro';
 import CTA from '../../components/CTA.astro';
@@ -49,7 +50,7 @@ const s = (n: number) => String(Math.round(n * 2) / 2);
         <ol class="case__scenes">
           {p.scenes.map((c, i) => (
             <li>
-              <img src={`/media/${p.slug}/scenes/${i + 1}.jpg`} width="360" height="640" alt="" loading="lazy" />
+              <img src={`/media/${p.slug}/scenes/${i + 1}.jpg`} srcset={webpSet(`${p.slug}/scenes/${i + 1}`, 360)} width="360" height="640" alt="" loading="lazy" />
               <div>
                 <p class="case__time">{s(c.from)}–{s(c.to)} s</p>
                 <h3>{c.title}</h3>
@@ -81,7 +82,7 @@ const s = (n: number) => String(Math.round(n * 2) / 2);
       </section>
 
       <a class="case__next is-card" href={`/work/${next.slug}`}>
-        <img src={`/media/${next.slug}/scenes/1.jpg`} width="360" height="640" alt="" loading="lazy" />
+        <img src={`/media/${next.slug}/scenes/1.jpg`} srcset={webpSet(`${next.slug}/scenes/1`, 360)} width="360" height="640" alt="" loading="lazy" />
         <span>Next project<strong>{next.brand}</strong>{next.idea}</span>
       </a>
     </div>
