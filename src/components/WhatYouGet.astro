@@ -1,4 +1,5 @@
 ---
+import { webpSet } from '../lib/media';
 const formats = [
   { f: 'format_9x16.jpg', r: '9:16', w: 720, h: 1280, where: 'Reels, TikTok' },
   { f: 'format_4x5.jpg', r: '4:5', w: 720, h: 900, where: 'Feed' },
@@ -17,7 +18,7 @@ const parts = [
     <ul class="get__formats">
       {formats.map((x) => (
         <li>
-          <img src={`/media/dewlin/${x.f}`} width={x.w} height={x.h} loading="lazy" alt={`Dewlin skincare on a bathroom shelf, framed in ${x.r}`} />
+          <img src={`/media/dewlin/${x.f}`} srcset={webpSet(`dewlin/${x.f.slice(0, -4)}`, x.w)} sizes="auto, 33vw" width={x.w} height={x.h} loading="lazy" alt={`Dewlin skincare on a bathroom shelf, framed in ${x.r}`} />
           <p><strong>{x.r}</strong> {x.where}</p>
         </li>
       ))}

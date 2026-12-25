@@ -26,7 +26,7 @@ const rules = [
       <ul>
         {team.map((m, i) => (
           <li>
-            <img src={m.photo} width="800" height="800" alt={`${m.name}, ${m.role.toLowerCase()} of ${BRAND}`} />
+            <img src={m.photo} width="800" height="800" alt={`${m.name}, ${m.role.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} of ${BRAND}`} />
             <div class="team__copy">
               <h2>{m.name}</h2>
               <p class="team__role">{m.role}</p>

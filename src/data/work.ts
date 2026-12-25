@@ -44,7 +44,7 @@ export const work: Project[] = [
     idea: 'Skin that feels tight after washing',
     task: 'Sell a barrier serum to people with dry skin who already own three serums. Most have never heard the words “skin barrier”, so the ad can’t start there.',
     hook: 'Start with the feeling',
-    whyHook: 'We open on a face, not a bottle. Anyone with dry skin knows that tight feeling after washing, so they recognise themselves before they read a word. The serum then arrives as the answer.',
+    whyHook: 'We open on a face, not a bottle. Anyone with dry skin knows that tight feeling after washing, so they recognize themselves before they read a word. The serum then arrives as the answer.',
     scenes: [
       { from: 0, to: 2.2, title: 'The problem', text: '“Tight after washing?” A question she can answer yes to.' },
       { from: 2.2, to: 4.4, title: 'The reason', text: 'Weak skin barrier, in three words. The bottle enters the frame.' },

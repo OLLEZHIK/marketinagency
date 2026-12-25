@@ -2,6 +2,7 @@
 /** Four stills from finished ads, each with the job it does. */
 import type { Shot } from '../data/services';
 import { projectBySlug } from '../data/work';
+import { webpSet } from '../lib/media';
 interface Props { title: string; shots: Shot[]; ordered?: boolean }
 const { title, shots, ordered = false } = Astro.props;
 const List = ordered ? 'ol' : 'ul';
@@ -12,7 +13,7 @@ const List = ordered ? 'ol' : 'ul';
     <List class="shots">
       {shots.map((s) => (
         <li>
-          <img src={`/media/${s.project}/scenes/${s.scene}.jpg`} width="360" height="640" loading="lazy" alt={`Shot from the ${projectBySlug(s.project).brand} spec ad`} />
+          <img src={`/media/${s.project}/scenes/${s.scene}.jpg`} srcset={webpSet(`${s.project}/scenes/${s.scene}`, 360)} width="360" height="640" loading="lazy" alt={`Shot from the ${projectBySlug(s.project).brand} spec ad`} />
           <div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>

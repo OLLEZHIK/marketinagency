@@ -258,3 +258,14 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Eduard and Rachel** were added to `/team` on 24 December 2026. The owner says they are real people and that the photos are AI-enhanced versions, so the page says "Portraits enhanced with AI". Their years of experience are the owner's words.
 - **Vitalii's photo** on `/team` was replaced on 25 December 2026 with one the owner sent. It carries Google's AI mark. It is cropped so the unreadable sign in the background stays out.
 - **The note "Portraits enhanced with AI"** was removed from `/team` on 25 December 2026 at the owner's request.
+
+## Technical audit, 25 December 2026
+- **Security headers** on every response, in `worker/http.ts`. HSTS is without `preload`: getting on that list is hard to undo and covers every future subdomain. The content policy was checked on all pages, phone and desktop, before it was enforced, so there was no report-only period. It allows Cloudflare's analytics hosts, because Cloudflare adds that script to the pages by itself, and Stripe as a form target.
+- **The privacy policy still names Cloudflare Web Analytics.** The audit found no script in the code, but Cloudflare inserts it for real browsers, so the text is true.
+- **Page weight:** the videos at the top of inner pages are now the small silent clips; the full ad loads when the sound is turned on. The ribbon loads four clips first and the rest as they come near. Pictures have WebP copies, and posters are normal lazy pictures under the video. Lighthouse, phone: home 3.5 MB to 1.3 MB, pricing 4.3 MB to 0.2 MB.
+- **The full ads were not compressed again.** They are already close to the suggested setting: a test on the heaviest one saved 18% at a visible cost, and they are the portfolio.
+- **Video parts (206)** are cut in the Worker, because static assets only come whole. The files are 2 MB at most.
+- **`/media/` is cached for a week, not a year:** the names don't change when a file is replaced.
+- **`/contact`** leads to `/team` with a temporary redirect, in case a contact page comes later. Other address fixes are permanent (301).
+- **Header near 500 px:** the fault in the audit could not be reproduced. The phone menu shows at every width up to 980 px. Menu items can no longer wrap or shrink.
+- **`twitter:site` is not set:** nobody has confirmed that @plimvy is ours, and the tag would credit whoever owns it.

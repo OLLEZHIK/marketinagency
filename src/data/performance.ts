@@ -11,7 +11,7 @@ export const sources: Source[] = [
   { id: 'matching', by: 'Meta', title: 'How Meta’s ads system matches your ad to the right person', date: 'October 2026', href: 'https://business.meta.com/news/how-metas-ads-system-matches-your-ad-to-the-right-person/' },
   { id: 'three-steps', by: 'Meta', title: 'Three steps to optimize your performance with creative diversification', date: 'November 2024', href: 'https://business.meta.com/news/three-steps-to-optimize-your-performance-with-creative-diversification/' },
   { id: 'fatigue', by: 'Analytics at Meta', title: 'Creative fatigue: managing repeated exposures', href: 'https://medium.com/@AnalyticsAtMeta/creative-fatigue-how-advertisers-can-improve-performance-by-managing-repeated-exposures-e76a0ea1084d' },
-  { id: 'tiktok', by: 'TikTok', title: 'Creative best practices for performance ads', date: 'June 2025', href: 'https://ads.tiktok.com/help/article/creative-best-practices' },
+  { id: 'tiktok', by: 'TikTok', title: 'Creative best practices for performance ads', date: 'June 2025', href: 'https://ads.tiktok.com/resources/help/article/creative-best-practices' },
   { id: 'ncs', by: 'NCSolutions', title: 'Five keys to advertising effectiveness', date: 'August 2023', href: 'https://info.ncsolutions.com/hubfs/2023%20Five%20Keys%20to%20Advertising%20Effectiveness/NCS_Five_Keys_to_Advertising_Effectiveness_E-Book_08-23.pdf' },
 ];
 export const source = (id: string): Source => {
