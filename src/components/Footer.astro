@@ -1,8 +1,7 @@
 ---
-import { BRAND, CONTACT_EMAIL, companyLine } from '../config';
+import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME } from '../config';
 import { footer } from '../data/nav';
 const year = new Date().getFullYear();
-const legal = companyLine();
 ---
 <footer class="site-footer">
   <div class="container site-footer__grid">
@@ -21,8 +20,7 @@ const legal = companyLine();
     </div>
     <div class="site-footer__legal">
       <p>© {year} {BRAND}</p>
-      {legal && <p>{legal}</p>}
-      <ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul>
+      <ul>{COMPANY_LEGAL_NAME && <li><a href="/team#company">Company details</a></li>}<li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul>
     </div>
   </div>
 </footer>
