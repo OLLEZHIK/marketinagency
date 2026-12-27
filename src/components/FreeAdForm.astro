@@ -5,9 +5,10 @@
  * with this form and the error; with JS it submits in place and shows the result.
  */
 import type { Plan } from '../data/pricing';
-import { CONTACT_EMAIL, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto } from '../config';
+import { CONTACT_EMAIL, PAYMENT_LINKS, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto } from '../config';
 interface Props { plan?: 'free' | Plan['key'] }
 const { plan = 'free' } = Astro.props;
+const pays = plan !== 'free' && Boolean(PAYMENT_LINKS[plan]);
 const text = {
   free: {
     consent: 'my free ad',
@@ -20,6 +21,7 @@ const text = {
     done: 'We’ll reply within one business day with your invoice and next steps.',
   },
 }[plan === 'free' ? 'free' : 'order'];
+const button = pays ? 'Continue to payment' : 'Send my product';
 const spend = ['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet'];
 const platforms = ['Meta', 'TikTok', 'Other'];
 ---
@@ -53,6 +55,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
     <textarea name="ad_message" rows="3" maxlength="2000" placeholder="Your offer, the main benefit, anything you can’t claim"></textarea>
   </label>
 
+  {plan === 'free' && (<>
   <fieldset class="fa__field fa__set">
     <legend>Where do you run ads?</legend>
     <div class="fa__options">
@@ -69,6 +72,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       {spend.map((s) => <option value={s}>{s}</option>)}
     </select>
   </label>
+  </>)}
 
   <div class="fa__hp" aria-hidden="true">
     <label>Leave this empty <input name="company_fax" tabindex="-1" autocomplete="off" /></label>
@@ -84,9 +88,16 @@ const platforms = ['Meta', 'TikTok', 'Other'];
     <span>You may show this ad in your portfolio. <em>Optional</em></span>
   </label>
 
+  {pays && (
+    <div class="fa__after">
+      <strong>What happens after you pay</strong>
+      <p>We contact you again by email within one business day. We confirm your order, ask for anything that’s missing and {plan === 'pilot' ? 'start on your ads' : 'agree the delivery dates'}.</p>
+    </div>
+  )}
+
   <div class="fa__actions">
-    <button class="btn btn--primary btn--lg" type="submit" data-submit>Send my product</button>
-    <a class="btn btn--line" href={mailto(text.subject)}>Or email {CONTACT_EMAIL}</a>
+    <button class="btn btn--primary btn--lg" type="submit" data-submit>{button}</button>
+    <a class="btn btn--line" href={mailto(pays ? `${text.subject}: invoice` : text.subject)}>{pays ? 'Ask for an invoice' : `Or email ${CONTACT_EMAIL}`}</a>
   </div>
 </form>
 
@@ -143,7 +154,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       btn.textContent = 'Sending…';
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; field?: string };
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; field?: string; pay?: string };
         if (!res.ok || !out.ok) {
           showError(out.error || 'Something went wrong. Please email us instead.');
           const field = out.field ? form.querySelector<Field>(`[name="${out.field}"]`) : null;
@@ -151,6 +162,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
           field?.focus();
           return;
         }
+        if (out.pay) return location.assign(out.pay);
         form.hidden = true;
         done.hidden = false;
         done.focus();
@@ -183,6 +195,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
   .fa__consent { font-size: 0.92rem; font-weight: 400; color: var(--ink); }
   .fa__consent em { font-style: normal; color: var(--grey); }
   .fa__consent a { font-weight: 700; text-decoration: none; }
+  .fa__after { padding: 1.1rem 1.25rem; border-radius: 10px; background: var(--pink); display: grid; gap: 0.3rem; }
   .fa__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
   .fa__actions .btn[disabled] { opacity: 0.7; cursor: progress; }

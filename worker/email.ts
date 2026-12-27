@@ -2,7 +2,7 @@
  * Emails about a new lead, sent with the Cloudflare `send_email` binding.
  * Runs after the lead is saved and never throws: a failed email leaves a log line and `leads.email_status`.
  */
-import { BRAND, CONTACT_EMAIL, DOMAIN, FREE_AD_TIME } from '../src/config';
+import { BRAND, CONTACT_EMAIL, DOMAIN, FREE_AD_TIME, payUrl } from '../src/config';
 
 export interface Lead {
   id: number;
@@ -84,7 +84,7 @@ async function notifyOwner(env: EmailEnv, lead: Lead) {
     from: FROM,
     to,
     replyTo: lead.email,
-    subject: oneLine(`New lead: ${lead.website} (${lead.plan}, ${lead.ad_spend})`).slice(0, 300),
+    subject: oneLine(`New lead: ${lead.website} (${[lead.plan, lead.ad_spend].filter(Boolean).join(', ')})`).slice(0, 300),
     text: rows.map(([k, v]) => `${k}: ${v || '-'}`).join('\n'),
   });
 }
@@ -92,6 +92,7 @@ async function notifyOwner(env: EmailEnv, lead: Lead) {
 /** Repeats only the links, not the free text, so the form can't be used to send someone else's message. */
 function confirmToLead(env: EmailEnv, lead: Lead) {
   const order = lead.plan !== 'free';
+  const pay = payUrl(lead.plan, lead.email, lead.id);
   return env.EMAIL.send({
     from: FROM,
     to: lead.email,
@@ -100,11 +101,18 @@ function confirmToLead(env: EmailEnv, lead: Lead) {
     text: [
       'Thank you. This is what we received:',
       `Website: ${lead.website}\nProduct: ${lead.product_url}`,
+      pay
+        ? `If you haven’t paid yet, this is your payment page:\n${pay}\nPrefer a bank transfer? Reply and we’ll send an invoice.`
+        : '',
       order
-        ? 'We’ll reply within one business day with your invoice and next steps.'
+        ? pay
+          ? 'After you pay, we’ll email you again within one business day to confirm your order and agree the next steps.'
+          : 'We’ll reply within one business day with your invoice and next steps.'
         : `Your free 10-second ad arrives within ${FREE_AD_TIME}.`,
       'Anything to add or correct? Just reply to this email.',
       BRAND,
-    ].join('\n\n'),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   });
 }
