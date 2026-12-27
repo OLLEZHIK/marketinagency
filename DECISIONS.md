@@ -272,3 +272,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 
 ## Form wording, 27 December 2026
 - **"What should the ad say?" became "Anything we should know?"** in every form, at the owner's request: the old wording was hard to understand. The hint is now an example. It says "this month" rather than a date, so it doesn't go stale. The field is still called `ad_message` in the code and the database.
+- **The company name left the footer** at the owner's request; it is now in "The company" on `/team`. The footer keeps a "Company details" link to it on every page, because EU rules want a seller's details easy to find. Terms, privacy and the payment FAQ still name Zhelitrade OÜ, as the buyer contracts with it.
