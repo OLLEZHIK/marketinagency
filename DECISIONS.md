@@ -269,3 +269,6 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **`/contact`** leads to `/team` with a temporary redirect, in case a contact page comes later. Other address fixes are permanent (301).
 - **Header near 500 px:** the fault in the audit could not be reproduced. The phone menu shows at every width up to 980 px. Menu items can no longer wrap or shrink.
 - **`twitter:site` is not set:** nobody has confirmed that @plimvy is ours, and the tag would credit whoever owns it.
+
+## Form wording, 27 December 2026
+- **"What should the ad say?" became "Anything we should know?"** in every form, at the owner's request: the old wording was hard to understand. The hint is now an example. It says "this month" rather than a date, so it doesn't go stale. The field is still called `ad_message` in the code and the database.

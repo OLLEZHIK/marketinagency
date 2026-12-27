@@ -51,7 +51,7 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 
 Copy (FAQ, plans, portfolio, hooks) is in `src/data/*.ts`.
 
-The Tally form should have: name, work email, brand website, product URL, what should the ad say (optional), ad platforms, monthly ad spend range, consent checkbox (see the comment at the top of `src/pages/free-ad.astro`).
+The Tally form should have: name, work email, brand website, product URL, anything we should know (optional), ad platforms, monthly ad spend range, consent checkbox (see the comment at the top of `src/pages/free-ad.astro`).
 
 ## Headers and caching
 

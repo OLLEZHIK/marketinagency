@@ -9,7 +9,7 @@ import { plans } from '../data/pricing';
 
 /* Times and rules repeat sections 2 and 3 of /terms. */
 const steps = [
-  { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and what the ad should say. No call.' },
+  { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and anything we should know. No call.' },
   { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds of your real product. No payment, no card, and you keep it either way.' },
   { t: 'You pick a plan', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads, paid once. We ask for your photos, offer and anything you can’t claim.` },
   { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'Scripts, three hooks per ad, shots, voice, music, captions and edit. For bigger packs we agree the dates with you.' },
