@@ -78,7 +78,7 @@ async function notifyOwner(env: EmailEnv, lead: Lead) {
     ['May show in portfolio', lead.portfolio_ok ? 'yes' : 'no'],
     ['Source', lead.source],
     ['Country', lead.country],
-    ['What the ad should say', lead.ad_message],
+    ['Anything we should know', lead.ad_message],
   ];
   return env.EMAIL.send({
     from: FROM,
