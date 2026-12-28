@@ -22,25 +22,25 @@ const perAd = (k: keyof typeof PRICES) => formatPrice(Math.round(PRICES[k] / ADS
 
 export const plans: Plan[] = [
   {
-    key: 'pilot', name: 'Pilot', price: formatPrice(PRICES.pilot), period: 'one-off',
+    key: 'pilot', name: 'Pilot', price: formatPrice(PRICES.pilot), period: 'one-time',
     ads: `${ADS_PER_PLAN.pilot} ads`, perAd: perAd('pilot'), hooks: '3 per ad', formats: '9:16, 4:5, 1:1',
-    delivery: '5 business days', for: 'See how we work on a real order.',
-    points: ['3 hooks in every ad', 'All 3 formats, ready to upload', 'Delivered in 5 business days', 'One round of revisions per ad'],
+    delivery: '5 business days', for: 'Try us on a small order.',
+    points: ['3 hooks in every ad', '3 sizes: 9:16, 4:5 and 1:1', 'Delivered in 5 business days', 'One round of revisions per ad'],
     extras: null, featured: false,
   },
   {
-    key: 'starter', name: 'Starter', price: formatPrice(PRICES.starter), period: 'one-off',
+    key: 'starter', name: 'Starter', price: formatPrice(PRICES.starter), period: 'one-time',
     ads: `${ADS_PER_PLAN.starter} ads`, perAd: perAd('starter'), hooks: '3 per ad', formats: '9:16, 4:5, 1:1',
-    delivery: 'Dates agreed with you', for: 'Enough ideas for a real test.',
+    delivery: 'Dates agreed with you', for: 'About a month of new ads.',
     points: ['Everything in Pilot', 'Delivery dates agreed with you', 'No subscription, nothing renews'],
     extras: null, featured: true,
   },
   {
-    key: 'growth', name: 'Growth', price: formatPrice(PRICES.growth), period: 'one-off',
+    key: 'growth', name: 'Growth', price: formatPrice(PRICES.growth), period: 'one-time',
     ads: `${ADS_PER_PLAN.growth} ads`, perAd: perAd('growth'), hooks: '3 per ad', formats: '9:16, 4:5, 1:1',
     delivery: 'Dates agreed with you',
-    for: 'For brands that test a lot.',
-    points: ['Everything in Starter', 'New hooks for your 3 weakest ads, free', 'The lowest price per ad'],
-    extras: 'New hooks for your 3 weakest ads, free', featured: false,
+    for: 'For brands that launch new ads every week.',
+    points: ['Everything in Starter', 'Free new hooks for the 3 ads that do worst', 'The lowest price per ad'],
+    extras: 'Free new hooks for the 3 ads that do worst', featured: false,
   },
 ];

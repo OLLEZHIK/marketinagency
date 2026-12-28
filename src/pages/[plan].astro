@@ -16,7 +16,7 @@ const paid = Boolean(PAYMENT_LINKS[p.key]);
 const next = [
   ...(paid
     ? [
-        { t: 'You send the product.', d: 'This form. It takes about a minute.' },
+        { t: 'You send the product.', d: 'This form. It takes two minutes.' },
         { t: 'You pay by card.', d: `${p.price} on a secure Stripe page. Nothing renews.` },
         { t: 'We contact you again.', d: 'By email, within one business day of your payment.' },
       ]

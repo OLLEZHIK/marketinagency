@@ -21,7 +21,7 @@ const text = {
     done: 'We’ll reply within one business day with your invoice and next steps.',
   },
 }[plan === 'free' ? 'free' : 'order'];
-const button = pays ? 'Continue to payment' : 'Send my product';
+const button = pays ? 'Continue to payment' : (plan === 'free' ? 'Get my free ad' : 'Send my order');
 const spend = ['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet'];
 const platforms = ['Meta', 'TikTok', 'Other'];
 ---
@@ -46,7 +46,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       <input name="website" type="text" inputmode="url" placeholder="yourbrand.com" required maxlength="300" />
     </label>
     <label class="fa__field">
-      <span>Product URL</span>
+      <span>Link to the product</span>
       <input name="product_url" type="text" inputmode="url" placeholder="yourbrand.com/products/…" required maxlength="500" />
     </label>
   </div>
@@ -85,7 +85,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
 
   <label class="fa__check fa__consent">
     <input type="checkbox" name="portfolio_ok" value="1" />
-    <span>You may show this ad in your portfolio. <em>Optional</em></span>
+    <span>You may show {plan === 'free' ? 'this ad' : 'these ads'} in your portfolio. <em>Optional</em></span>
   </label>
 
   {pays && (
@@ -144,7 +144,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
         const parts = [];
         if (fill.length) parts.push(`Fill in: ${labels(fill)}.`);
         if (wrong.length) parts.push(`Please check: ${labels(wrong)}.`);
-        if (empty.some(isBox)) parts.push('Tick the consent box.');
+        if (empty.some(isBox)) parts.push('Check the box that lets us email you.');
         showError(parts.join(' '));
         bad[0].focus();
         return;

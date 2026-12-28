@@ -25,9 +25,9 @@ export const adTypes: AdType[] = [
     good: [
       'Your product fixes something people already complain about.',
       'Buyers have tried other products and been let down.',
-      'The reason your product works needs a sentence or two.',
+      'It takes a sentence or two to explain why your product works.',
     ],
-    other: { text: 'Nobody is annoyed by the thing you replace. Then show what the product does instead.', slug: 'product-demo-ads' },
+    other: { text: 'If nobody is annoyed by the thing you replace, show what your product does.', slug: 'product-demo-ads' },
     shotsTitle: 'How the Chewdy ad does it',
     shots: [
       { project: 'chewdy', scene: 1, title: 'The problem', text: '“Toy #14 this month?” One look at the room and an owner knows this is about them.' },
@@ -45,15 +45,15 @@ export const adTypes: AdType[] = [
     projects: ['kirro', 'tundro'],
     good: [
       'The product does something you can see in two seconds.',
-      'Every competitor uses the same words, so words no longer help.',
-      'The price needs a good reason behind it.',
+      'Every competitor makes the same claim, so you have to show it.',
+      'The price is high, and buyers need to see why.',
     ],
-    other: { text: 'The result takes weeks to show. Then start from what your buyer feels today.', slug: 'problem-solution-ads' },
+    other: { text: 'If the result takes weeks to show, start from what your buyer feels today.', slug: 'problem-solution-ads' },
     shotsTitle: 'How the Kirro ad does it',
     shots: [
       { project: 'kirro', scene: 1, title: 'The test', text: '“No pressure. Just weight.” The tomato falls open before you see a logo.' },
       { project: 'kirro', scene: 2, title: 'Once more', text: 'Paper-thin onion. One cut could be luck, two are not.' },
-      { project: 'kirro', scene: 3, title: 'The object', text: 'Light along the steel, no caption. Time to want the thing.' },
+      { project: 'kirro', scene: 3, title: 'The object', text: 'Light along the steel, no caption. A moment to just look at it.' },
       { project: 'kirro', scene: 5, title: 'The close', text: 'The knife, the name and one button.' },
     ],
     faq: ['my-product', 'cheap-ai', 'one-ad', 'revisions'],
@@ -67,9 +67,9 @@ export const adTypes: AdType[] = [
     good: [
       'The product looks, moves or feels unlike the rest of the shelf.',
       'You are launching something new and need people to notice it.',
-      'People buy it because they want it, not because something broke.',
+      'People buy it because they love how it looks or feels, not to fix a problem.',
     ],
-    other: { text: 'The product looks ordinary but works better. Then show that.', slug: 'product-demo-ads' },
+    other: { text: 'If the product looks ordinary but works better, show it working.', slug: 'product-demo-ads' },
     shotsTitle: 'How the Squishi ad does it',
     shots: [
       { project: 'squishi', scene: 1, title: 'The promise', text: '“Wait for the bounce…” It takes two seconds to keep, so people stay.' },

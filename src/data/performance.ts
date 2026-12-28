@@ -22,7 +22,7 @@ export const source = (id: string): Source => {
 
 /** What changed at Meta, oldest first. */
 export const changes = [
-  { when: 'December 2024', t: 'Meta introduces Andromeda', d: 'The system that decides which ads get a chance with each person. It narrows tens of millions of ads to a few thousand, and only those go on to be ranked.', source: 'andromeda-2024' },
+  { when: 'December 2024', t: 'Meta introduces Andromeda, its new ad picker', d: 'The system that decides which ads get a chance with each person. It narrows tens of millions of ads to a few thousand, and only those go on to be ranked.', source: 'andromeda-2024' },
   { when: 'December 2025', t: 'Lookalike ads count as one', d: 'Meta explains that it groups ads that look or feel alike and treats them as variations of the same creative. Its advice is to make ads that differ in look, feel, storyline and message.', source: 'diversification' },
   { when: 'October 2026', t: 'More ads to compete with', d: 'Meta says AI tools have helped advertisers make hundreds of millions of new ads, and rebuilds Andromeda to handle them.', source: 'andromeda-2026' },
   { when: 'October 2026', t: 'Meta asks for more variety', d: 'Its advice to advertisers: “supply more creative variety so the system has more to test and learn from.”', source: 'matching' },
@@ -41,5 +41,5 @@ export const salesShare = [
 export const advice = [
   { who: 'Meta', n: '20+', d: 'different ads running in one Advantage+ shopping campaign (now called Advantage+ sales).', source: 'three-steps' },
   { who: 'Meta', n: 'Weekly', d: 'is how often the advertisers who do this best launch new ads.', source: 'three-steps' },
-  { who: 'TikTok', n: '3–5', d: 'different creatives in each ad group, with new ones added when results keep falling.', source: 'tiktok' },
+  { who: 'TikTok', n: '3–5', d: 'different ads in each ad group, with new ones added when results keep falling.', source: 'tiktok' },
 ];

@@ -23,12 +23,12 @@ export const faqGroups: FaqGroup[] = [
         'You don’t have to take our word for it. The free test ad shows you the quality on your own product.',
       ] },
       { id: 'my-product', q: 'Will the ad show my exact product?', a: [
-        'Yes. We build the shots from your product photos and compare every shot with them: the shape, the color, the label. If the product drifts, we redo the shot.',
+        'Yes. We build the shots from your product photos and compare every shot with them: the shape, the color, the label. If the product looks wrong, we redo the shot.',
         'Clear photos help. The front, the back and a close-up of the label are a good start.',
       ] },
       { id: 'one-ad', q: 'What exactly do I get for one ad?', a: [
         'One idea with three different openings, in 9:16, 4:5 and 1:1, with captions, voice and music.',
-        'You also get the hook, the body and the call to action as separate files, so you or your media buyer can recombine them later.',
+        'You also get the opening, the middle and the ending as separate files, so you or your media buyer can swap them later.',
       ] },
       { id: 'three-hooks', q: 'Why three hooks in every ad?', a: [
         'A hook is the first two seconds, the part that decides if anyone watches the rest. Nobody can tell in advance which one will work for your buyers.',
@@ -36,7 +36,10 @@ export const faqGroups: FaqGroup[] = [
       ] },
       { id: 'how-many', q: 'How many ads do I need?', a: [
         'More than one, and with different ideas. People tire of an ad they keep seeing, and Meta treats ads that look alike as one.',
-        'Three different ideas are a fair first test. After that, add new ones every month. The Performance page has the studies and the platforms’ own advice.',
+        'Three different ideas are a fair first test. After that, add new ones every month. The “How many ads” page has the studies and the platforms’ own advice.',
+      ] },
+      { id: 'products', q: 'Can the ads be for different products?', a: [
+        'Yes. Every ad in a pack can be for a different product. Send all the links in the form or by email.',
       ] },
       { id: 'length', q: 'How long are the ads?', a: [`From ${AD_LENGTH}, depending on the type of ad. The free test ad is 10 seconds.`] },
       { id: 'platforms', q: 'Which platforms are they for?', a: [
@@ -52,7 +55,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'process', title: 'Working together',
     items: [
       { id: 'need', q: 'What do you need from me?', a: [
-        'A link to the product, your photos, your current offer, and anything you can’t claim. Ads you like are welcome but not required.',
+        'A link to the product, your photos, your current offer, and any claims you can’t make. Ads you like are welcome but not required.',
       ] },
       { id: 'scripts', q: 'Do you write the scripts?', a: [
         'Yes. Scripts and hooks are part of every ad. If you or your agency already have a strategy, we follow it.',
@@ -70,7 +73,7 @@ export const faqGroups: FaqGroup[] = [
       ] },
       { id: 'call', q: 'Do we need a call?', a: ['No. You can send a product link today and do the rest by email.'] },
       { id: 'agency', q: 'Can you work with my agency or media buyer?', a: [
-        'Yes. They can send the brief and get the files directly. We make the creative and leave the media plan to them.',
+        'Yes. They can send the brief and get the files directly. We make the ads and leave the media plan to them.',
       ] },
       { id: 'run-ads', q: 'Do you run the ads too?', a: ['No. We make the ads. You or your media buyer publish them and manage the budget.'] },
     ],
@@ -83,9 +86,12 @@ export const faqGroups: FaqGroup[] = [
         'We make a limited number each week. If this week is full, we reply within one business day with your date.',
         'We follow up once by email. After that it’s your call.',
       ] },
-      { id: 'which-plan', q: 'Which plan should I start with?', a: [
+      { id: 'which-plan', q: 'Which pack should I start with?', a: [
         `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads}, paid once, ${plan('pilot').price}.`,
-        `Starter is enough ideas for a real test: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for your 3 weakest ads.`,
+        `Starter is enough ideas for a real test: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for the 3 ads that do worst.`,
+      ] },
+      { id: 'worst', q: 'How do the free new hooks in Growth work?', a: [
+        'Run the ads, then tell us which three did worst. We make new openings for them at no charge.',
       ] },
       { id: 'credits', q: 'Are there credits or hidden fees?', a: [
         'No. You pay a fixed price for a fixed number of ads. Scripts, hooks, formats, voice, music and one round of revisions are included.',
@@ -118,7 +124,7 @@ export const faqGroups: FaqGroup[] = [
         'You approve them before the ad runs, because you know what you can prove. Tell us what you can’t say and we keep it out of the script.',
       ] },
       { id: 'results', q: 'Do you guarantee results?', a: [
-        'No. Sales also depend on your offer, your site and your budget, and we don’t control those. We promise good creative, on time.',
+        'No. Sales also depend on your offer, your site and your budget, and we don’t control those. We promise well-made ads, on time.',
       ] },
     ],
   },

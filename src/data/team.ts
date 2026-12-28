@@ -7,7 +7,7 @@ const members: Member[] = [
   {
     name: 'Vitalii', role: 'Founder', photo: '/team/vitalii.jpg',
     text: [
-      'Vitalii founded Plimvy, directs every ad and has the last word on it. If the product looks wrong in a single frame, the ad doesn’t ship.',
+      'Vitalii founded Plimvy, directs every ad and has the last word on it. If the product looks wrong in a single frame, the ad doesn’t go out.',
       'Your emails go to Vitalii too. You talk to the founder, not to an account manager.',
     ],
   },

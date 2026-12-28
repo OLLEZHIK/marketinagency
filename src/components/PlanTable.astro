@@ -9,20 +9,20 @@ const rows: { k: string; v: string[] }[] = [
   { k: 'Hooks', v: by((p) => p.hooks) },
   { k: 'Formats', v: by((p) => p.formats) },
   { k: 'Scripts, voice, music and captions', v: by(() => 'yes') },
-  { k: 'Hook, body and call to action as separate files', v: by(() => 'yes') },
+  { k: 'Opening, middle and ending as separate files', v: by(() => 'yes') },
   { k: 'Revisions', v: by(() => 'One round per ad') },
   { k: 'Usage rights', v: by(() => 'Worldwide, no end date') },
   { k: 'Delivery', v: by((p) => p.delivery) },
-  { k: '2 extra ads if a batch is late', v: by(() => 'yes') },
-  { k: 'New hooks for your 3 weakest ads', v: by((p) => (p.extras ? 'yes' : 'no')) },
+  { k: '2 extra ads if we’re late', v: by(() => 'yes') },
+  { k: 'Free new hooks for the 3 ads that do worst', v: by((p) => (p.extras ? 'yes' : 'no')) },
   { k: 'Commitment', v: by(() => 'None, one payment') },
 ];
 ---
 <section class="section pt" aria-labelledby="pt-title">
   <div class="container">
     <div class="pt__head">
-      <h2 id="pt-title">What changes between plans</h2>
-      <p>Every ad is made the same way. A bigger plan gives you more of them, for less each.</p>
+      <h2 id="pt-title">Compare the packs</h2>
+      <p>Every ad is made the same way. A bigger pack gives you more ads for less each.</p>
     </div>
     <div class="pt__wrap">
       <table>

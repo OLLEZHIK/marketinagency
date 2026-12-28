@@ -96,7 +96,7 @@ export const work: Project[] = [
       { from: 0, to: 2, title: 'The result', text: '“Day 2, 7:02 AM. Still ice.” Shot like a selfie, not like an ad.' },
       { from: 2, to: 4, title: 'Back to day one', text: 'Ice goes in at 7:00. The clock starts.' },
       { from: 4, to: 5.5, title: 'At the desk', text: 'A handle and one hand: easy to carry.' },
-      { from: 5.5, to: 7, title: 'At the gym', text: '“No sweat” means the cup as well.' },
+      { from: 5.5, to: 7, title: 'At the gym', text: 'The outside stays dry, so “No sweat” is true of the cup too.' },
       { from: 7, to: 8.5, title: 'In the car', text: 'It fits the cup holder. Buyers of big tumblers always ask.' },
       { from: 8.5, to: 10.5, title: 'Day two again', text: 'The lid comes off and the promise is kept.' },
       { from: 10.5, to: 13.5, title: 'The close', text: 'Three colors and one button.' },

@@ -21,7 +21,7 @@ const icon: Record<Mark, { d: string; t: string }> = {
 ---
 <section class="section compare" aria-labelledby="compare-title" data-compare data-vs="1">
   <div class="container">
-    <h2 id="compare-title">Side by side</h2>
+    <h2 id="compare-title">Plimvy and the alternatives</h2>
     <div class="cmp__pick" role="group" aria-label="Compare Plimvy with" hidden>
       {cols.slice(1).map((c, i) => <button type="button" data-vs-pick={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
     </div>
