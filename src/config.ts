@@ -33,14 +33,21 @@ export const ADS_PER_PLAN = {
   growth: 20,
 } as const;
 
+/** Share of the price paid before we start, in percent. The rest is due when the buyer has seen the finished ads. */
+export const DEPOSIT_PERCENT = 30;
+
+/** Bigger packs come in equal halves: each one is shown, approved and paid for on its own. */
+export const PARTS: Record<keyof typeof PRICES, 1 | 2> = { pilot: 1, starter: 2, growth: 2 };
+
 /**
- * Stripe Payment Links, one per pack, e.g. 'https://buy.stripe.com/abc123'.
- * Set: after the order form the buyer goes straight to payment. Empty: we reply with an invoice.
+ * Pay on the site right after the order form. Empty on purpose: we first confirm the product,
+ * the ideas and the date by email, and that email carries the payment link.
+ * To take the first payment right on the site, put the Stripe link for that amount here.
  */
 export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = {
-  pilot: 'https://buy.stripe.com/14A7sMeibcpP5qZ8z20x200',
-  starter: 'https://buy.stripe.com/eVq9AU4HBexXf1z5mQ0x201',
-  growth: 'https://buy.stripe.com/28E8wQa1V61rbPn4iM0x202',
+  pilot: '',
+  starter: '',
+  growth: '',
 };
 
 /** When the free test ad arrives. Used in every place that promises it. */

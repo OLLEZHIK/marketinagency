@@ -280,3 +280,12 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **"Play full ad" is a text button under the video**, so nothing covers the captions. While the ad plays it says "Stop the ad". The thin edge around these three videos is gone; on the pale page it stays, or light frames would melt into the background.
 - **JetBrains Mono** for timecodes, formats, step numbers and the "Recommended" badge, through `--font-label`. Prices and large figures stay in Clash Display.
 - **Timecodes** read 0:00–0:02 and are rounded to whole seconds. The exact times stay in `src/data/work.ts`.
+
+## Plain texts and payment, 28 December 2026
+- **One word per thing.** What a client buys is a "pack", not a "plan", which sounds like a subscription. "Spec ad" is now "sample ad", "one-off" is "one-time", and "hook" is explained once, on the home page. The arrow on the work cards stays; only the words next to it changed, because "View case" reads as a client story.
+- **`/performance` is called "How many ads" in the menu.** The page is research on how many ads a brand needs, and "Performance" promised our own results. The address stays.
+- **No payment on the site.** The order form is a request. We reply by email with the ideas and the delivery date, and the payment link comes with them. This replaces the card payment right after the form.
+- **30% to start, the rest after the client has seen the finished ads**, chosen by the owner. Packs of 10 and 20 come and are paid for in two halves. The first payment is refundable until the client approves the scripts.
+- **Finished ads are shown with a watermark.** Clean files and rights pass to the client after full payment, for each half separately.
+- **The old Stripe links** ($300, $800 and $1,300) are no longer used by the site. New ones for the new amounts are sent by email.
+- **The new `/terms` text** (sections 2 to 5) has not been read by a lawyer.

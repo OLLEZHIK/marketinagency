@@ -3,7 +3,9 @@
 import { plans } from '../data/pricing';
 const by = (f: (p: (typeof plans)[number]) => string) => plans.map(f);
 const rows: { k: string; v: string[] }[] = [
-  { k: 'Price', v: by((p) => `${p.price} once`) },
+  { k: 'Price', v: by((p) => p.price) },
+  { k: 'You pay to start', v: by((p) => p.start) },
+  { k: 'You pay after seeing the ads', v: by((p) => p.rest) },
   { k: 'Finished ads', v: by((p) => p.ads) },
   { k: 'Price per ad', v: by((p) => p.perAd) },
   { k: 'Hooks', v: by((p) => p.hooks) },
@@ -15,7 +17,8 @@ const rows: { k: string; v: string[] }[] = [
   { k: 'Delivery', v: by((p) => p.delivery) },
   { k: '2 extra ads if we’re late', v: by(() => 'yes') },
   { k: 'Free new hooks for the 3 ads that do worst', v: by((p) => (p.extras ? 'yes' : 'no')) },
-  { k: 'Commitment', v: by(() => 'None, one payment') },
+  { k: 'First payment refundable', v: by(() => 'Until you approve the scripts') },
+  { k: 'Subscription', v: by(() => 'None') },
 ];
 ---
 <section class="section pt" aria-labelledby="pt-title">

@@ -3,7 +3,8 @@
 import Base from '../layouts/Base.astro';
 import RequestPage from '../components/RequestPage.astro';
 import FreeAdForm from '../components/FreeAdForm.astro';
-import { ADS_PER_PLAN, PAYMENT_LINKS } from '../config';
+import FAQ from '../components/FAQ.astro';
+import { ADS_PER_PLAN, DEPOSIT_PERCENT, PARTS, PAYMENT_LINKS } from '../config';
 import { plans, type Plan } from '../data/pricing';
 
 export const getStaticPaths = () => plans.map((p) => ({ params: { plan: p.key }, props: { p } }));
@@ -17,23 +18,28 @@ const next = [
   ...(paid
     ? [
         { t: 'You send the product.', d: 'This form. It takes two minutes.' },
-        { t: 'You pay by card.', d: `${p.price} on a secure Stripe page. Nothing renews.` },
+        { t: 'You pay by card.', d: `${p.start} on a secure Stripe page. Nothing renews.` },
         { t: 'We contact you again.', d: 'By email, within one business day of your payment.' },
       ]
-    : [{ t: 'We reply within one business day.', d: 'With your invoice and next steps.' }]),
-  p.key === 'pilot'
-    ? { t: `Your ${ads} ads arrive in ${p.delivery}.`, d: 'Counted from payment and your product materials.' }
-    : { t: 'We agree the dates.', d: 'Late because of us? You get 2 extra ads.' },
-  { t: 'You ask for changes.', d: 'One round of revisions per ad is included.' },
+    : [
+        { t: 'We check your product.', d: 'Within one business day we email you the first ideas and the delivery date. If we can’t make your product look right, we say so.' },
+        { t: `You pay ${p.start} to start.`, d: `That’s ${DEPOSIT_PERCENT}%, by card or bank transfer. Cancel before you approve the scripts and you get it all back.` },
+        { t: 'You approve the scripts.', d: 'Nothing is made until you say yes.' },
+      ]),
+  PARTS[p.key] === 1
+    ? { t: `You watch the finished ads in ${p.delivery}.`, d: 'They have a watermark. Ask for changes, one round per ad is included. The days count from your first payment and photos.' }
+    : { t: `You watch the finished ads in two halves, ${ads / 2} and ${ads / 2}.`, d: 'They have a watermark. Ask for changes, one round per ad is included. Late because of us? You get 2 extra ads.' },
+  { t: `You pay the rest, ${p.rest}.`, d: 'You get the clean files in all formats, and the ads are yours to use.' },
 ];
-const title = p.key === 'pilot' ? 'Start your pilot' : `Buy ${p.ads}`;
-const when = p.key === 'pilot' ? `, delivered in ${p.delivery}` : `, ${p.perAd} each`;
+const title = p.key === 'pilot' ? 'Start your pilot' : `Order ${p.ads}`;
+const when = p.key === 'pilot' ? `, ready in ${p.delivery}` : `, ${p.perAd} each`;
 ---
 <Base
   title={`${title} — Plimvy`}
-  description={`${p.ads} of your real product, made with AI, for ${p.price}${when}. One payment, no subscription. Three hooks and three formats in every ad.`}
+  description={`${p.ads} of your real product, made with AI, for ${p.price}${when}. No subscription. Three hooks and three formats in every ad.`}
 >
-  <RequestPage heading={title} lead={`${p.ads} for ${p.price}${when}. One payment, no subscription.${paid ? ' Tell us about your product first, then pay by card.' : ' Send the product first. We reply with an invoice.'}`} next={next}>
+  <RequestPage heading={title} lead={`${p.ads} for ${p.price}${when}. No subscription.${paid ? ' Tell us about your product first, then pay by card.' : ` Pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`}`} next={next}>
     <FreeAdForm plan={p.key} />
   </RequestPage>
+  <FAQ ids={['refund', 'not-happy', 'products', 'my-product', 'scripts', 'revisions']} />
 </Base>

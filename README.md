@@ -42,7 +42,8 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 | `FREE_AD_TIME` | When the free ad arrives ("2 business days"). Used everywhere it is promised. |
 | `AD_LENGTH` | Length of a paid ad ("10 to 30 seconds"). Used in the FAQ and the terms. |
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
-| `PAYMENT_LINKS` | Stripe Payment Links (one-off price) for the three packs. Set = the order form leads to card payment. Empty = we send an invoice. The Stripe payment shows `lead-<id>`, the `id` in the `leads` table. |
+| `DEPOSIT_PERCENT`, `PARTS` | The first payment, in percent of the price, and in how many parts the rest is paid. Every amount on the site, in the FAQ and in the terms is computed from these. |
+| `PAYMENT_LINKS` | Empty on purpose: the order is saved, we reply by email, and the email carries the payment link. A Stripe link for the first payment put here makes the order form lead straight to it. |
 | `BOOKING_URL` | Cal.com link for the 15-min call. Empty = all "Book a call" links are hidden. |
 | `CONTACT_EMAIL` | Used in the footer, FAQ, mailto fallback, legal pages. |
 | `COMPANY_LEGAL_NAME`, `COMPANY_REG_CODE`, `COMPANY_ADDRESS` | The company section on `/team` (linked from the footer), terms, privacy, FAQ about payment. Empty values are left out. |

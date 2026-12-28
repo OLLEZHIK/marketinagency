@@ -5,7 +5,7 @@
  * with this form and the error; with JS it submits in place and shows the result.
  */
 import type { Plan } from '../data/pricing';
-import { CONTACT_EMAIL, PAYMENT_LINKS, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto } from '../config';
+import { CONTACT_EMAIL, PAYMENT_LINKS, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto, DEPOSIT_PERCENT } from '../config';
 interface Props { plan?: 'free' | Plan['key'] }
 const { plan = 'free' } = Astro.props;
 const pays = plan !== 'free' && Boolean(PAYMENT_LINKS[plan]);
@@ -18,7 +18,7 @@ const text = {
   order: {
     consent: 'my order',
     subject: `Plimvy ${plan}`,
-    done: 'We’ll reply within one business day with your invoice and next steps.',
+    done: `Within one business day we’ll email you the first ideas and the delivery date. If you like them, you pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`,
   },
 }[plan === 'free' ? 'free' : 'order'];
 const button = pays ? 'Continue to payment' : (plan === 'free' ? 'Get my free ad' : 'Send my order');
@@ -92,6 +92,13 @@ const platforms = ['Meta', 'TikTok', 'Other'];
     <div class="fa__after">
       <strong>What happens after you pay</strong>
       <p>We contact you again by email within one business day. We confirm your order, ask for anything that’s missing and {plan === 'pilot' ? 'start on your ads' : 'agree the delivery dates'}.</p>
+    </div>
+  )}
+
+  {plan !== 'free' && !pays && (
+    <div class="fa__after">
+      <strong>You don’t pay now</strong>
+      <p>We email you the first ideas and the delivery date within one business day. The link for the first payment, {DEPOSIT_PERCENT}%, comes with them.</p>
     </div>
   )}
 

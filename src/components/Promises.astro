@@ -1,14 +1,14 @@
 ---
-import { FREE_AD_TIME } from '../config';
+import { DEPOSIT_PERCENT, FREE_AD_TIME } from '../config';
 /*
  * Proof block. Plimvy has no client logos or reviews yet, so this shows
  * terms we commit to and can be held to, not invented results.
  */
 const facts = [
   { n: FREE_AD_TIME.split(' ')[0], d: 'business days from your product link to a free test ad.' },
+  { n: `${DEPOSIT_PERCENT}%`, d: 'to start. The rest when you’ve seen the finished ads.' },
   { n: '1', d: 'round of changes for every ad, included.' },
   { n: '+2', d: 'free ads if we deliver late.' },
-  { n: '0', d: 'subscriptions or credits.' },
 ];
 ---
 <section class="facts on-dark" aria-labelledby="facts-title">
