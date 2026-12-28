@@ -44,7 +44,7 @@ await shot('og.png', 'Video ads built from your real product.', 'AI video ads fo
 mkdirSync(path.join(root, 'public/og'), { recursive: true });
 for (const p of work) await shot(`og/${p.slug}.png`, `${p.idea}.`, `${p.brand}, a sample ad by Plimvy`, img(`${p.slug}/${p.file}.jpg`));
 const pages = {
-  pricing: ['Fixed prices. No subscription.', 'dewlin'],
+  pricing: ['Fixed prices.<br>No subscription.', 'dewlin'],
   services: ['One product. The right kind of ad.', 'squishi'],
   performance: ['One good ad is not enough.', 'squishi'],
   'how-it-works': ['You send a link. We send finished ads.', 'tundro'],
