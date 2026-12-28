@@ -273,3 +273,10 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 ## Form wording, 27 December 2026
 - **"What should the ad say?" became "Anything we should know?"** in every form, at the owner's request: the old wording was hard to understand. The hint is now an example. It says "this month" rather than a date, so it doesn't go stale. The field is still called `ad_message` in the code and the database.
 - **The company name left the footer** at the owner's request; it is now in "The company" on `/team`. The footer keeps a "Company details" link to it on every page, because EU rules want a seller's details easy to find. Terms, privacy and the payment FAQ still name Zhelitrade OÜ, as the buyer contracts with it.
+
+## Polish of the home page, 28 December 2026
+- **Recent work:** each card says "View case" with an arrow. The owner asked for the arrow, so arrows are allowed on these labels and on "Play full ad", and nowhere else. Under a mouse the picture grows by 2% and the arrow moves. The click areas are as before: the card opens the case, the speaker only changes the sound.
+- **Hook block on phones** (up to 640 px): three buttons in a row, one video at full width, its text and "Play full ad" below. Tablets show all three videos side by side, because the old two-column layout had the same gap there.
+- **"Play full ad" is a text button under the video**, so nothing covers the captions. While the ad plays it says "Stop the ad". The thin edge around these three videos is gone; on the pale page it stays, or light frames would melt into the background.
+- **JetBrains Mono** for timecodes, formats, step numbers and the "Recommended" badge, through `--font-label`. Prices and large figures stay in Clash Display.
+- **Timecodes** read 0:00–0:02 and are rounded to whole seconds. The exact times stay in `src/data/work.ts`.

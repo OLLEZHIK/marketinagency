@@ -12,8 +12,7 @@ import { hooks, hookProduct } from '../data/hooks';
     <div class="hooks__pick" role="group" aria-label={`${hookProduct.brand} ad: choose an opening`}>
       {hooks.map((h, i) => (
         <button type="button" data-pick aria-pressed={i === 0 ? 'true' : 'false'}>
-          <strong>{h.type}</strong>
-          <span>{h.text}</span>
+          {h.type}
         </button>
       ))}
     </div>
@@ -21,19 +20,21 @@ import { hooks, hookProduct } from '../data/hooks';
     <ul class="hooks__list">
       {hooks.map((h, i) => (
         <li class:list={['hooks__item', { 'is-picked': i === 0 }]} data-hook>
-          <PhoneVideo id={hookProduct.slug} file={h.file} teaser={`${h.file}_hook`} label={`${hookProduct.brand} ad, ${h.type}. ${h.text}`}>
-            <button class="hooks__full" type="button" data-watch aria-label={`Play full ad: ${h.type}`}>Play full ad</button>
-          </PhoneVideo>
+          <PhoneVideo id={hookProduct.slug} file={h.file} teaser={`${h.file}_hook`} label={`${hookProduct.brand} ad, ${h.type}. ${h.text}`} />
           <h3>{h.type}</h3>
           <p>{h.text}</p>
+          <button class="hooks__full" type="button" data-watch>
+            <span class="hooks__idle">Play full ad</span><span class="hooks__playing">Stop the ad</span><span class="sr-only">: {h.type}</span>
+            <svg class="hooks__idle" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
         </li>
       ))}
     </ul>
 
     <div class="hooks__time">
       <div class="hooks__bar" aria-hidden="true"><i></i><i></i></div>
-      <p><strong>0–2 s</strong> Different in each version</p>
-      <p><strong>2–14 s</strong> The same in all three</p>
+      <p><strong>0:00–0:02</strong> Different in each version</p>
+      <p><strong>0:02–0:14</strong> The same in all three</p>
     </div>
   </div>
 </section>
@@ -75,9 +76,10 @@ import { hooks, hookProduct } from '../data/hooks';
     };
 
     videos.forEach((v, i) => {
-      v.addEventListener('click', () => (current === i ? stop() : start(i)));
+      const toggle = () => (current === i ? stop() : start(i));
+      v.addEventListener('click', toggle);
       v.addEventListener('ended', stop);
-      watch[i].addEventListener('click', () => start(i));
+      watch[i].addEventListener('click', toggle);
     });
     picks.forEach((p, i) => p.addEventListener('click', () => {
       stop();
@@ -102,17 +104,19 @@ import { hooks, hookProduct } from '../data/hooks';
   .hooks__pick { display: none; }
 
   .hooks__list { grid-area: list; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.5rem); }
-  .hooks__item { transition: opacity 200ms var(--ease); }
+  .hooks__item { display: flex; flex-direction: column; align-items: flex-start; transition: opacity 200ms var(--ease); --frame-line: transparent; }
   .is-watching .hooks__item:not(.is-full) { opacity: 0.45; }
   .hooks__item h3 { margin: 1rem 0 0.25rem; }
-  .hooks__item p { font-size: 0.95rem; line-height: 1.4; }
+  .hooks__item p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 0.25rem; }
 
+  /* Under the text, so nothing covers the picture or its captions. Pushed down: level in all three. */
   .hooks__full {
-    position: absolute; left: 10px; bottom: 10px; z-index: 2; min-height: 44px; padding: 0 0.9rem; border: 0; border-radius: var(--r);
-    background: #fff; color: var(--ink); font-weight: 650; font-size: 0.92rem; cursor: pointer;
+    margin-top: auto; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 650; font-size: 0.95rem;
   }
-  .hooks__full:hover { background: var(--hook); }
-  .is-full .hooks__full, .hooks__item:not(.is-full) :global(.phone__sound) { display: none; }
+  .hooks__full svg { transition: transform 200ms var(--ease); }
+  .hooks__full:hover svg { transform: translateX(4px); }
+  .hooks__item:not(.is-full) .hooks__playing, .is-full .hooks__idle, .hooks__item:not(.is-full) :global(.phone__sound) { display: none; }
 
   /* The ad as a strip: 2 seconds that change, 12 that don't. */
   .hooks__time { grid-area: time; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; align-content: start; font-size: 0.95rem; }
@@ -120,24 +124,30 @@ import { hooks, hookProduct } from '../data/hooks';
   .hooks__bar i:first-child { background: var(--hook); border-right: 2px solid var(--ink); }
   .hooks__time p { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
 
-  /* Phones and tablets: one video, the openings beside it. */
+  .hooks__time strong { font-family: var(--font-label); font-size: 0.94em; }
+
+  /* Tablets: the text above, still all three side by side. */
   @media (max-width: 1000px) {
-    .hooks__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 52%); grid-template-areas: 'copy copy' 'pick list' 'time time'; grid-template-rows: none; gap: 1rem 0.9rem; max-width: 640px; }
-    .hooks__copy { gap: 0.6rem; }
-    .hooks__text { font-size: 1rem; }
-    .hooks__pick { grid-area: pick; display: grid; gap: 8px; align-content: center; }
-    .hooks__pick button {
-      display: grid; gap: 0.2rem; text-align: left; cursor: pointer; min-height: 52px; align-content: center; padding: 0.6rem 0.75rem;
-      border-radius: var(--r); border: 2px solid var(--block-line); background: transparent; color: var(--on-block);
-    }
-    .hooks__pick strong { font-weight: 700; font-size: 0.98rem; }
-    .hooks__pick span { display: none; font-size: 0.85rem; line-height: 1.35; }
-    .hooks__pick [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .hooks__pick [aria-pressed='true'] span { display: block; }
-    .hooks__list { grid-template-columns: minmax(0, 1fr); }
-    .hooks__item:not(.is-picked), .hooks__item h3, .hooks__item p { display: none; }
-    .hooks__full { left: 8px; bottom: 8px; font-size: 0.85rem; padding: 0 0.75rem; }
-    .hooks__time { font-size: 0.88rem; gap: 0.1rem 0.8rem; }
-    .hooks__bar { height: 14px; margin-bottom: 0.3rem; }
+    .hooks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'copy time' 'list list'; grid-template-rows: none; }
+    .hooks__time { align-self: end; }
   }
+  /* Phones: a row of three buttons, then one video at full width with its text below. */
+  @media (max-width: 640px) {
+    .hooks__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'pick' 'list' 'time'; gap: 0.9rem; max-width: calc(420px + 2 * var(--gutter)); }
+    .hooks__copy { gap: 0.6rem; margin-bottom: 0.35rem; }
+    .hooks__text { font-size: 1rem; }
+    .hooks__pick { grid-area: pick; display: grid; grid-template-columns: repeat(3, auto); gap: 6px; }
+    .hooks__pick button {
+      min-height: 46px; padding: 0.3rem 0.2rem; border-radius: var(--r); border: 2px solid var(--block-line); cursor: pointer;
+      background: transparent; color: var(--on-block); font-weight: 650; font-size: clamp(0.82rem, 3.75vw, 0.95rem); line-height: 1.15;
+    }
+    .hooks__pick [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .hooks__list { grid-template-columns: minmax(0, 1fr); }
+    /* Short screens: a little narrower, so the buttons, the video and its text fit together. */
+    .hooks__item { width: 100%; max-width: max(300px, calc((100svh - 205px) * 9 / 16)); margin-inline: auto; }
+    .hooks__item:not(.is-picked), .hooks__item h3 { display: none; }
+    .hooks__item p { font-size: 1rem; margin-top: 0.8rem; }
+    .hooks__time { font-size: 0.92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hooks__full:hover svg { transform: none; } }
 </style>

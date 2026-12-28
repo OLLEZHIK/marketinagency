@@ -14,8 +14,14 @@ import { work } from '../data/work';
       {work.slice(0, 5).map((w) => (
         <li class="work__item is-card">
           <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} />
-          <h3><a class="card-link" href={`/work/${w.slug}`}>{w.brand}</a></h3>
-          <p>{w.idea}</p>
+          <div class="work__text">
+            <h3><a class="card-link" href={`/work/${w.slug}`}>{w.brand}</a></h3>
+            <p>{w.idea}</p>
+            <span class="work__open" aria-hidden="true">
+              View case
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </span>
+          </div>
         </li>
       ))}
     </ul>
@@ -27,19 +33,29 @@ import { work } from '../data/work';
   .work__head { display: grid; gap: 1rem; align-content: start; justify-items: start; }
   .work__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 2.28fr 1fr 1fr; gap: 1.5rem 1rem; }
   .work__item { display: flex; flex-direction: column; }
-  .work__item h3 { margin-top: 0.7rem; }
-  .work__item:hover h3 { opacity: 0.7; }
-  .work__item p { font-size: 0.9rem; line-height: 1.35; color: var(--grey); margin-top: 0.15rem; }
+  .work__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.15rem 0.5rem; margin-top: 0.7rem; }
+  .work__text p { grid-column: 1 / -1; grid-row: 2; font-size: 0.9rem; line-height: 1.35; color: var(--grey); }
+  .work__open { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.88rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
+  .work__open svg { transition: transform 200ms var(--ease); }
+  .work__item :global(:is(video, .phone__poster)) { transition: transform 500ms var(--ease); }
+  .work__item:has(a:focus-visible) .work__open svg { transform: translate(3px, -3px); }
+  @media (hover: hover) and (pointer: fine) {
+    .work__item:hover .work__open svg { transform: translate(3px, -3px); }
+    .work__item:hover :global(:is(video, .phone__poster)) { transform: scale(1.02); }
+  }
+  @media (prefers-reduced-motion: reduce) { .work__item :global(:is(svg, video, .phone__poster)) { transform: none !important; } }
   /* The large card is as tall as two small ones. */
   .work__item:first-child { grid-row: span 2; }
   .work__item:first-child :global(.phone) { flex: 1; aspect-ratio: auto; }
   .work__item:first-child h3 { font-size: var(--step-2); }
-  .work__item:first-child p { font-size: 1rem; }
+  .work__item:first-child :is(p, .work__open) { font-size: 1rem; }
 
   @media (max-width: 1000px) { .work__layout { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
     .work__item:first-child { grid-row: auto; grid-column: 1 / -1; }
     .work__item:first-child :global(.phone) { flex: none; aspect-ratio: 4 / 5; }
+    /* Two narrow cards in a row: the name keeps its line. */
+    .work__item:not(:first-child) .work__open { grid-column: 1 / -1; grid-row: 3; margin-top: 0.3rem; }
   }
 </style>
