@@ -19,10 +19,10 @@ const members: Member[] = [
     ],
   },
   {
-    name: 'Rachel', role: 'AI video producer', photo: '/team/rachel.jpg',
+    name: 'Maya', role: 'AI video producer', photo: '/team/maya.jpg',
     text: [
-      'Rachel has worked with AI for more than 3 years and specializes in image and video generation.',
-      'Rachel turns the script into finished shots, and makes a shot again when the product doesn’t look like yours.',
+      'Maya has worked with AI for more than 3 years and specializes in image and video generation.',
+      'Maya turns the script into finished shots, and makes a shot again when the product doesn’t look like yours.',
     ],
   },
 ];
