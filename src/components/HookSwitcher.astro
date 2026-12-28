@@ -149,5 +149,12 @@ import { hooks, hookProduct } from '../data/hooks';
     .hooks__item p { font-size: 1rem; margin-top: 0.8rem; }
     .hooks__time { font-size: 0.92rem; }
   }
+  /* No JavaScript: no dead buttons, and phones show all three openings with their names. */
+  @media (scripting: none) {
+    .hooks__full, .hooks__pick { display: none; }
+    .hooks__item:not(.is-picked) { display: flex; }
+    .hooks__list { row-gap: 2rem; }
+    .hooks__item h3 { display: block; }
+  }
   @media (prefers-reduced-motion: reduce) { .hooks__full:hover svg { transform: none; } }
 </style>

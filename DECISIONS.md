@@ -291,3 +291,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The new `/terms` text** (sections 2 to 5) has not been read by a lawyer.
 - **"See how it's built" sits under the name on small cards** at every width. It is longer than "View case" and covered the names on wide screens.
 - **Link previews (`public/og*`) are redrawn** with the new words, and the form errors shown without JavaScript use the new field names.
+- **Without JavaScript** the browser covered every video with its own dark player and some buttons did nothing. Now the pictures stay, the dead buttons are hidden, the phone menu leads to the links in the footer, and the ad on a project page can be played with the browser's player.

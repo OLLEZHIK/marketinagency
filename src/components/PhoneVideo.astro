@@ -80,6 +80,13 @@ if (!media.src || (loop && !loop.src)) throw new Error(`Missing video: public/me
   .phone__play[hidden] { display: none; }
   .phone :focus-visible { outline-color: var(--hook); outline-offset: -3px; }
 
+  /* No JavaScript: nothing can start the videos, and the browser covers them with its own player. The pictures stay.
+     The main video of a project page keeps that player, so the ad can still be watched. */
+  @media (scripting: none) {
+    .phone video, .phone__sound { display: none; }
+    .case__video video { display: block; }
+  }
+
   /* Inside a card the whole card is the link: clicks pass through the video, the buttons still work. */
   .card-link { color: inherit; text-decoration: none; }
   .card-link::after { content: ''; position: absolute; inset: 0; }
