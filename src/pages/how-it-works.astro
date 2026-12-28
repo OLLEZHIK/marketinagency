@@ -4,27 +4,27 @@ import PageHero from '../components/PageHero.astro';
 import PhotoToAd from '../components/PhotoToAd.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
-import { FREE_AD_TIME, FREE_AD_PATH } from '../config';
+import { DEPOSIT_PERCENT, FREE_AD_TIME, FREE_AD_PATH } from '../config';
 import { plans } from '../data/pricing';
 
 /* Times and rules repeat sections 2 and 3 of /terms. */
 const steps = [
   { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and anything we should know. No call.' },
   { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds of your real product. No payment, no card, and you keep it either way.' },
-  { t: 'You pick a plan', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads, paid once. We ask for your photos, offer and anything you can’t claim.` },
-  { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'Scripts, three hooks per ad, shots, voice, music, captions and edit. For bigger packs we agree the dates with you.' },
-  { t: 'You ask for changes', when: 'Within 7 days of delivery', d: 'Each ad includes one round of revisions on the script and the edit.' },
-  { t: 'You launch', when: 'Any time', d: 'You get each ad in three formats, plus the hook, body and call to action as separate files. You or your media buyer publish them.' },
+  { t: 'You pick a pack', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads. We email you the first ideas and the delivery date, and you pay ${DEPOSIT_PERCENT}% to start if you like them.` },
+  { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'You approve the scripts first. Then we make the shots, voice, music, captions and three hooks per ad. Packs of 10 and 20 come in two halves.' },
+  { t: 'You watch and ask for changes', when: 'Within 7 days', d: 'You see the finished ads with a watermark. One round of changes per ad is included.' },
+  { t: 'You pay the rest and launch', when: 'When you’re happy with them', d: 'You get each ad in three formats, plus the opening, middle and ending as separate files. You or your media buyer publish them.' },
 ];
 const checks = [
   { t: 'The product', d: 'Shape, color and label match your photos in every shot.' },
   { t: 'Hands and faces', d: 'Warped fingers and plastic skin mean the shot is made again.' },
   { t: 'Text on screen', d: 'Captions and labels are readable and spelled right.' },
   { t: 'Sound off', d: 'The ad still makes sense on mute.' },
-  { t: 'Claims', d: 'Nothing you told us you can’t say.' },
+  { t: 'Claims', d: 'The ad says nothing you told us to avoid.' },
 ];
-const you = ['A link to the product', 'Photos: front, back and a close-up of the label', 'Your current offer', 'Anything you can’t claim', 'Ads you like, if you have any'];
-const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot, voice and track', 'Captions and editing', 'Checking each frame before you see it'];
+const you = ['A link to the product', 'Photos: front, back and a close-up of the label', 'Your current offer', 'Claims you can’t make, like “cures acne”', 'Ads you like, if you have any'];
+const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot, the voice and the music', 'Captions and editing', 'Checking each frame before you see it'];
 ---
 <Base
   title="How it works — Plimvy AI video ads"

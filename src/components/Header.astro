@@ -38,6 +38,7 @@ const inside = (n: NavItem) => isGroup(n)
     </nav>
     <div class="site-header__cta">
       <a class="btn btn--hook btn--sm" href={FREE_AD_PATH}>Free test ad</a>
+      <noscript><a class="menu-btn" href="#footer"><span class="sr-only">Menu, at the end of the page</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></a></noscript>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
         <span class="sr-only">Open menu</span>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
@@ -204,6 +205,8 @@ const inside = (n: NavItem) => isGroup(n)
     .site-header__cta { margin-left: auto; }
     .site-header__cta .menu-btn { display: grid; }
   }
+  /* No JavaScript: the menu can't open, so a link to the same pages in the footer takes its place. */
+  @media (scripting: none) { .site-header__cta button.menu-btn { display: none; } }
   @media (max-width: 380px) {
     .site-header__cta .btn { padding-inline: 0.85rem; font-size: 0.88rem; }
     .site-header__cta { gap: 0.25rem; }

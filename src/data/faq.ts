@@ -2,8 +2,8 @@
  * Every question on the site. /faq shows all groups; other pages pick questions by id with `pick()`.
  * Answers about delivery, money and rights repeat /terms: change both together.
  */
-import { AD_LENGTH, ADS_PER_PLAN, COMPANY_LEGAL_NAME, CONTACT_EMAIL, FREE_AD_TIME } from '../config';
-import { plans } from './pricing';
+import { AD_LENGTH, ADS_PER_PLAN, COMPANY_LEGAL_NAME, CONTACT_EMAIL, DEPOSIT_PERCENT, FREE_AD_TIME } from '../config';
+import { payParts, plans } from './pricing';
 
 export interface Faq { id: string; q: string; a: string[] }
 export interface FaqGroup { id: string; title: string; items: Faq[] }
@@ -23,12 +23,12 @@ export const faqGroups: FaqGroup[] = [
         'You don’t have to take our word for it. The free test ad shows you the quality on your own product.',
       ] },
       { id: 'my-product', q: 'Will the ad show my exact product?', a: [
-        'Yes. We build the shots from your product photos and compare every shot with them: the shape, the color, the label. If the product drifts, we redo the shot.',
+        'Yes. We build the shots from your product photos and compare every shot with them: the shape, the color, the label. If the product looks wrong, we redo the shot.',
         'Clear photos help. The front, the back and a close-up of the label are a good start.',
       ] },
       { id: 'one-ad', q: 'What exactly do I get for one ad?', a: [
         'One idea with three different openings, in 9:16, 4:5 and 1:1, with captions, voice and music.',
-        'You also get the hook, the body and the call to action as separate files, so you or your media buyer can recombine them later.',
+        'You also get the opening, the middle and the ending as separate files, so you or your media buyer can swap them later.',
       ] },
       { id: 'three-hooks', q: 'Why three hooks in every ad?', a: [
         'A hook is the first two seconds, the part that decides if anyone watches the rest. Nobody can tell in advance which one will work for your buyers.',
@@ -36,7 +36,10 @@ export const faqGroups: FaqGroup[] = [
       ] },
       { id: 'how-many', q: 'How many ads do I need?', a: [
         'More than one, and with different ideas. People tire of an ad they keep seeing, and Meta treats ads that look alike as one.',
-        'Three different ideas are a fair first test. After that, add new ones every month. The Performance page has the studies and the platforms’ own advice.',
+        'Three different ideas are a fair first test. After that, add new ones every month. The “How many ads” page has the studies and the platforms’ own advice.',
+      ] },
+      { id: 'products', q: 'Can the ads be for different products?', a: [
+        'Yes. Every ad in a pack can be for a different product. Send all the links in the form or by email.',
       ] },
       { id: 'length', q: 'How long are the ads?', a: [`From ${AD_LENGTH}, depending on the type of ad. The free test ad is 10 seconds.`] },
       { id: 'platforms', q: 'Which platforms are they for?', a: [
@@ -52,25 +55,25 @@ export const faqGroups: FaqGroup[] = [
     id: 'process', title: 'Working together',
     items: [
       { id: 'need', q: 'What do you need from me?', a: [
-        'A link to the product, your photos, your current offer, and anything you can’t claim. Ads you like are welcome but not required.',
+        'A link to the product, your photos, your current offer, and any claims you can’t make. Ads you like are welcome but not required.',
       ] },
       { id: 'scripts', q: 'Do you write the scripts?', a: [
-        'Yes. Scripts and hooks are part of every ad. If you or your agency already have a strategy, we follow it.',
+        'Yes. You approve them before we make anything. If you or your agency already have a strategy, we follow it.',
       ] },
       { id: 'time', q: 'How long does it take?', a: [
-        `The free test ad takes up to ${FREE_AD_TIME}. The pilot takes ${plan('pilot').delivery}, counted from payment and your product materials.`,
-        'For 10 or 20 ads we agree the delivery dates with you by email after you order.',
+        `The free test ad takes up to ${FREE_AD_TIME}. The pilot takes ${plan('pilot').delivery}, counted from the first payment and your product photos.`,
+        'Packs of 10 and 20 come in two halves. You get both dates by email before you pay.',
       ] },
       { id: 'revisions', q: 'Can I ask for changes?', a: [
-        'Yes. Each ad includes one round of revisions on the script and the edit. Send them within 7 days of delivery.',
+        'Yes. You approve the script before we start, and each finished ad includes one round of changes. Send them within 7 days of seeing it.',
         'A new concept, a different product or a new brief after you approved the first one counts as a new ad.',
       ] },
       { id: 'late', q: 'What if you are late?', a: [
-        'If a paid batch misses its date because of us, we add 2 extra ads to it at no charge. If your materials or approval come late, the date moves by the same amount.',
+        'If your ads aren’t ready to watch on the agreed date because of us, we add 2 extra ads at no charge. If your materials or approval come late, the date moves by the same amount.',
       ] },
       { id: 'call', q: 'Do we need a call?', a: ['No. You can send a product link today and do the rest by email.'] },
       { id: 'agency', q: 'Can you work with my agency or media buyer?', a: [
-        'Yes. They can send the brief and get the files directly. We make the creative and leave the media plan to them.',
+        'Yes. They can send the brief and get the files directly. We make the ads and leave the media plan to them.',
       ] },
       { id: 'run-ads', q: 'Do you run the ads too?', a: ['No. We make the ads. You or your media buyer publish them and manage the budget.'] },
     ],
@@ -83,19 +86,32 @@ export const faqGroups: FaqGroup[] = [
         'We make a limited number each week. If this week is full, we reply within one business day with your date.',
         'We follow up once by email. After that it’s your call.',
       ] },
-      { id: 'which-plan', q: 'Which plan should I start with?', a: [
-        `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads}, paid once, ${plan('pilot').price}.`,
-        `Starter is enough ideas for a real test: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for your 3 weakest ads.`,
+      { id: 'which-plan', q: 'Which pack should I start with?', a: [
+        `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads} for ${plan('pilot').price}.`,
+        `Starter is enough ideas for a real test: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for the 3 ads that do worst.`,
+      ] },
+      { id: 'worst', q: 'How do the free new hooks in Growth work?', a: [
+        'Run the ads, then tell us which three did worst. We make new openings for them at no charge.',
       ] },
       { id: 'credits', q: 'Are there credits or hidden fees?', a: [
         'No. You pay a fixed price for a fixed number of ads. Scripts, hooks, formats, voice, music and one round of revisions are included.',
         'Prices don’t include VAT, which is added where it applies.',
       ] },
-      { id: 'pay', q: 'How do I pay?', a: [
-        `By card, or by bank transfer against an invoice from ${COMPANY_LEGAL_NAME ? `${COMPANY_LEGAL_NAME}, our company in Estonia` : 'us'}. You pay once, before we start. Prices are in USD, or EUR on request.`,
+      { id: 'pay', q: 'When and how do I pay?', a: [
+        `${DEPOSIT_PERCENT}% to start, once you’ve seen the first ideas and the delivery date. The rest when you’ve seen the finished ads and we’ve made your changes.`,
+        `Pilot: ${payParts('pilot')}. Starter: ${payParts('starter')}. Growth: ${payParts('growth')}.`,
+        `We email you a payment link each time. You can pay by card, or by bank transfer against an invoice from ${COMPANY_LEGAL_NAME ? `${COMPANY_LEGAL_NAME}, our company in Estonia` : 'us'}. Prices are in USD, or EUR on request.`,
+      ] },
+      { id: 'refund', q: 'Can I get my first payment back?', a: [
+        'Yes, all of it, until you approve the scripts. After that we start making your ads and it covers that work.',
+        'If we can’t make your product look right in an ad, you don’t pay for that ad at all.',
+      ] },
+      { id: 'not-happy', q: 'What if I don’t like the finished ads?', a: [
+        'Tell us what’s wrong and we change it. One round of changes per ad is included.',
+        'If you still don’t want the ads, you don’t pay the rest. We keep the first payment, and the ads stay ours.',
       ] },
       { id: 'subscription', q: 'Is this a subscription?', a: [
-        'No. You buy a number of ads and pay once. Nothing renews, so there is nothing to cancel.',
+        'No. You buy a number of ads. Nothing renews and we never charge your card by ourselves.',
         'When you need new ads, you order again.',
       ] },
       { id: 'more-ads', q: `What if I need more than ${ADS_PER_PLAN.growth} ads?`, a: [`Write to ${CONTACT_EMAIL} with the number and the products, and we’ll send a price.`] },
@@ -105,7 +121,8 @@ export const faqGroups: FaqGroup[] = [
     id: 'rights', title: 'Rights and rules',
     items: [
       { id: 'usage', q: 'Where can I use the ads, and for how long?', a: [
-        'Anywhere, with no end date. Once an ad is paid for, you can publish it, edit it and run it as paid or organic content worldwide. The voice and music are licensed for advertising.',
+        'Anywhere, with no end date. Once an ad is fully paid for, it’s yours: you can publish it, edit it and run it as paid or organic content worldwide. The voice and music are licensed for advertising.',
+        'Before that, you get a version with a watermark. It’s only for you to review, not to publish.',
       ] },
       { id: 'portfolio', q: 'Will you show my ads in your portfolio?', a: ['Only if you say yes in writing. It’s a separate checkbox in our form and it’s off by default.'] },
       { id: 'presenters', q: 'Are AI presenters allowed?', a: [
@@ -118,7 +135,7 @@ export const faqGroups: FaqGroup[] = [
         'You approve them before the ad runs, because you know what you can prove. Tell us what you can’t say and we keep it out of the script.',
       ] },
       { id: 'results', q: 'Do you guarantee results?', a: [
-        'No. Sales also depend on your offer, your site and your budget, and we don’t control those. We promise good creative, on time.',
+        'No. Sales also depend on your offer, your site and your budget, and we don’t control those. We promise well-made ads, on time.',
       ] },
     ],
   },

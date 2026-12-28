@@ -5,8 +5,8 @@ import { hooks, hookProduct } from '../data/hooks';
 <section class="hooks" aria-labelledby="hooks-title">
   <div class="container hooks__grid" data-hooks>
     <div class="hooks__copy">
-      <h2 id="hooks-title">One product.<br />Three ways in.</h2>
-      <p class="hooks__text">The first 2 seconds decide if anyone watches. Same ad, three openings.</p>
+      <h2 id="hooks-title">One ad.<br />Three openings.</h2>
+      <p class="hooks__text">The first two seconds are called the hook. They decide if people keep watching, so every ad comes with three.</p>
     </div>
 
     <div class="hooks__pick" role="group" aria-label={`${hookProduct.brand} ad: choose an opening`}>
@@ -148,6 +148,13 @@ import { hooks, hookProduct } from '../data/hooks';
     .hooks__item:not(.is-picked), .hooks__item h3 { display: none; }
     .hooks__item p { font-size: 1rem; margin-top: 0.8rem; }
     .hooks__time { font-size: 0.92rem; }
+  }
+  /* No JavaScript: no dead buttons, and phones show all three openings with their names. */
+  @media (scripting: none) {
+    .hooks__full, .hooks__pick { display: none; }
+    .hooks__item:not(.is-picked) { display: flex; }
+    .hooks__list { row-gap: 2rem; }
+    .hooks__item h3 { display: block; }
   }
   @media (prefers-reduced-motion: reduce) { .hooks__full:hover svg { transform: none; } }
 </style>

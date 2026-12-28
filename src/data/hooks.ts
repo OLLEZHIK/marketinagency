@@ -6,7 +6,7 @@
 export const hookProduct = { slug: 'chewdy', brand: 'Chewdy' };
 
 export const hooks = [
-  { type: 'Problem first', text: 'Starts with the mess every owner knows.', file: 'chewdy_H01_9x16' },
+  { type: 'Problem first', text: 'Starts with the mess every dog owner knows.', file: 'chewdy_H01_9x16' },
   { type: 'Result first', text: 'Starts with the toy in one piece.', file: 'chewdy_H02_9x16' },
   { type: 'Challenge', text: 'Starts with a plush toy that lasts 30 seconds.', file: 'chewdy_H03_9x16' },
 ];

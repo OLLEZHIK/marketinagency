@@ -1,6 +1,7 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { AD_LENGTH, BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyDetails, companyLine } from '../config';
+import { payParts } from '../data/pricing';
+import { AD_LENGTH, BRAND, DEPOSIT_PERCENT, CONTACT_EMAIL, COMPANY_LEGAL_NAME, FREE_AD_TIME, companyDetails, companyLine } from '../config';
 const company = COMPANY_LEGAL_NAME || `${BRAND}’s operating company, a private limited company (OÜ) registered in Estonia`;
 const details = companyDetails();
 ---
@@ -14,23 +15,29 @@ const details = companyDetails();
   <h2>2. Delivery</h2>
   <ul>
     <li>Free sample: within {FREE_AD_TIME} of receiving what we need. We make a limited number each week; if the week is full, we reply with a later date.</li>
-    <li>Pilot: within 5 business days of payment and receiving your product materials.</li>
-    <li>Packs of 10 and 20 ads: on delivery dates we agree with you by email after you order.</li>
+    <li>Pilot: finished ads to review within 5 business days of your first payment and receiving your product materials.</li>
+    <li>Packs of 10 and 20 ads: finished ads to review in two equal halves, on dates we confirm by email before you pay.</li>
+    <li>Clean files: within one business day of the payment for them.</li>
   </ul>
-  <p><strong>Late batches.</strong> If a paid batch arrives after its agreed date for reasons on our side, we add 2 extra ads to that batch at no charge. Delays caused by late materials or approvals from you move the date by the same amount.</p>
+  <p><strong>Late ads.</strong> If we show you the finished ads after the agreed date, for reasons on our side, we add 2 extra ads at no charge. Delays caused by late materials or approvals from you move the date by the same amount.</p>
 
   <h2>3. Revisions</h2>
-  <p>Each ad includes one round of revisions on script and edit, requested within 7 days of delivery. A new concept, a new product or a change to the brief after approval counts as a new ad.</p>
+  <p>Each ad includes one round of revisions on script and edit, requested within 7 days of the day we show you the finished ad. A new concept, a new product or a change to the brief after approval counts as a new ad.</p>
 
   <h2>4. Payment</h2>
   <ul>
     <li>Prices are in USD (EUR on request), shown on our website, and exclude VAT where VAT applies.</li>
-    <li>Every pack is a one-off payment, made before we start, by card or by bank transfer against an invoice.</li>
-    <li>There is no subscription. Nothing renews and we never charge you again without a new order.</li>
+    <li>An order form is a request, not a purchase. We confirm by email whether we can take the order, the first ideas and the delivery date. The order starts with your first payment. By paying you accept these terms and what we confirmed in that email.</li>
+    <li>You pay {DEPOSIT_PERCENT}% before we start. The rest is due when you have seen the finished ads and we have made the included round of changes. Pilot: {payParts('pilot')}. Starter: {payParts('starter')}. Growth: {payParts('growth')}. You pay by card or by bank transfer against an invoice.</li>
+    <li>There is no subscription. Nothing renews and we never charge you without your action.</li>
   </ul>
+  <p><strong>Refund of the first payment.</strong> We send the scripts before we make the ads. You can cancel until you approve them, and we refund the first payment in full. After approval it covers the work and is not refunded.</p>
+  <p><strong>Finished ads.</strong> We show you finished ads with a watermark. If you decide not to take them, you do not owe the rest. We keep the first payment and the ads stay ours. If we do not hear from you within 14 days of showing you the ads or your changes, the order closes in the same way.</p>
+  <p><strong>If your product does not look right.</strong> If we cannot make your product look right in an ad, you do not pay for that ad, and we refund its share of the first payment.</p>
+  <p><strong>Packs of 10 and 20 ads.</strong> You approve and pay for each half separately. You can stop after the first half. If you stop before approving the scripts for the second half, we refund the part of the first payment that belongs to it.</p>
 
   <h2>5. Usage rights</h2>
-  <p>Once an ad is paid for, you receive full, worldwide rights to use, edit and publish it for paid and organic purposes, with no time limit. Music and AI voiceovers we include are licensed for advertising use. Until payment, the work remains ours. We may show your ads in our portfolio only with your written permission. Ticking “You may show this ad in your portfolio” in our request form counts as that permission.</p>
+  <p>Once an ad is fully paid for, its files and all the rights we hold in it are yours. You can use, edit and publish it worldwide, for paid and organic purposes, with no time limit. Music and AI voiceovers we include are licensed for advertising use. Until an ad is fully paid for, it remains ours. You may use the watermarked version only to review it. You may not publish it, run it as an ad, edit it, remove the watermark or give it to others to use. We may show your ads in our portfolio only with your written permission. Checking the portfolio box in our request form counts as that permission.</p>
 
   <h2>6. Your materials and your claims</h2>
   <p>You confirm that you have the right to give us the product photos, logos and other materials you send. You are responsible for the claims your ads make (for example health, performance or pricing claims) and for approving them before you run them. Tell us anything you cannot claim; we follow your instructions.</p>

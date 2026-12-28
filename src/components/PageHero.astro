@@ -28,7 +28,7 @@ const ads = projects.map(projectBySlug);
         {ads.map((w) => (
           <li class="is-card">
             <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} light eager />
-            <p><a class="card-link" href={`/work/${w.slug}`}><strong>{w.brand}</strong> Spec ad</a></p>
+            <p><a class="card-link" href={`/work/${w.slug}`}><strong>{w.brand}</strong> Sample ad</a></p>
           </li>
         ))}
       </ul>

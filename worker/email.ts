@@ -2,7 +2,7 @@
  * Emails about a new lead, sent with the Cloudflare `send_email` binding.
  * Runs after the lead is saved and never throws: a failed email leaves a log line and `leads.email_status`.
  */
-import { BRAND, CONTACT_EMAIL, DOMAIN, FREE_AD_TIME, payUrl } from '../src/config';
+import { BRAND, CONTACT_EMAIL, DEPOSIT_PERCENT, DOMAIN, FREE_AD_TIME, payUrl } from '../src/config';
 
 export interface Lead {
   id: number;
@@ -107,7 +107,7 @@ function confirmToLead(env: EmailEnv, lead: Lead) {
       order
         ? pay
           ? 'After you pay, we’ll email you again within one business day to confirm your order and agree the next steps.'
-          : 'We’ll reply within one business day with your invoice and next steps.'
+          : `Within one business day we’ll email you the first ideas and the delivery date. If you like them, you pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`
         : `Your free 10-second ad arrives within ${FREE_AD_TIME}.`,
       'Anything to add or correct? Just reply to this email.',
       BRAND,

@@ -40,11 +40,11 @@ const shot = async (out, ...args) => {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(root, 'public', out) });
 };
-await shot('og.png', 'Video ads built from your real product.', 'AI-native video ad studio for brands, plimvy.com', img('dewlin/product.jpg'));
+await shot('og.png', 'Video ads built from your real product.', 'AI video ads for e-commerce brands, plimvy.com', img('dewlin/product.jpg'));
 mkdirSync(path.join(root, 'public/og'), { recursive: true });
-for (const p of work) await shot(`og/${p.slug}.png`, `${p.idea}.`, `${p.brand}, a spec ad by Plimvy`, img(`${p.slug}/${p.file}.jpg`));
+for (const p of work) await shot(`og/${p.slug}.png`, `${p.idea}.`, `${p.brand}, a sample ad by Plimvy`, img(`${p.slug}/${p.file}.jpg`));
 const pages = {
-  pricing: ['Pay per ad. Know the price first.', 'dewlin'],
+  pricing: ['Fixed prices.<br>No subscription.', 'dewlin'],
   services: ['One product. The right kind of ad.', 'squishi'],
   performance: ['One good ad is not enough.', 'squishi'],
   'how-it-works': ['You send a link. We send finished ads.', 'tundro'],
