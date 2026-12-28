@@ -289,3 +289,5 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Finished ads are shown with a watermark.** Clean files and rights pass to the client after full payment, for each half separately.
 - **The old Stripe links** ($300, $800 and $1,300) are no longer used by the site. New ones for the new amounts are sent by email.
 - **The new `/terms` text** (sections 2 to 5) has not been read by a lawyer.
+- **"See how it's built" sits under the name on small cards** at every width. It is longer than "View case" and covered the names on wide screens.
+- **Link previews (`public/og*`) are redrawn** with the new words, and the form errors shown without JavaScript use the new field names.

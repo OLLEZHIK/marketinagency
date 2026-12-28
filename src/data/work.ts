@@ -1,5 +1,5 @@
 /**
- * Portfolio: spec ads for brands we invented. One entry = one card and one page at /work/<slug>.
+ * Portfolio: sample ads for brands we invented. One entry = one card and one page at /work/<slug>.
  * Files live in public/media/<id>/: <file>.mp4 and <file>.jpg (poster).
  * After changing scenes run `npm run stills` to cut the scene pictures from the video.
  */

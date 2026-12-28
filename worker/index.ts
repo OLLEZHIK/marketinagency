@@ -129,9 +129,9 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
   if (!data.name) return fail('Please add your name.', 'name');
   if (!isEmail(data.email)) return fail('Please check your work email.', 'email');
   if (!isUrl(data.website)) return fail('Please check your brand website.', 'website');
-  if (!isUrl(data.product_url)) return fail('Please check the product URL.', 'product_url');
+  if (!isUrl(data.product_url)) return fail('Please check the link to the product.', 'product_url');
   if (data.plan === 'free' && !data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
-  if (!data.consent) return fail('Please tick the consent box.', 'consent');
+  if (!data.consent) return fail('Please check the box that lets us email you.', 'consent');
   for (const [k, max] of Object.entries(LIMITS)) {
     if ((data as Record<string, unknown>)[k] && String((data as Record<string, unknown>)[k]).length > max) {
       return fail('This field is too long.', k);

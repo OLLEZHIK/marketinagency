@@ -36,6 +36,8 @@ import { work } from '../data/work';
   .work__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.15rem 0.5rem; margin-top: 0.7rem; }
   .work__text p { grid-column: 1 / -1; grid-row: 2; font-size: 0.9rem; line-height: 1.35; color: var(--grey); }
   .work__open { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.88rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
+  /* Small cards: the name and the link don't fit on one line. */
+  .work__item:not(:first-child) .work__open { grid-column: 1 / -1; grid-row: 3; margin-top: 0.3rem; }
   .work__open svg { transition: transform 200ms var(--ease); }
   .work__item :global(:is(video, .phone__poster)) { transition: transform 500ms var(--ease); }
   .work__item:has(a:focus-visible) .work__open svg { transform: translate(3px, -3px); }
@@ -55,7 +57,5 @@ import { work } from '../data/work';
     .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
     .work__item:first-child { grid-row: auto; grid-column: 1 / -1; }
     .work__item:first-child :global(.phone) { flex: none; aspect-ratio: 4 / 5; }
-    /* Two narrow cards in a row: the name keeps its line. */
-    .work__item:not(:first-child) .work__open { grid-column: 1 / -1; grid-row: 3; margin-top: 0.3rem; }
   }
 </style>
