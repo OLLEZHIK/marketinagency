@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FreeAdForm from '../components/FreeAdForm.astro';
+import FAQ from '../components/FAQ.astro';
 import RequestPage from '../components/RequestPage.astro';
 import { FREE_AD_FORM_URL, FREE_AD_TIME, BOOKING_URL } from '../config';
 
@@ -10,7 +11,7 @@ import { FREE_AD_FORM_URL, FREE_AD_TIME, BOOKING_URL } from '../config';
  *   2. Work email
  *   3. Brand website
  *   4. Product URL
- *   5. What should the ad say? (optional)
+ *   5. Anything we should know? (optional)
  *   6. Ad platforms (Meta, TikTok, other)
  *   7. Monthly ad spend range
  *   8. Consent checkbox (agree to be contacted about the free ad; link to /privacy)
@@ -29,8 +30,8 @@ const embedSrc = FREE_AD_FORM_URL ? toEmbed(FREE_AD_FORM_URL) : null;
 
 const next = [
   { t: 'We reply within one business day.', d: 'We make a limited number of free ads each week. If this one is full, we tell you the date.' },
-  { t: `Your ad arrives within ${FREE_AD_TIME}.`, d: 'Yours to keep.' },
-  { t: 'You decide.', d: 'One follow-up from us, then it’s your call.' },
+  { t: `Your ad arrives within ${FREE_AD_TIME}.`, d: 'It’s yours to keep and use, whatever you decide.' },
+  { t: 'You decide.', d: 'Want more? Order a pack. If not, that’s fine: we follow up once and stop.' },
 ];
 ---
 <Base
@@ -60,6 +61,7 @@ const next = [
       <p class="free__call muted">Rather talk first? <a class="text-link" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>.</p>
     )}
   </RequestPage>
+  <FAQ ids={['free', 'my-product', 'cheap-ai', 'need']} />
 </Base>
 
 <style>

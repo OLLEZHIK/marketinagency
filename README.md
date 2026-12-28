@@ -28,7 +28,7 @@ People on `/team` are in `src/data/team.ts`, their photos in `public/team/`. Whi
 | `/how-it-works`, `/why-plimvy` | the page files in `src/pages` |
 | `/work`, `/work/<slug>` | `src/data/work.ts` |
 
-Old `/industries/*` addresses redirect to `/work` in `worker/index.ts`.
+Old `/industries/*` addresses redirect to `/work` in `worker/index.ts`, next to `/sitemap.xml` and `/contact`.
 
 Add an entry to `services.ts` and its page, menu item and footer link appear on their own. Answers about delivery, money and rights repeat `/terms`: change both together.
 
@@ -42,16 +42,24 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 | `FREE_AD_TIME` | When the free ad arrives ("2 business days"). Used everywhere it is promised. |
 | `AD_LENGTH` | Length of a paid ad ("10 to 30 seconds"). Used in the FAQ and the terms. |
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
-| `PAYMENT_LINKS` | Stripe Payment Links (one-off price) for the three packs. Set = the order form leads to card payment. Empty = we send an invoice. The Stripe payment shows `lead-<id>`, the `id` in the `leads` table. |
+| `DEPOSIT_PERCENT`, `PARTS` | The first payment, in percent of the price, and in how many parts the rest is paid. Every amount on the site, in the FAQ and in the terms is computed from these. |
+| `PAYMENT_LINKS` | Empty on purpose: the order is saved, we reply by email, and the email carries the payment link. A Stripe link for the first payment put here makes the order form lead straight to it. |
 | `BOOKING_URL` | Cal.com link for the 15-min call. Empty = all "Book a call" links are hidden. |
 | `CONTACT_EMAIL` | Used in the footer, FAQ, mailto fallback, legal pages. |
-| `COMPANY_LEGAL_NAME`, `COMPANY_REG_CODE`, `COMPANY_ADDRESS` | Footer legal line, terms, privacy, FAQ about payment. Empty values are left out. |
+| `COMPANY_LEGAL_NAME`, `COMPANY_REG_CODE`, `COMPANY_ADDRESS` | The company section on `/team` (linked from the footer), terms, privacy, FAQ about payment. Empty values are left out. |
 | `CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics token. Empty = no analytics script. |
 | `MEDIA_BASE_URL` | `/media` (files in `public/media`). Later `https://media.plimvy.com` (R2). |
 
 Copy (FAQ, plans, portfolio, hooks) is in `src/data/*.ts`.
 
-The Tally form should have: name, work email, brand website, product URL, what should the ad say (optional), ad platforms, monthly ad spend range, consent checkbox (see the comment at the top of `src/pages/free-ad.astro`).
+The Tally form should have: name, work email, brand website, product URL, anything we should know (optional), ad platforms, monthly ad spend range, consent checkbox (see the comment at the top of `src/pages/free-ad.astro`).
+
+## Headers and caching
+
+`worker/http.ts` sets the security headers, the cache times and the byte ranges for video.
+
+- **A new outside service** (form, video host, analytics, embedded page) must be added to the content security policy (`CSP`) there, or browsers will block it. This includes `FREE_AD_FORM_URL` (Tally, `frame-src`) and a remote `MEDIA_BASE_URL` (`img-src`, `media-src`).
+- **Cache:** `/_astro/` and `/fonts/` one year (a new font needs a new file name), `/media/` one week, pages always fresh. A video replaced under the same name can take a week to reach returning visitors; use a new name to change it at once.
 
 ## Portfolio and videos
 
@@ -62,7 +70,8 @@ Each project is one entry in `src/data/work.ts` and gets a card on the home page
 | `<slug>/<file>.mp4` + `.jpg` | The ad and its poster |
 | `<slug>/scenes/N.jpg` | Scene pictures on the project page (generated) |
 | `chewdy/chewdy_H0N_9x16_hook.mp4` + `.jpg` | Silent 2-second openings in the hook block (generated) |
-| `<slug>/<file>_reel.mp4` + `.jpg` | Small silent 8-second clips for the home page ribbon (generated) |
+| `<slug>/<file>_reel.mp4` + `.jpg` | Small silent 8-second clips for the home page ribbon and the top of inner pages (generated) |
+| `*.webp`, `*_360.webp` | Light copies of every picture, which the pages load first (generated) |
 | `tundro/product.jpg` | "Your product, not a lookalike": AI-made photo of the invented product, next to the Tundro ad |
 | `tundro/tundro_proof_9x16.mp4` + `.jpg` | The Tundro ad from second 2.0 on, for the same block |
 | `dewlin/product.jpg` | Social picture `og.png` (`npm run og`) |

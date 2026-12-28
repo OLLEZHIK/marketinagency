@@ -1,14 +1,14 @@
 ---
-import { FREE_AD_TIME } from '../config';
+import { DEPOSIT_PERCENT, FREE_AD_TIME } from '../config';
 /*
  * Proof block. Plimvy has no client logos or reviews yet, so this shows
  * terms we commit to and can be held to, not invented results.
  */
 const facts = [
-  { n: FREE_AD_TIME.replace('business ', ''), d: 'Business days from product link to your free test ad.' },
-  { n: '1', d: 'Round of revisions in every ad, included.' },
-  { n: '+2', d: 'Free ads if a batch is late.' },
-  { n: '0', d: 'Subscriptions, credits or contracts.' },
+  { n: FREE_AD_TIME.split(' ')[0], d: 'business days from your product link to a free test ad.' },
+  { n: `${DEPOSIT_PERCENT}%`, d: 'to start. The rest when you’ve seen the finished ads.' },
+  { n: '1', d: 'round of changes for every ad, included.' },
+  { n: '+2', d: 'free ads if we deliver late.' },
 ];
 ---
 <section class="facts on-dark" aria-labelledby="facts-title">
@@ -22,7 +22,7 @@ const facts = [
         <li><strong>{f.n}</strong><span>{f.d}</span></li>
       ))}
     </ul>
-    <p class="facts__not">What we don’t promise: ROAS or “viral”. We promise good creative, on time.</p>
+    <p class="facts__not">We don’t promise sales or a viral video. We promise well-made ads, on time.</p>
   </div>
 </section>
 

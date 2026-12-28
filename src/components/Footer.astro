@@ -1,14 +1,13 @@
 ---
-import { BRAND, CONTACT_EMAIL, companyLine } from '../config';
+import { BRAND, CONTACT_EMAIL, COMPANY_LEGAL_NAME } from '../config';
 import { footer } from '../data/nav';
 const year = new Date().getFullYear();
-const legal = companyLine();
 ---
-<footer class="site-footer">
+<footer class="site-footer" id="footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a href="/" class="wordmark">plimvy</a>
-      <p>AI-native video ad studio for brands. A person directs, AI produces.</p>
+      <p>Video ads for e-commerce brands. Made with AI, directed by people.</p>
       <p class="site-footer__mail"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>Replies within one business day</p>
     </div>
     <div class="site-footer__cols">
@@ -21,8 +20,7 @@ const legal = companyLine();
     </div>
     <div class="site-footer__legal">
       <p>© {year} {BRAND}</p>
-      {legal && <p>{legal}</p>}
-      <ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul>
+      <ul>{COMPANY_LEGAL_NAME && <li><a href="/team#company">Company details</a></li>}<li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul>
     </div>
   </div>
 </footer>

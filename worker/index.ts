@@ -4,12 +4,14 @@
  * - /industries/* (removed pages) → 301 to /work
  * - POST /api/free-ad → validates the request, stores it in D1 (table `leads`) and emails the owner.
  *   Used by the forms on /free-ad, /pilot, /starter and /growth, with and without JavaScript.
- * - everything else → static site (dist/, Astro build)
+ * - everything else → static site (dist/, Astro build), with byte ranges for video
+ * - every response gets the cache and security headers from ./http
  */
 
 import { sendLeadEmails, type EmailEnv } from './email';
 import { payUrl } from '../src/config';
 import { isEmail, isUrl, normUrl } from '../src/lib/validate';
+import { finish, isRange, withRange } from './http';
 
 interface Env extends EmailEnv {
   ASSETS: Fetcher;
@@ -36,7 +38,19 @@ const MAX_SOURCE = 100;
 const PLATFORMS = new Set(['Meta', 'TikTok', 'Other']);
 const SPEND = new Set(['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet']);
 
+/** Addresses that people and tools guess. */
+const MOVED: Record<string, [to: string, status: number]> = {
+  '/sitemap.xml': ['/sitemap-index.xml', 301],
+  '/contact': ['/team', 302], // not permanent: a contact page may come later
+};
+
 export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    return finish(new URL(request.url).pathname, await site.fetch(request, env, ctx));
+  },
+} satisfies ExportedHandler<Env>;
+
+const site = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
@@ -59,9 +73,21 @@ export default {
       return handleFreeAd(request, env, ctx, url);
     }
 
-    return env.ASSETS.fetch(request);
+    if (Object.hasOwn(MOVED, url.pathname)) {
+      const [to, status] = MOVED[url.pathname];
+      return Response.redirect(new URL(to + url.search, url).toString(), status);
+    }
+
+    if (url.pathname.endsWith('.mp4')) {
+      // A part is cut from the whole file, so ask for the whole file.
+      return withRange(request, await env.ASSETS.fetch(isRange(request) ? new Request(url) : request));
+    }
+
+    const res = await env.ASSETS.fetch(request);
+    // "/pricing/", "/pricing.html" and "/index.html" have one address for good.
+    return res.status === 307 ? new Response(null, { status: 301, headers: res.headers }) : res;
   },
-} satisfies ExportedHandler<Env>;
+};
 
 async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, url: URL): Promise<Response> {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
@@ -103,9 +129,9 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
   if (!data.name) return fail('Please add your name.', 'name');
   if (!isEmail(data.email)) return fail('Please check your work email.', 'email');
   if (!isUrl(data.website)) return fail('Please check your brand website.', 'website');
-  if (!isUrl(data.product_url)) return fail('Please check the product URL.', 'product_url');
-  if (!data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
-  if (!data.consent) return fail('Please tick the consent box.', 'consent');
+  if (!isUrl(data.product_url)) return fail('Please check the link to the product.', 'product_url');
+  if (data.plan === 'free' && !data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
+  if (!data.consent) return fail('Please check the box that lets us email you.', 'consent');
   for (const [k, max] of Object.entries(LIMITS)) {
     if ((data as Record<string, unknown>)[k] && String((data as Record<string, unknown>)[k]).length > max) {
       return fail('This field is too long.', k);

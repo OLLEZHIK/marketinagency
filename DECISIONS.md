@@ -258,4 +258,43 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 ## No subscription, packs paid once
 - The owner dropped the monthly plans on 24 December 2026. Pilot, Starter and Growth are one-off packs of 3, 10 and 20 ads at the same prices. Everything about renewal, cancelling and unused ads is gone from the site and the terms.
 - **Delivery of 10 and 20 ads** is "dates agreed with you", because no fixed time has been set by the owner.
-- **Card payment** uses Stripe Payment Links (`PAYMENT_LINKS` in `src/config.ts`), not our own checkout: no card data or secret keys in this site. The form comes first, so a paid order always has a product attached, then the buyer goes to Stripe with the email and `lead-<id>` filled in. While a link is empty the pack is ordered by invoice.
+- **Card payment** uses Stripe Payment Links (`PAYMENT_LINKS` in `src/config.ts`), not our own checkout: no card data or secret keys in this site. The form comes first, at the owner's request after trying both ways: the buyer sends the product, reads that we contact them again after payment, then goes to Stripe with the email and `lead-<id>` filled in. The order form leaves out ad platforms and ad spend, so it stays short. The confirmation email repeats the payment link.
+- **The three links are live** since 24 December 2026, in the Plimvy Stripe account: $300, $800 and $1,300, one-off, cards and Link only, so the page matches "pay by card". No tax is added, because the company is not registered for VAT; if that changes, turn on automatic tax on the links.
+- **Our team** says only what is already promised elsewhere on the site or is in the Estonian business register. Experience, client names and numbers appear only when the owner supplies them.
+- **Eduard and Maya** were added to `/team` on 24 December 2026. The owner says they are real people and that the photos are AI-enhanced versions, so the page says "Portraits enhanced with AI". Their years of experience are the owner's words.
+- **Vitalii's photo** on `/team` was replaced on 25 December 2026 with one the owner sent. It carries Google's AI mark. It is cropped so the unreadable sign in the background stays out.
+- **The note "Portraits enhanced with AI"** was removed from `/team` on 25 December 2026 at the owner's request.
+
+## Technical audit, 25 December 2026
+- **Security headers** on every response, in `worker/http.ts`. HSTS is without `preload`: getting on that list is hard to undo and covers every future subdomain. The content policy was checked on all pages, phone and desktop, before it was enforced, so there was no report-only period. It allows Cloudflare's analytics hosts, because Cloudflare adds that script to the pages by itself, and Stripe as a form target.
+- **The privacy policy still names Cloudflare Web Analytics.** The audit found no script in the code, but Cloudflare inserts it for real browsers, so the text is true.
+- **Page weight:** the videos at the top of inner pages are now the small silent clips; the full ad loads when the sound is turned on. The ribbon loads four clips first and the rest as they come near. Pictures have WebP copies, and posters are normal lazy pictures under the video. Lighthouse, phone: home 3.5 MB to 1.3 MB, pricing 4.3 MB to 0.2 MB.
+- **The full ads were not compressed again.** They are already close to the suggested setting: a test on the heaviest one saved 18% at a visible cost, and they are the portfolio.
+- **Video parts (206)** are cut in the Worker, because static assets only come whole. The files are 2 MB at most.
+- **`/media/` is cached for a week, not a year:** the names don't change when a file is replaced.
+- **`/contact`** leads to `/team` with a temporary redirect, in case a contact page comes later. Other address fixes are permanent (301).
+- **Header near 500 px:** the fault in the audit could not be reproduced. The phone menu shows at every width up to 980 px. Menu items can no longer wrap or shrink.
+- **`twitter:site` is not set:** nobody has confirmed that @plimvy is ours, and the tag would credit whoever owns it.
+
+## Form wording, 27 December 2026
+- **"What should the ad say?" became "Anything we should know?"** in every form, at the owner's request: the old wording was hard to understand. The hint is now an example. It says "this month" rather than a date, so it doesn't go stale. The field is still called `ad_message` in the code and the database.
+- **The company name left the footer** at the owner's request; it is now in "The company" on `/team`. The footer keeps a "Company details" link to it on every page, because EU rules want a seller's details easy to find. Terms, privacy and the payment FAQ still name Zhelitrade OÜ, as the buyer contracts with it.
+
+## Polish of the home page, 28 December 2026
+- **Recent work:** each card says "View case" with an arrow. The owner asked for the arrow, so arrows are allowed on these labels and on "Play full ad", and nowhere else. Under a mouse the picture grows by 2% and the arrow moves. The click areas are as before: the card opens the case, the speaker only changes the sound.
+- **Hook block on phones** (up to 640 px): three buttons in a row, one video at full width, its text and "Play full ad" below. Tablets show all three videos side by side, because the old two-column layout had the same gap there.
+- **"Play full ad" is a text button under the video**, so nothing covers the captions. While the ad plays it says "Stop the ad". The thin edge around these three videos is gone; on the pale page it stays, or light frames would melt into the background.
+- **JetBrains Mono** for timecodes, formats, step numbers and the "Recommended" badge, through `--font-label`. Prices and large figures stay in Clash Display.
+- **Timecodes** read 0:00–0:02 and are rounded to whole seconds. The exact times stay in `src/data/work.ts`.
+
+## Plain texts and payment, 28 December 2026
+- **One word per thing.** What a client buys is a "pack", not a "plan", which sounds like a subscription. "Spec ad" is now "sample ad", "one-off" is "one-time", and "hook" is explained once, on the home page. The arrow on the work cards stays; only the words next to it changed, because "View case" reads as a client story.
+- **`/performance` is called "How many ads" in the menu.** The page is research on how many ads a brand needs, and "Performance" promised our own results. The address stays.
+- **No payment on the site.** The order form is a request. We reply by email with the ideas and the delivery date, and the payment link comes with them. This replaces the card payment right after the form.
+- **30% to start, the rest after the client has seen the finished ads**, chosen by the owner. Packs of 10 and 20 come and are paid for in two halves. The first payment is refundable until the client approves the scripts.
+- **Finished ads are shown with a watermark.** Clean files and rights pass to the client after full payment, for each half separately.
+- **The old Stripe links** ($300, $800 and $1,300) are no longer used by the site. New ones for the new amounts are sent by email.
+- **The new `/terms` text** (sections 2 to 5) has not been read by a lawyer.
+- **"See how it's built" sits under the name on small cards** at every width. It is longer than "View case" and covered the names on wide screens.
+- **Link previews (`public/og*`) are redrawn** with the new words, and the form errors shown without JavaScript use the new field names.
+- **Without JavaScript** the browser covered every video with its own dark player and some buttons did nothing. Now the pictures stay, the dead buttons are hidden, the phone menu leads to the links in the footer, and the ad on a project page can be played with the browser's player.

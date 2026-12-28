@@ -1,5 +1,5 @@
 /**
- * Portfolio: spec ads for brands we invented. One entry = one card and one page at /work/<slug>.
+ * Portfolio: sample ads for brands we invented. One entry = one card and one page at /work/<slug>.
  * Files live in public/media/<id>/: <file>.mp4 and <file>.jpg (poster).
  * After changing scenes run `npm run stills` to cut the scene pictures from the video.
  */
@@ -44,7 +44,7 @@ export const work: Project[] = [
     idea: 'Skin that feels tight after washing',
     task: 'Sell a barrier serum to people with dry skin who already own three serums. Most have never heard the words “skin barrier”, so the ad can’t start there.',
     hook: 'Start with the feeling',
-    whyHook: 'We open on a face, not a bottle. Anyone with dry skin knows that tight feeling after washing, so they recognise themselves before they read a word. The serum then arrives as the answer.',
+    whyHook: 'We open on a face, not a bottle. Anyone with dry skin knows that tight feeling after washing, so they recognize themselves before they read a word. The serum then arrives as the answer.',
     scenes: [
       { from: 0, to: 2.2, title: 'The problem', text: '“Tight after washing?” A question she can answer yes to.' },
       { from: 2.2, to: 4.4, title: 'The reason', text: 'Weak skin barrier, in three words. The bottle enters the frame.' },
@@ -96,7 +96,7 @@ export const work: Project[] = [
       { from: 0, to: 2, title: 'The result', text: '“Day 2, 7:02 AM. Still ice.” Shot like a selfie, not like an ad.' },
       { from: 2, to: 4, title: 'Back to day one', text: 'Ice goes in at 7:00. The clock starts.' },
       { from: 4, to: 5.5, title: 'At the desk', text: 'A handle and one hand: easy to carry.' },
-      { from: 5.5, to: 7, title: 'At the gym', text: '“No sweat” means the cup as well.' },
+      { from: 5.5, to: 7, title: 'At the gym', text: 'The outside stays dry, so “No sweat” is true of the cup too.' },
       { from: 7, to: 8.5, title: 'In the car', text: 'It fits the cup holder. Buyers of big tumblers always ask.' },
       { from: 8.5, to: 10.5, title: 'Day two again', text: 'The lid comes off and the promise is kept.' },
       { from: 10.5, to: 13.5, title: 'The close', text: 'Three colors and one button.' },

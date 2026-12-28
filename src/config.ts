@@ -21,9 +21,9 @@ export const CURRENCY = { code: 'USD', symbol: '$' } as const;
 
 /** Prices in whole CURRENCY units. Per-ad prices are computed from these. */
 export const PRICES = {
-  pilot: 300, // one-off, 3 ads
-  starter: 800, // one-off, 10 ads
-  growth: 1300, // one-off, 20 ads
+  pilot: 300, // one-time, 3 ads
+  starter: 800, // one-time, 10 ads
+  growth: 1300, // one-time, 20 ads
 } as const;
 
 /** Ads included in each plan (used to compute the per-ad price). */
@@ -33,11 +33,22 @@ export const ADS_PER_PLAN = {
   growth: 20,
 } as const;
 
+/** Share of the price paid before we start, in percent. The rest is due when the buyer has seen the finished ads. */
+export const DEPOSIT_PERCENT = 30;
+
+/** Bigger packs come in equal halves: each one is shown, approved and paid for on its own. */
+export const PARTS: Record<keyof typeof PRICES, 1 | 2> = { pilot: 1, starter: 2, growth: 2 };
+
 /**
- * Stripe Payment Links, one per pack, e.g. 'https://buy.stripe.com/abc123'.
- * Set: after the order form the buyer goes straight to payment. Empty: we reply with an invoice.
+ * Pay on the site right after the order form. Empty on purpose: we first confirm the product,
+ * the ideas and the date by email, and that email carries the payment link.
+ * To take the first payment right on the site, put the Stripe link for that amount here.
  */
-export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = { pilot: '', starter: '', growth: '' };
+export const PAYMENT_LINKS: Record<keyof typeof PRICES, string> = {
+  pilot: '',
+  starter: '',
+  growth: '',
+};
 
 /** When the free test ad arrives. Used in every place that promises it. */
 export const FREE_AD_TIME = '2 business days';

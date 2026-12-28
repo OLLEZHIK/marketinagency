@@ -7,7 +7,7 @@ import Included from '../components/Included.astro';
 import Promises from '../components/Promises.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
-import { PRICES, ADS_PER_PLAN, formatPrice } from '../config';
+import { PRICES, ADS_PER_PLAN, formatPrice, DEPOSIT_PERCENT } from '../config';
 ---
 <Base
   title="Pricing — Plimvy AI video ads"
@@ -16,9 +16,9 @@ import { PRICES, ADS_PER_PLAN, formatPrice } from '../config';
   jsonLd
 >
   <PageHero
-    title={"Pay per ad.\nKnow the price first."}
-    lead="No subscription, no credits and no hourly rates. Pick a number of ads and get them on the date we agreed."
-    second={{ href: '#pricing', label: 'See the plans' }}
+    title={"Fixed prices.\nNo subscription."}
+    lead={`Pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads. Scripts, voice, music and one round of changes are in the price.`}
+    second={{ href: '#pricing', label: 'See prices' }}
     projects={['dewlin', 'kirro', 'chewdy']}
   />
   <Pricing title="Pick how many ads you need" />
@@ -28,7 +28,7 @@ import { PRICES, ADS_PER_PLAN, formatPrice } from '../config';
   <FAQ
     title="Questions about price"
     columns={2}
-    ids={['which-plan', 'credits', 'free', 'pay', 'subscription', 'one-ad', 'revisions', 'late', 'more-ads']}
+    ids={['which-plan', 'credits', 'free', 'pay', 'refund', 'not-happy', 'subscription', 'one-ad', 'revisions', 'late', 'products', 'worst', 'more-ads']}
   />
   <CTA />
 </Base>

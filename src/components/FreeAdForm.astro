@@ -5,9 +5,10 @@
  * with this form and the error; with JS it submits in place and shows the result.
  */
 import type { Plan } from '../data/pricing';
-import { CONTACT_EMAIL, PAYMENT_LINKS, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto } from '../config';
+import { CONTACT_EMAIL, PAYMENT_LINKS, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto, DEPOSIT_PERCENT } from '../config';
 interface Props { plan?: 'free' | Plan['key'] }
 const { plan = 'free' } = Astro.props;
+const pays = plan !== 'free' && Boolean(PAYMENT_LINKS[plan]);
 const text = {
   free: {
     consent: 'my free ad',
@@ -17,10 +18,10 @@ const text = {
   order: {
     consent: 'my order',
     subject: `Plimvy ${plan}`,
-    done: 'We’ll reply within one business day with your invoice and next steps.',
+    done: `Within one business day we’ll email you the first ideas and the delivery date. If you like them, you pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`,
   },
 }[plan === 'free' ? 'free' : 'order'];
-const button = plan !== 'free' && PAYMENT_LINKS[plan] ? 'Continue to payment' : 'Send my product';
+const button = pays ? 'Continue to payment' : (plan === 'free' ? 'Get my free ad' : 'Send my order');
 const spend = ['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet'];
 const platforms = ['Meta', 'TikTok', 'Other'];
 ---
@@ -45,15 +46,16 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       <input name="website" type="text" inputmode="url" placeholder="yourbrand.com" required maxlength="300" />
     </label>
     <label class="fa__field">
-      <span>Product URL</span>
+      <span>Link to the product</span>
       <input name="product_url" type="text" inputmode="url" placeholder="yourbrand.com/products/…" required maxlength="500" />
     </label>
   </div>
   <label class="fa__field">
-    <span>What should the ad say? <em>Optional</em></span>
-    <textarea name="ad_message" rows="3" maxlength="2000" placeholder="Your offer, the main benefit, anything you can’t claim"></textarea>
+    <span>Anything we should know? <em>Optional</em></span>
+    <textarea name="ad_message" rows="3" maxlength="2000" placeholder="For example: 20% off this month, grain-free, don’t say it cures allergies"></textarea>
   </label>
 
+  {plan === 'free' && (<>
   <fieldset class="fa__field fa__set">
     <legend>Where do you run ads?</legend>
     <div class="fa__options">
@@ -70,6 +72,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       {spend.map((s) => <option value={s}>{s}</option>)}
     </select>
   </label>
+  </>)}
 
   <div class="fa__hp" aria-hidden="true">
     <label>Leave this empty <input name="company_fax" tabindex="-1" autocomplete="off" /></label>
@@ -82,12 +85,26 @@ const platforms = ['Meta', 'TikTok', 'Other'];
 
   <label class="fa__check fa__consent">
     <input type="checkbox" name="portfolio_ok" value="1" />
-    <span>You may show this ad in your portfolio. <em>Optional</em></span>
+    <span>You may show {plan === 'free' ? 'this ad' : 'these ads'} in your portfolio. <em>Optional</em></span>
   </label>
+
+  {pays && (
+    <div class="fa__after">
+      <strong>What happens after you pay</strong>
+      <p>We contact you again by email within one business day. We confirm your order, ask for anything that’s missing and {plan === 'pilot' ? 'start on your ads' : 'agree the delivery dates'}.</p>
+    </div>
+  )}
+
+  {plan !== 'free' && !pays && (
+    <div class="fa__after">
+      <strong>You don’t pay now</strong>
+      <p>We email you the first ideas and the delivery date within one business day. The link for the first payment, {DEPOSIT_PERCENT}%, comes with them.</p>
+    </div>
+  )}
 
   <div class="fa__actions">
     <button class="btn btn--primary btn--lg" type="submit" data-submit>{button}</button>
-    <a class="btn btn--line" href={mailto(text.subject)}>Or email {CONTACT_EMAIL}</a>
+    <a class="btn btn--line" href={mailto(pays ? `${text.subject}: invoice` : text.subject)}>{pays ? 'Ask for an invoice' : `Or email ${CONTACT_EMAIL}`}</a>
   </div>
 </form>
 
@@ -134,7 +151,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
         const parts = [];
         if (fill.length) parts.push(`Fill in: ${labels(fill)}.`);
         if (wrong.length) parts.push(`Please check: ${labels(wrong)}.`);
-        if (empty.some(isBox)) parts.push('Tick the consent box.');
+        if (empty.some(isBox)) parts.push('Check the box that lets us email you.');
         showError(parts.join(' '));
         bad[0].focus();
         return;
@@ -185,6 +202,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
   .fa__consent { font-size: 0.92rem; font-weight: 400; color: var(--ink); }
   .fa__consent em { font-style: normal; color: var(--grey); }
   .fa__consent a { font-weight: 700; text-decoration: none; }
+  .fa__after { padding: 1.1rem 1.25rem; border-radius: 10px; background: var(--pink); display: grid; gap: 0.3rem; }
   .fa__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .fa__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
   .fa__actions .btn[disabled] { opacity: 0.7; cursor: progress; }

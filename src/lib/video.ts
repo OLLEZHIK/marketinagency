@@ -5,6 +5,7 @@
  * - prefers-reduced-motion: never autoplay; show a play button instead
  * - the play button also shows if the browser refuses autoplay, and only then
  * - click the video or the speaker button to unmute (mutes all others)
+ * - small silent clips (data-sound-src) change to the full ad the first time the sound is turned on
  */
 const MAX = 6;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,6 +24,10 @@ function setPlayButton(v: HTMLVideoElement, show: boolean) {
 
 export function setSound(v: HTMLVideoElement, on: boolean) {
   if (on) for (const o of videos) if (o !== v && !o.muted) setSound(o, false);
+  if (on && v.dataset.soundSrc) {
+    v.src = v.dataset.soundSrc;
+    delete v.dataset.soundSrc;
+  }
   v.muted = !on;
   const b = wrapOf(v)?.querySelector<HTMLButtonElement>('[data-sound]');
   if (!b) return;

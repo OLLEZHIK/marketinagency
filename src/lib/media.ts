@@ -14,6 +14,8 @@ export interface ResolvedMedia {
   slot: string;
   src: string | null;
   poster: string | null;
+  /** Smaller WebP copies of the poster (npm run stills). Empty when there are none. */
+  posterSet: string;
 }
 
 const isRemote = /^https?:\/\//.test(MEDIA_BASE_URL);
@@ -42,5 +44,14 @@ export function resolveMedia({ id, file }: MediaRef): ResolvedMedia {
     slot: mp4,
     src: hasVideo ? url(mp4) : null,
     poster: hasVideo && hasPoster ? url(jpg) : null,
+    posterSet: hasVideo && hasPoster ? webpSet(`${id}/${file}`, file.endsWith('_reel') ? 432 : 720) : '',
   };
+}
+
+/** srcset of the WebP copies of a picture: `name_360.webp` and `name.webp`. */
+export function webpSet(stem: string, width: number): string {
+  return [[`${stem}_360.webp`, 360], [`${stem}.webp`, width]]
+    .filter(([f]) => exists(f as string))
+    .map(([f, w]) => `${url(f as string)} ${w}w`)
+    .join(', ');
 }

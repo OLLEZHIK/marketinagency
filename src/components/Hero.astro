@@ -19,7 +19,7 @@ const reel = [
   <div class="container hero__copy">
     <h1 id="hero-title">Video ads built from your real product.</h1>
     <div class="hero__row">
-      <p class="hero__lead">For e-commerce brands on Meta and TikTok. Every ad comes with three different hooks. See a free 10-second ad of your product in {FREE_AD_TIME}.</p>
+      <p class="hero__lead">We make ads for e-commerce brands on Meta and TikTok. AI makes the shots, people write and check every ad. Your first ad is free and takes {FREE_AD_TIME}.</p>
       <div class="hero__actions">
         <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
         <a class="btn btn--line btn--lg" href="#work">See the work</a>
@@ -33,7 +33,7 @@ const reel = [
         <ul class="reel__set" aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1}>
           {reel.map((r, i) => (
             <li class="reel__item is-card">
-              <PhoneVideo id={r.slug} file={`${r.file}_reel`} label={`${r.brand} ad: ${r.label}`} preview eager={copy === 0} />
+              <PhoneVideo id={r.slug} file={`${r.file}_reel`} label={`${r.brand} ad: ${r.label}`} preview eager={copy === 0 && i < 4} sizes="(max-width: 640px) 180px, 228px" />
               <p class="reel__label"><a class="card-link" href={`/work/${r.slug}`}><strong>{r.brand}</strong> {r.label}</a></p>
             </li>
           ))}
@@ -41,7 +41,7 @@ const reel = [
       ))}
     </div>
   </div>
-  <p class="container reel__label reel__note">Spec ads for brands we invented</p>
+  <p class="container reel__label reel__note">Sample ads. We invented these brands to show our work.</p>
 </section>
 
 <style>
@@ -53,7 +53,13 @@ const reel = [
   .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
 
   /* Ribbon of work: moves on its own, pauses on hover or focus, stops for reduced motion. */
-  .reel { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .reel { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  /* Cards fade out at the edges, so no caption is cut mid-word. Overlays, not a mask: a mask over moving video is slow on phones. */
+  .reel::before, .reel::after {
+    content: ''; position: absolute; inset-block: 0; left: 0; z-index: 3; width: clamp(28px, 8vw, 130px); pointer-events: none;
+    background: linear-gradient(to right, var(--ink), transparent);
+  }
+  .reel::after { left: auto; right: 0; transform: scaleX(-1); }
   .reel__track { display: flex; width: max-content; animation: reel 70s linear infinite; }
   .reel:has(:focus-visible) .reel__track { animation-play-state: paused; }
   /* Mouse only: after a tap, phones keep :hover on and the ribbon would never move again. */
@@ -69,6 +75,7 @@ const reel = [
 
   @media (prefers-reduced-motion: reduce) {
     .reel { overflow-x: auto; padding-inline: var(--gutter); }
+    .reel::before, .reel::after { display: none; }
     .reel__track { animation: none; }
     .reel__set[aria-hidden] { display: none; }
   }

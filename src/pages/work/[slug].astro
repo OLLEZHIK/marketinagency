@@ -1,4 +1,5 @@
 ---
+import { webpSet } from '../../lib/media';
 import Base from '../../layouts/Base.astro';
 import PhoneVideo from '../../components/PhoneVideo.astro';
 import CTA from '../../components/CTA.astro';
@@ -9,11 +10,12 @@ export const getStaticPaths = () =>
 
 interface Props { p: Project; next: Project }
 const { p, next } = Astro.props;
-const s = (n: number) => String(Math.round(n * 2) / 2);
+/** Seconds as a timecode, 2.2 → 0:02. Never past the stated length of the ad. */
+const tc = (n: number) => `0:${String(Math.min(Math.round(n), p.seconds)).padStart(2, '0')}`;
 ---
 <Base
   title={`${p.brand}: ${p.idea} — Plimvy`}
-  description={`How we built a ${p.seconds}-second spec ad for ${p.brand} (${p.product.toLowerCase()}): the task, why we chose this hook, and every scene.`}
+  description={`How we built a ${p.seconds}-second sample ad for ${p.brand} (${p.product.toLowerCase()}): the task, why we chose this hook, and every scene.`}
   image={`/og/${p.slug}.png`}
 >
   <article class="case container">
@@ -28,8 +30,8 @@ const s = (n: number) => String(Math.round(n * 2) / 2);
         <p class="lead">{p.idea}.</p>
         <dl class="case__facts">
           <div><dt>Product</dt><dd>{p.product}</dd></div>
-          <div><dt>Type</dt><dd>{p.format}, {p.seconds} s</dd></div>
-          <div><dt>Client</dt><dd>None. A spec ad for a brand we invented.</dd></div>
+          <div><dt>Type</dt><dd>{p.format}, <span class="case__len">{p.seconds} s</span></dd></div>
+          <div><dt>Client</dt><dd>None. We invented this brand to show our work.</dd></div>
         </dl>
       </header>
 
@@ -49,9 +51,9 @@ const s = (n: number) => String(Math.round(n * 2) / 2);
         <ol class="case__scenes">
           {p.scenes.map((c, i) => (
             <li>
-              <img src={`/media/${p.slug}/scenes/${i + 1}.jpg`} width="360" height="640" alt="" loading="lazy" />
+              <img src={`/media/${p.slug}/scenes/${i + 1}.jpg`} srcset={webpSet(`${p.slug}/scenes/${i + 1}`, 360)} width="360" height="640" alt="" loading="lazy" />
               <div>
-                <p class="case__time">{s(c.from)}–{s(c.to)} s</p>
+                <p class="case__time">{tc(c.from)}–{tc(c.to)}</p>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
               </div>
@@ -81,7 +83,7 @@ const s = (n: number) => String(Math.round(n * 2) / 2);
       </section>
 
       <a class="case__next is-card" href={`/work/${next.slug}`}>
-        <img src={`/media/${next.slug}/scenes/1.jpg`} width="360" height="640" alt="" loading="lazy" />
+        <img src={`/media/${next.slug}/scenes/1.jpg`} srcset={webpSet(`${next.slug}/scenes/1`, 360)} width="360" height="640" alt="" loading="lazy" />
         <span>Next project<strong>{next.brand}</strong>{next.idea}</span>
       </a>
     </div>
@@ -108,7 +110,8 @@ const s = (n: number) => String(Math.round(n * 2) / 2);
   .case__scenes { list-style: none; padding: 0; display: grid; }
   .case__scenes li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.5rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--line); }
   .case__scenes img { width: 100%; height: auto; border-radius: 8px; }
-  .case__time { font-family: var(--font-mono); font-size: 0.85rem; color: var(--grey); margin-bottom: 0.3rem; }
+  .case__len { font-family: var(--font-label); font-size: 0.94em; }
+  .case__time { font-family: var(--font-label); font-size: 0.85rem; font-weight: 500; color: var(--grey); margin-bottom: 0.3rem; }
   .case__scenes h3 { margin-bottom: 0.3rem; }
 
   .case__alts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
