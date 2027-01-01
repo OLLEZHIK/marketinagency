@@ -5,7 +5,7 @@ import { hooks, hookProduct } from '../data/hooks';
 <section class="hooks" aria-labelledby="hooks-title">
   <div class="container hooks__grid" data-hooks>
     <div class="hooks__copy">
-      <h2 id="hooks-title">One ad.<br />Three openings.</h2>
+      <h2 id="hooks-title">One ad. <br />Three openings.</h2>
       <p class="hooks__text">The first two seconds are called the hook. They decide if people keep watching, so every ad comes with three.</p>
     </div>
 
@@ -131,29 +131,38 @@ import { hooks, hookProduct } from '../data/hooks';
     .hooks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'copy time' 'list list'; grid-template-rows: none; }
     .hooks__time { align-self: end; }
   }
-  /* Phones: a row of three buttons, then one video at full width with its text below. */
+  /* Phones: the whole block on one screen. The video on the left, the three buttons, the text and "Play" on the right.
+     The video takes the height that is left under the heading. */
   @media (max-width: 640px) {
-    .hooks__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'pick' 'list' 'time'; gap: 0.9rem; max-width: calc(420px + 2 * var(--gutter)); }
-    .hooks__copy { gap: 0.6rem; margin-bottom: 0.35rem; }
-    .hooks__text { font-size: 1rem; }
-    .hooks__pick { grid-area: pick; display: grid; grid-template-columns: repeat(3, auto); gap: 6px; }
+    .hooks { padding-block: var(--section); }
+    .hooks__grid {
+      grid-template-columns: min(60%, calc((var(--room) - 138px) * 9 / 16)) minmax(0, 1fr);
+      grid-template-areas: 'copy copy' 'video pick' 'video text' 'video full'; grid-template-rows: auto auto 1fr auto; gap: 0.75rem 1rem;
+    }
+    .hooks__copy { gap: 0.4rem; }
+    .hooks h2 { font-size: clamp(1.4rem, 6.6vw, 1.9rem); }
+    .hooks h2 br { display: none; }
+    .hooks__text { font-size: 1rem; line-height: 1.4; }
+    .hooks__pick { grid-area: pick; display: grid; gap: 8px; }
     .hooks__pick button {
-      min-height: 46px; padding: 0.3rem 0.2rem; border-radius: var(--r); border: 2px solid var(--block-line); cursor: pointer;
-      background: transparent; color: var(--on-block); font-weight: 650; font-size: clamp(0.82rem, 3.75vw, 0.95rem); line-height: 1.15;
+      min-height: 48px; padding: 0.3rem 0.5rem; border-radius: var(--r); border: 2px solid var(--block-line); cursor: pointer;
+      background: transparent; color: var(--on-block); font-weight: 650; font-size: 0.95rem; line-height: 1.15;
     }
     .hooks__pick [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .hooks__list { grid-template-columns: minmax(0, 1fr); }
-    /* Short screens: a little narrower, so the buttons, the video and its text fit together. */
-    .hooks__item { width: 100%; max-width: max(300px, calc((100svh - 205px) * 9 / 16)); margin-inline: auto; }
-    .hooks__item:not(.is-picked), .hooks__item h3 { display: none; }
-    .hooks__item p { font-size: 1rem; margin-top: 0.8rem; }
-    .hooks__time { font-size: 0.92rem; }
+    .hooks__list, .hooks__item.is-picked { display: contents; }
+    .hooks__item:not(.is-picked), .hooks__item h3, .hooks__time { display: none; }
+    .hooks__item :global(.phone) { grid-area: video; }
+    .hooks__item p { grid-area: text; font-size: 1rem; margin: 0.25rem 0 0; }
+    .hooks__full { grid-area: full; justify-self: start; }
   }
   /* No JavaScript: no dead buttons, and phones show all three openings with their names. */
   @media (scripting: none) {
     .hooks__full, .hooks__pick { display: none; }
-    .hooks__item:not(.is-picked) { display: flex; }
-    .hooks__list { row-gap: 2rem; }
+  }
+  @media (scripting: none) and (max-width: 640px) {
+    .hooks__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'list'; grid-template-rows: none; }
+    .hooks__list { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+    .hooks__item.is-picked, .hooks__item:not(.is-picked) { display: flex; }
     .hooks__item h3 { display: block; }
   }
   @media (prefers-reduced-motion: reduce) { .hooks__full:hover svg { transform: none; } }

@@ -12,7 +12,7 @@ const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorial
       <h2 id="pricing-title">{title}</h2>
       {more && <a class="btn btn--line" href="/pricing">Compare packs</a>}
     </div>
-    <ul class="plans">
+    <ul class="plans swipe">
       {plans.map((p) => (
         <li class:list={['plan', { 'plan--featured': p.featured }]}>
           <div class="plan__top">
@@ -42,7 +42,16 @@ const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorial
         <div class="plan__cta"><a class="btn btn--primary" href={mailto('Custom project')}>Email us</a></div>
       </li>
     </ul>
-    <p class="plans__note muted">You don’t pay when you order. Send your product, and within one business day we email you the first ideas and the delivery date. {WELCOME.on ? `Your first ${ADS_PER_PLAN.pilot} ads are ${formatPrice(WELCOME.price)} in total, one order per brand. For bigger packs it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.` : `Then it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`} Not sure yet? <a class="text-link" href={FREE_AD_PATH}>Get a free test ad first</a>. No payment, no card.</p>
+    {/* Phones get the same note folded, so the cards and the note stay on one screen. */}
+    {[false, true].map((folded) => {
+      const Box = folded ? 'details' : 'p';
+      const First = folded ? 'summary' : 'span';
+      return (
+        <Box class:list={['plans__note muted', folded ? 'plans__note--phone' : 'plans__note--wide']}>
+          <First>You don’t pay when you order.</First> Send your product, and within one business day we email you the first ideas and the delivery date. {WELCOME.on ? `Your first ${ADS_PER_PLAN.pilot} ads are ${formatPrice(WELCOME.price)} in total, one order per brand. For bigger packs it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.` : `Then it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`} Not sure yet? <a class="text-link" href={FREE_AD_PATH}>Get a free test ad first</a>. No payment, no card.
+        </Box>
+      );
+    })}
   </div>
 </section>
 
@@ -76,5 +85,27 @@ const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorial
   @media (max-width: 620px) {
     .plans { grid-template-columns: minmax(0, 1fr); }
     .plan__for, .plan__price { min-height: 0; }
+  }
+  .plans__note--phone { display: none; }
+  /* Phones: one pack per screen, swipe for the next. */
+  @media (max-width: 640px) {
+    .plans__head { align-items: center; flex-wrap: nowrap; gap: 1rem; margin-bottom: 1rem; }
+    .plans__head .btn { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+    .plans { gap: 0.6rem; }
+    .plan { width: 88%; max-width: 350px; padding: 0.9rem 1rem; }
+    .plan__top { min-height: 0; }
+    .plan h3 { font-size: 1.45rem; }
+    .plan__for { margin-top: 0.2rem; line-height: 1.35; }
+    .plan__price { margin-top: 0.6rem; }
+    .plan__perad { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: 0.2rem 0.6rem; line-height: 1.4; }
+    .plan__perad br { display: none; }
+    .plan__points { padding: 0.7rem 0 0.9rem; gap: 0.4rem; font-size: 0.93rem; line-height: 1.3; }
+    .plans__note { margin-top: 0.25rem; }
+    .plans__note--wide { display: none; }
+    .plans__note--phone { display: block; }
+    .plans__note summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-weight: 650; cursor: pointer; }
+    .plans__note summary::-webkit-details-marker { display: none; }
+    .plans__note summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; }
+    .plans__note[open] summary::after { content: '–'; }
   }
 </style>

@@ -37,4 +37,5 @@ const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items]
     .faq--two { grid-template-columns: minmax(0, 1fr); }
     .faq--two > div + div > details:first-child { border-top: 0; }
   }
+  @media (max-width: 640px) { summary { padding-block: 0.8rem; font-size: 1.05rem; } }
 </style>

@@ -10,7 +10,7 @@ import { work } from '../data/work';
       <p class="muted">The brands are invented, the ads are real. Open one to see how it’s built.</p>
       <a class="btn btn--line" href="/work">See all ads</a>
     </div>
-    <ul class="work__grid">
+    <ul class="work__grid swipe">
       {work.slice(0, 5).map((w) => (
         <li class="work__item is-card">
           <PhoneVideo id={w.slug} file={w.file} label={`${w.brand} ad: ${w.idea}`} />
@@ -53,9 +53,17 @@ import { work } from '../data/work';
   .work__item:first-child :is(p, .work__open) { font-size: 1rem; }
 
   @media (max-width: 1000px) { .work__layout { grid-template-columns: minmax(0, 1fr); } }
+  /* Phones: heading, and one row of ads to swipe. */
   @media (max-width: 640px) {
-    .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
-    .work__item:first-child { grid-row: auto; grid-column: 1 / -1; }
-    .work__item:first-child :global(.phone) { flex: none; aspect-ratio: 4 / 5; }
+    .work__layout { gap: 1rem; }
+    .work__head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.4rem 1rem; }
+    .work__head p { grid-column: 1 / -1; grid-row: 2; }
+    .work__head .btn { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+    .work__grid { gap: 0.75rem; }
+    .work__item { width: clamp(150px, calc((var(--room) - 218px) * 9 / 16), 300px); }
+    .work__item:first-child :global(.phone) { flex: none; aspect-ratio: 9 / 16; }
+    .work__item:first-child h3 { font-size: var(--step-1); }
+    .work__item:first-child .work__open { grid-column: 1 / -1; grid-row: 3; margin-top: 0.3rem; }
+    .work__item:first-child :is(p, .work__open) { font-size: 0.9rem; }
   }
 </style>

@@ -144,7 +144,23 @@ p { text-wrap: pretty; }
 .on-dark .btn--line { border-color: #fff; color: #fff; }
 .on-dark .btn--line:hover { background: #fff; color: var(--ink); }
 
-@media (max-width: 640px) { :root { --r-phone: 12px; } }
+/* Phones: one block fits on one screen, below the sticky header. --room is that height. Blocks size their
+   pictures from it. svh, not vh: it is the height with the browser bars showing, and it doesn't jump on scroll. */
+@media (max-width: 640px) {
+  :root {
+    --r-phone: 12px;
+    --step-3: clamp(1.5rem, 7vw, 1.9rem);
+    --section: clamp(1.25rem, 4.5svh, 2.75rem);
+    --room: calc(100svh - var(--header-h) - 2 * var(--section));
+  }
+  /* A row of cards to swipe. It runs to the edge of the screen, so the next card shows. */
+  .swipe {
+    display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter) !important; scroll-padding-inline: var(--gutter);
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: none; scroll-snap-align: start; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

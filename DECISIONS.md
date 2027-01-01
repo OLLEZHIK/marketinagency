@@ -304,3 +304,10 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The comparison table is back on the home page**, asked for by the owner, right after the hook block, because the table uses the word "hook" and that block explains it. It is the same component as on `/why-plimvy`, with its own heading and a link to the full page.
 - **No paragraph under the home page headline.** The owner asked to remove it. The headline and the two buttons stay.
 - **The "You pay" row** says "after a free first ad" while the welcome offer is on, because the $100 is paid before the two paid ads are made. With the offer off, the old words come back.
+
+## Phones: one block, one screen, 1 January 2027
+- **The owner's main rule for phones:** a block of the home page fits on one screen, below the sticky header. `--room` in `global.css` is that height; blocks size their pictures from it. It uses `svh`, the height with the browser bars showing, so nothing jumps on scroll.
+- **Measured** at 360×640, 390×664 and 412×780: every home page block fits. On the smallest iPhones (375×553 visible) the first screen, the comparison table and the pricing cards are 20 to 60 px taller than the screen.
+- **Hook block:** the video on the left, the three buttons, the text and "Play full ad" on the right. The timeline strip is left out on phones; the text above says the same.
+- **Sample ads and packs** are a row to swipe, with the next card showing at the edge. The note under the packs is folded on phones under its first sentence, "You don’t pay when you order."
+- **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
