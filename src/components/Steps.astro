@@ -1,10 +1,17 @@
 ---
-import { FREE_AD_TIME } from '../config';
+import { FREE_AD_TIME, WELCOME, formatPrice } from '../config';
 const steps = [
   { when: 'Today', t: 'Send a product link.', d: 'Two minutes, no call.' },
   { when: `Within ${FREE_AD_TIME}`, t: 'Get a free test ad.', d: 'No payment, no card.' },
-  { when: 'When you’re ready', t: 'Pick a pack.', d: 'You see the ideas and the date before you pay.' },
-  { when: 'Pilot: in 5 business days', t: 'Watch your ads, then pay the rest.', d: 'You get files ready for Meta and TikTok.' },
+  ...(WELCOME.on
+    ? [
+        { when: 'If you like it', t: `Get two more for ${formatPrice(WELCOME.price)}.`, d: 'Or pick a bigger pack. You approve the scripts first.' },
+        { when: 'In 5 business days', t: 'Watch your ads.', d: 'One round of changes, then files ready for Meta and TikTok.' },
+      ]
+    : [
+        { when: 'When you’re ready', t: 'Pick a pack.', d: 'You see the ideas and the date before you pay.' },
+        { when: 'Pilot: in 5 business days', t: 'Watch your ads, then pay the rest.', d: 'You get files ready for Meta and TikTok.' },
+      ]),
 ];
 ---
 <section class="section" id="how" aria-labelledby="how-title">

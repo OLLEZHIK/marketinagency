@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { BRAND, SITE_URL, CONTACT_EMAIL, CF_ANALYTICS_TOKEN, PRICES, CURRENCY, COMPANY_LEGAL_NAME } from '../config';
+import { WELCOME, BRAND, SITE_URL, CONTACT_EMAIL, CF_ANALYTICS_TOKEN, PRICES, CURRENCY, COMPANY_LEGAL_NAME } from '../config';
 
 interface Props {
   title: string;
@@ -42,6 +42,7 @@ const ld = jsonLd || pageLd ? [...(pageLd ? [pageLd] : []), ...(jsonLd ? [
         description:
           'AI-generated video ads for Meta and TikTok, made from your real product photos. Every ad ships with three different hooks in 9:16, 4:5 and 1:1.',
         offers: [
+          ...(WELCOME.on ? [{ '@type': 'Offer', name: 'Welcome offer (first 3 ads)', price: WELCOME.price, priceCurrency: CURRENCY.code }] : []),
           { '@type': 'Offer', name: 'Pilot (3 ads)', price: PRICES.pilot, priceCurrency: CURRENCY.code },
           { '@type': 'Offer', name: 'Starter (10 ads)', price: PRICES.starter, priceCurrency: CURRENCY.code },
           { '@type': 'Offer', name: 'Growth (20 ads)', price: PRICES.growth, priceCurrency: CURRENCY.code },

@@ -1,7 +1,7 @@
 ---
 import PhoneVideo from './PhoneVideo.astro';
 import { projectBySlug } from '../data/work';
-import { FREE_AD_PATH, FREE_AD_TIME } from '../config';
+import { FREE_AD_PATH, FREE_AD_TIME, WELCOME, formatPrice } from '../config';
 
 /* Ribbon: single ads and the products with three hooks, mixed so the same product never
    comes twice in a row, also where the loop starts again. */
@@ -19,7 +19,7 @@ const reel = [
   <div class="container hero__copy">
     <h1 id="hero-title">Video ads built from your real product.</h1>
     <div class="hero__row">
-      <p class="hero__lead">We make ads for e-commerce brands on Meta and TikTok. AI makes the shots, people write and check every ad. Your first ad is free and takes {FREE_AD_TIME}.</p>
+      <p class="hero__lead">We make ads for e-commerce brands on Meta and TikTok. AI makes the shots, people write and check every ad. Your first ad is free and takes {FREE_AD_TIME}.{WELCOME.on && ` Like it? Two more are ${formatPrice(WELCOME.price)}.`}</p>
       <div class="hero__actions">
         <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
         <a class="btn btn--line btn--lg" href="#work">See the work</a>

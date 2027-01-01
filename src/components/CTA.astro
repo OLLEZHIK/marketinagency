@@ -1,11 +1,11 @@
 ---
-import { FREE_AD_PATH, FREE_AD_TIME } from '../config';
+import { FREE_AD_PATH, FREE_AD_TIME, WELCOME, formatPrice } from '../config';
 ---
 <section class="cta" aria-labelledby="cta-title">
   <div class="container cta__inner">
     <div class="cta__copy">
       <h2 id="cta-title">Your first ad is free.</h2>
-      <p>Send a product link. A 10-second test ad lands in your inbox within {FREE_AD_TIME}.</p>
+      <p>Send a product link. A 10-second test ad lands in your inbox within {FREE_AD_TIME}.{WELCOME.on && ` Like it? Two more are ${formatPrice(WELCOME.price)}.`}</p>
     </div>
     <a class="btn btn--cta btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
   </div>

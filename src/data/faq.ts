@@ -2,13 +2,15 @@
  * Every question on the site. /faq shows all groups; other pages pick questions by id with `pick()`.
  * Answers about delivery, money and rights repeat /terms: change both together.
  */
-import { AD_LENGTH, ADS_PER_PLAN, COMPANY_LEGAL_NAME, CONTACT_EMAIL, DEPOSIT_PERCENT, FREE_AD_TIME } from '../config';
+import { WELCOME, PRICES, formatPrice, AD_LENGTH, ADS_PER_PLAN, COMPANY_LEGAL_NAME, CONTACT_EMAIL, DEPOSIT_PERCENT, FREE_AD_TIME } from '../config';
 import { payParts, plans } from './pricing';
 
 export interface Faq { id: string; q: string; a: string[] }
 export interface FaqGroup { id: string; title: string; items: Faq[] }
 
 const plan = (k: 'pilot' | 'starter' | 'growth') => plans.find((p) => p.key === k)!;
+
+const first = formatPrice(WELCOME.price);
 
 export const faqGroups: FaqGroup[] = [
   {
@@ -41,7 +43,7 @@ export const faqGroups: FaqGroup[] = [
       { id: 'products', q: 'Can the ads be for different products?', a: [
         'Yes. Every ad in a pack can be for a different product. Send all the links in the form or by email.',
       ] },
-      { id: 'length', q: 'How long are the ads?', a: [`From ${AD_LENGTH}, depending on the type of ad. The free test ad is 10 seconds.`] },
+      { id: 'length', q: 'How long are the ads?', a: [`From ${AD_LENGTH}, depending on the type of ad. The free test ad is 10 seconds.${WELCOME.on ? ` The two paid ads in the welcome offer are ${WELCOME.adLength} each.` : ''}`] },
       { id: 'platforms', q: 'Which platforms are they for?', a: [
         'We make them for Meta and TikTok. 9:16 fits Reels, Stories and TikTok, and 4:5 and 1:1 fit the feed.',
         'The files are yours to use elsewhere too: your website, email or YouTube Shorts.',
@@ -61,7 +63,7 @@ export const faqGroups: FaqGroup[] = [
         'Yes. You approve them before we make anything. If you or your agency already have a strategy, we follow it.',
       ] },
       { id: 'time', q: 'How long does it take?', a: [
-        `The free test ad takes up to ${FREE_AD_TIME}. The pilot takes ${plan('pilot').delivery}, counted from the first payment and your product photos.`,
+        `The free test ad takes up to ${FREE_AD_TIME}. The pilot takes ${plan('pilot').delivery}, counted from your ${WELCOME.on ? '' : 'first '}payment and product photos.`,
         'Packs of 10 and 20 come in two halves. You get both dates by email before you pay.',
       ] },
       { id: 'revisions', q: 'Can I ask for changes?', a: [
@@ -86,8 +88,13 @@ export const faqGroups: FaqGroup[] = [
         'We make a limited number each week. If this week is full, we reply within one business day with your date.',
         'We follow up once by email. After that it’s your call.',
       ] },
+      ...(WELCOME.on ? [{ id: 'welcome', q: 'How does the welcome offer work?', a: [
+        `You get ${ADS_PER_PLAN.pilot} ads for ${first} on your first order. The first one is the free 10-second test ad. Watch it, and if you like it, pay ${first} and we make two more.`,
+        `Those two are ${WELCOME.adLength} each. Both come with three hooks, three formats, separate files and one round of changes, ready in ${plan('pilot').delivery}.`,
+        `It’s one per brand. After that a pilot of ${ADS_PER_PLAN.pilot} ads is ${formatPrice(PRICES.pilot)}.`,
+      ] }] : []),
       { id: 'which-plan', q: 'Which pack should I start with?', a: [
-        `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads} for ${plan('pilot').price}.`,
+        `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads} for ${plan('pilot').price}${WELCOME.on ? ' the first time' : ''}.`,
         `Starter is enough ideas for a real test: ${ADS_PER_PLAN.starter} ads at ${plan('starter').perAd} each. Growth gives you ${ADS_PER_PLAN.growth} at ${plan('growth').perAd} each, plus free new hooks for the 3 ads that do worst.`,
       ] },
       { id: 'worst', q: 'How do the free new hooks in Growth work?', a: [
@@ -98,17 +105,19 @@ export const faqGroups: FaqGroup[] = [
         'Prices don’t include VAT, which is added where it applies.',
       ] },
       { id: 'pay', q: 'When and how do I pay?', a: [
-        `${DEPOSIT_PERCENT}% to start, once you’ve seen the first ideas and the delivery date. The rest when you’ve seen the finished ads and we’ve made your changes.`,
-        `Pilot: ${payParts('pilot')}. Starter: ${payParts('starter')}. Growth: ${payParts('growth')}.`,
+        ...(WELCOME.on ? [`Welcome offer: ${first}, once, after you’ve watched the free first ad.`] : []),
+        `${WELCOME.on ? 'Every other order: ' : ''}${DEPOSIT_PERCENT}% to start, once you’ve seen the first ideas and the delivery date. The rest when you’ve seen the finished ads and we’ve made your changes.`,
+        `Pilot${WELCOME.on ? ' after your first order' : ''}: ${payParts('pilot')}. Starter: ${payParts('starter')}. Growth: ${payParts('growth')}.`,
         `We email you a payment link each time. You can pay by card, or by bank transfer against an invoice from ${COMPANY_LEGAL_NAME ? `${COMPANY_LEGAL_NAME}, our company in Estonia` : 'us'}. Prices are in USD, or EUR on request.`,
       ] },
       { id: 'refund', q: 'Can I get my first payment back?', a: [
         'Yes, all of it, until you approve the scripts. After that we start making your ads and it covers that work.',
-        'If we can’t make your product look right in an ad, you don’t pay for that ad at all.',
+        `If we can’t make your product look right in an ad, you don’t pay for that ad at all.${WELCOME.on ? ` In the welcome offer that means ${formatPrice(WELCOME.price / 2)} back for each ad.` : ''}`,
       ] },
       { id: 'not-happy', q: 'What if I don’t like the finished ads?', a: [
         'Tell us what’s wrong and we change it. One round of changes per ad is included.',
         'If you still don’t want the ads, you don’t pay the rest. We keep the first payment, and the ads stay ours.',
+        ...(WELCOME.on ? [`In the welcome offer you see our work on your product before you pay. After you approve the scripts, the ${first} covers the other two ads and isn’t refunded.`] : []),
       ] },
       { id: 'subscription', q: 'Is this a subscription?', a: [
         'No. You buy a number of ads. Nothing renews and we never charge your card by ourselves.',

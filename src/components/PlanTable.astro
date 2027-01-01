@@ -1,9 +1,10 @@
 ---
 /** "What changes between plans": the same facts as the terms, side by side. */
 import { plans } from '../data/pricing';
+import { WELCOME } from '../config';
 const by = (f: (p: (typeof plans)[number]) => string) => plans.map(f);
 const rows: { k: string; v: string[] }[] = [
-  { k: 'Price', v: by((p) => p.price) },
+  { k: 'Price', v: by((p) => p.priceLong) },
   { k: 'You pay to start', v: by((p) => p.start) },
   { k: 'You pay after seeing the ads', v: by((p) => p.rest) },
   { k: 'Finished ads', v: by((p) => p.ads) },
@@ -49,12 +50,14 @@ const rows: { k: string; v: string[] }[] = [
         </tbody>
       </table>
     </div>
+    {WELCOME.on && <p class="pt__note muted">On your first order, ad 1 of the pilot is the free 10-second test ad. Hooks, formats, separate files and revisions are for the other two.</p>}
   </div>
 </section>
 
 <style>
   .pt__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
   .pt__head p { color: var(--grey); font-size: var(--step-1); line-height: 1.45; }
+  .pt__note { margin-top: 1.25rem; }
   .pt__wrap { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   :is(th, td) { text-align: left; padding: 1rem 1.35rem; line-height: 1.4; }
