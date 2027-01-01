@@ -40,7 +40,7 @@ const shot = async (out, ...args) => {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(root, 'public', out) });
 };
-await shot('og.png', 'Video ads built from your real product.', 'AI video ads for e-commerce brands, plimvy.com', img('dewlin/product.jpg'));
+await shot('og.png', 'We turn your image ads into video ads.', 'AI video ads for e-commerce brands, plimvy.com', img('dewlin/product.jpg'));
 mkdirSync(path.join(root, 'public/og'), { recursive: true });
 for (const p of work) await shot(`og/${p.slug}.png`, `${p.idea}.`, `${p.brand}, a sample ad by Plimvy`, img(`${p.slug}/${p.file}.jpg`));
 const pages = {

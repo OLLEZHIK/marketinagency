@@ -7,17 +7,17 @@ import Included from '../components/Included.astro';
 import Promises from '../components/Promises.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
-import { PRICES, ADS_PER_PLAN, formatPrice, DEPOSIT_PERCENT } from '../config';
+import { WELCOME, PRICES, ADS_PER_PLAN, formatPrice, DEPOSIT_PERCENT } from '../config';
 ---
 <Base
   title="Pricing — Plimvy AI video ads"
-  description={`Fixed prices for AI video ads: a ${ADS_PER_PLAN.pilot}-ad pilot for ${formatPrice(PRICES.pilot)}, or ${ADS_PER_PLAN.starter} ads for ${formatPrice(PRICES.starter)}. Three hooks and three formats in every ad. No subscription, no credits.`}
+  description={`Fixed prices for AI video ads: ${WELCOME.on ? `your first ${ADS_PER_PLAN.pilot} ads for ${formatPrice(WELCOME.price)}` : `a ${ADS_PER_PLAN.pilot}-ad pilot for ${formatPrice(PRICES.pilot)}`}, or ${ADS_PER_PLAN.starter} ads for ${formatPrice(PRICES.starter)}. Three hooks and three formats in every ad. No subscription, no credits.`}
   image="/og/pricing.png"
   jsonLd
 >
   <PageHero
     title={"Fixed prices.\nNo subscription."}
-    lead={`Pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads. Scripts, voice, music and one round of changes are in the price.`}
+    lead={WELCOME.on ? `Your first ${ADS_PER_PLAN.pilot} ads are ${formatPrice(WELCOME.price)}, and you watch the first one free before you pay. Scripts, voice and music are in every price.` : `Pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads. Scripts, voice, music and one round of changes are in the price.`}
     second={{ href: '#pricing', label: 'See prices' }}
     projects={['dewlin', 'kirro', 'chewdy']}
   />
@@ -28,7 +28,7 @@ import { PRICES, ADS_PER_PLAN, formatPrice, DEPOSIT_PERCENT } from '../config';
   <FAQ
     title="Questions about price"
     columns={2}
-    ids={['which-plan', 'credits', 'free', 'pay', 'refund', 'not-happy', 'subscription', 'one-ad', 'revisions', 'late', 'products', 'worst', 'more-ads']}
+    ids={[...(WELCOME.on ? ['welcome'] : []), 'which-plan', 'credits', 'free', 'pay', 'refund', 'not-happy', 'subscription', 'one-ad', 'revisions', 'late', 'products', 'worst', 'more-ads']}
   />
   <CTA />
 </Base>

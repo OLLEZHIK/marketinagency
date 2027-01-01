@@ -33,6 +33,17 @@ export const ADS_PER_PLAN = {
   growth: 20,
 } as const;
 
+/**
+ * Welcome offer: a brand's first pilot. The free test ad is the first of the three ads; after watching it
+ * the buyer pays `price` once and gets the other two. Every later pilot costs PRICES.pilot.
+ * `on: false` brings the plain pilot back on every page.
+ */
+export const WELCOME: { on: boolean; price: number; adLength: string } = {
+  on: true,
+  price: 100,
+  adLength: '10 to 20 seconds',
+};
+
 /** Share of the price paid before we start, in percent. The rest is due when the buyer has seen the finished ads. */
 export const DEPOSIT_PERCENT = 30;
 

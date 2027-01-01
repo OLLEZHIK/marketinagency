@@ -292,3 +292,15 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **"See how it's built" sits under the name on small cards** at every width. It is longer than "View case" and covered the names on wide screens.
 - **Link previews (`public/og*`) are redrawn** with the new words, and the form errors shown without JavaScript use the new field names.
 - **Without JavaScript** the browser covered every video with its own dark player and some buttons did nothing. Now the pictures stay, the dead buttons are hidden, the phone menu leads to the links in the footer, and the ad on a project page can be played with the browser's player.
+
+## Welcome offer, 1 January 2027
+- **Three ads for $100 on a brand's first order**, chosen by the owner. The free test ad is the first of the three: the buyer watches it, then pays $100 once for two more, 10 to 20 seconds each. The regular pilot stays at $300 for later orders and is always shown next to the offer.
+- **One switch:** `WELCOME` in `src/config.ts`. `on: false` brings back the $300 pilot on every page, in the terms and in the emails.
+- **Starter lost its "Recommended" badge** while the offer is on. At $80 per ad next to about $33 it can't be the first thing we recommend.
+- **No watermark step in the welcome offer**, because the $100 is paid before the two ads are made. It is refundable until the client approves the scripts.
+- **The home page headline** is now "We turn your image ads into video ads." Many brands on the outreach list run mostly still ads, so it names what they already have. A product link alone is still enough. `public/og.png` is redrawn to match.
+
+## Home page: comparison and hero, 1 January 2027
+- **The comparison table is back on the home page**, asked for by the owner, right after the hook block, because the table uses the word "hook" and that block explains it. It is the same component as on `/why-plimvy`, with its own heading and a link to the full page.
+- **No paragraph under the home page headline.** The owner asked to remove it. The headline and the two buttons stay.
+- **The "You pay" row** says "after a free first ad" while the welcome offer is on, because the $100 is paid before the two paid ads are made. With the offer off, the old words come back.

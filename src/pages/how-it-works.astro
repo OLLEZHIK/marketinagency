@@ -4,17 +4,17 @@ import PageHero from '../components/PageHero.astro';
 import PhotoToAd from '../components/PhotoToAd.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
-import { DEPOSIT_PERCENT, FREE_AD_TIME, FREE_AD_PATH } from '../config';
+import { WELCOME, formatPrice, DEPOSIT_PERCENT, FREE_AD_TIME, FREE_AD_PATH } from '../config';
 import { plans } from '../data/pricing';
 
 /* Times and rules repeat sections 2 and 3 of /terms. */
 const steps = [
   { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and anything we should know. No call.' },
   { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds of your real product. No payment, no card, and you keep it either way.' },
-  { t: 'You pick a pack', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads. We email you the first ideas and the delivery date, and you pay ${DEPOSIT_PERCENT}% to start if you like them.` },
+  { t: 'You pick a pack', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads. ${WELCOME.on ? `On your first order the free ad counts as ad 1, and two more are ${formatPrice(WELCOME.price)}. For bigger packs we email you the first ideas and the delivery date, and you pay ${DEPOSIT_PERCENT}% to start.` : `We email you the first ideas and the delivery date, and you pay ${DEPOSIT_PERCENT}% to start if you like them.`}` },
   { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'You approve the scripts first. Then we make the shots, voice, music, captions and three hooks per ad. Packs of 10 and 20 come in two halves.' },
-  { t: 'You watch and ask for changes', when: 'Within 7 days', d: 'You see the finished ads with a watermark. One round of changes per ad is included.' },
-  { t: 'You pay the rest and launch', when: 'When you’re happy with them', d: 'You get each ad in three formats, plus the opening, middle and ending as separate files. You or your media buyer publish them.' },
+  { t: 'You watch and ask for changes', when: 'Within 7 days', d: 'One round of changes per ad is included. In bigger packs the ads have a watermark until you pay the rest.' },
+  { t: 'You launch', when: 'When you’re happy with them', d: 'In bigger packs you pay the rest now. You get each ad in three formats, plus the opening, middle and ending as separate files. You or your media buyer publish them.' },
 ];
 const checks = [
   { t: 'The product', d: 'Shape, color and label match your photos in every shot.' },
