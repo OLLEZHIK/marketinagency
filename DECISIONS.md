@@ -304,3 +304,16 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The comparison table is back on the home page**, asked for by the owner, right after the hook block, because the table uses the word "hook" and that block explains it. It is the same component as on `/why-plimvy`, with its own heading and a link to the full page.
 - **No paragraph under the home page headline.** The owner asked to remove it. The headline and the two buttons stay.
 - **The "You pay" row** says "after a free first ad" while the welcome offer is on, because the $100 is paid before the two paid ads are made. With the offer off, the old words come back.
+
+## Phones: one block, one screen, 1 January 2027
+- **The owner's main rule for phones:** a block of the home page fits on one screen, below the sticky header. `--room` in `global.css` is that height; blocks size their pictures from it. It uses `svh`, the height with the browser bars showing, so nothing jumps on scroll.
+- **Measured** at 360×640, 390×664 and 412×780: every home page block fits. On the smallest iPhones (375×553 visible) the first screen, the comparison table and the pricing cards are 20 to 60 px taller than the screen.
+- **Hook block:** the video on the left, the three buttons, the text and "Play full ad" on the right. The timeline strip is left out on phones; the text above says the same.
+- **Sample ads and packs** are a row to swipe, with the next card showing at the edge. The note under the packs is folded on phones under its first sentence, "You don’t pay when you order."
+- **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
+- **The packs come right after "Why order from Plimvy"** on the home page, asked for by the owner. "How it works" and the promises follow further down.
+
+## Home page: packs on forest, a ribbon to drag, 1 January 2027
+- **The packs stand on the forest ground** on the home page (`<Pricing dark />`), because the owner saw the comparison and the packs run into each other. The first order is the lime card, so here lime is also a large surface. `/pricing` keeps the light version: no block above it competes.
+- **Fewer buttons where the two blocks meet:** the comparison on the home page has one button, and "Compare packs" sits under the packs. Phones keep it next to the heading, to stay on one screen.
+- **The ribbon on the first screen still runs by itself** and can be dragged with a finger or a mouse, moved with two arrows or scrolled sideways on a trackpad. It loops both ways and carries on by itself after a pause of 1.5 to 2.5 seconds. With reduced motion it is an ordinary row to scroll.

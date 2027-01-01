@@ -52,8 +52,10 @@ const icon: Record<Mark, { d: string; t: string }> = {
       </tbody>
     </table>
     <div class="cmp__cta">
-      <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
-      {more && <a class="btn btn--line btn--lg" href="/why-plimvy">Compare in detail</a>}
+      {/* Home page: one button only, the packs with their own buttons come right after. */}
+      {more
+        ? <a class="btn btn--line btn--lg" href="/why-plimvy">Compare in detail</a>
+        : <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>}
     </div>
   </div>
 </section>
@@ -113,5 +115,15 @@ const icon: Record<Mark, { d: string; t: string }> = {
     .cmp svg { width: 16px; height: 16px; }
     .compare[data-vs='1'] :is(.c2, .c3), .compare[data-vs='2'] :is(.c1, .c3), .compare[data-vs='3'] :is(.c1, .c2) { display: none; }
     .cmp__cta { margin-top: 2rem; }
+  }
+  @media (max-width: 640px) {
+    .cmp__pick:not([hidden]) { margin-top: 0.75rem; }
+    .cmp { margin-top: 1.5rem; }
+    .cmp th, .cmp td { padding-block: clamp(0.3rem, 1.1svh, 0.6rem); line-height: 1.25; }
+    .cmp thead .c0::before, .cmp tbody tr:last-child .c0::after { height: 10px; }
+    .cmp thead .c0::before { border-radius: 10px 10px 0 0; }
+    .cmp tbody tr:last-child .c0::after { border-radius: 0 0 10px 10px; }
+    .cmp__cta { flex-wrap: nowrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .cmp__cta .btn { min-height: 48px; padding-inline: 0.85rem; font-size: 0.95rem; }
   }
 </style>

@@ -2,17 +2,17 @@
 /** Plan cards. Used on the home page and on /pricing. */
 import { plans } from '../data/pricing';
 import { WELCOME, formatPrice, BOOKING_URL, FREE_AD_PATH, ADS_PER_PLAN, mailto, DEPOSIT_PERCENT } from '../config';
-interface Props { title?: string; more?: boolean }
-const { title = 'Pricing', more = false } = Astro.props;
+interface Props { title?: string; more?: boolean; /** Home page: a forest ground, so the block doesn't run into the comparison above it. */ dark?: boolean }
+const { title = 'Pricing', more = false, dark = false } = Astro.props;
 const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorials', 'AI characters', 'Social content'];
 ---
-<section class="section" id="pricing" aria-labelledby="pricing-title">
-  <div class="container">
+<section class:list={['section', { 'pricing--dark on-dark': dark }]} id="pricing" aria-labelledby="pricing-title">
+  <div class="container plans__box">
     <div class="plans__head">
       <h2 id="pricing-title">{title}</h2>
       {more && <a class="btn btn--line" href="/pricing">Compare packs</a>}
     </div>
-    <ul class="plans">
+    <ul class="plans swipe">
       {plans.map((p) => (
         <li class:list={['plan', { 'plan--featured': p.featured }]}>
           <div class="plan__top">
@@ -26,7 +26,7 @@ const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorial
             {p.points.map((t) => <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{t}</li>)}
           </ul>
           <div class="plan__cta">
-            <a class={`btn ${p.featured ? 'btn--hook' : 'btn--primary'}`} href={`/${p.key}`}>{p.order}</a>
+            <a class={`btn ${p.featured && !dark ? 'btn--hook' : 'btn--primary'}`} href={`/${p.key}`}>{p.order}</a>
             {BOOKING_URL && <a class="btn btn--line" href={BOOKING_URL} target="_blank" rel="noopener">Book a 15-min call</a>}
           </div>
         </li>
@@ -39,10 +39,19 @@ const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorial
         <ul class="plan__points">
           {custom.map((t) => <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{t}</li>)}
         </ul>
-        <div class="plan__cta"><a class="btn btn--primary" href={mailto('Custom project')}>Email us</a></div>
+        <div class="plan__cta"><a class={`btn ${dark ? 'btn--line' : 'btn--primary'}`} href={mailto('Custom project')}>Email us</a></div>
       </li>
     </ul>
-    <p class="plans__note muted">You don’t pay when you order. Send your product, and within one business day we email you the first ideas and the delivery date. {WELCOME.on ? `Your first ${ADS_PER_PLAN.pilot} ads are ${formatPrice(WELCOME.price)} in total, one order per brand. For bigger packs it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.` : `Then it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`} Not sure yet? <a class="text-link" href={FREE_AD_PATH}>Get a free test ad first</a>. No payment, no card.</p>
+    {/* Phones get the same note folded, so the cards and the note stay on one screen. */}
+    {[false, true].map((folded) => {
+      const Box = folded ? 'details' : 'p';
+      const First = folded ? 'summary' : 'span';
+      return (
+        <Box class:list={['plans__note muted', folded ? 'plans__note--phone' : 'plans__note--wide']}>
+          <First>You don’t pay when you order.</First> Send your product, and within one business day we email you the first ideas and the delivery date. {WELCOME.on ? `Your first ${ADS_PER_PLAN.pilot} ads are ${formatPrice(WELCOME.price)} in total, one order per brand. For bigger packs it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.` : `Then it’s ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`} Not sure yet? <a class="text-link" href={FREE_AD_PATH}>Get a free test ad first</a>. No payment, no card.
+        </Box>
+      );
+    })}
   </div>
 </section>
 
@@ -76,5 +85,48 @@ const custom = [`More than ${ADS_PER_PLAN.growth} ads`, 'Explainers and tutorial
   @media (max-width: 620px) {
     .plans { grid-template-columns: minmax(0, 1fr); }
     .plan__for, .plan__price { min-height: 0; }
+  }
+  .plans__note--phone { display: none; }
+
+  /* Forest ground: the featured pack is lime, the two others are light, the custom one is only an outline. */
+  .pricing--dark { background: var(--ink); color: #fff; }
+  .pricing--dark h2, .pricing--dark .plan--custom h3 { color: #fff; }
+  .pricing--dark .plan { color: var(--ink); }
+  .pricing--dark .plan--featured { background: var(--hook); color: var(--on-hook); }
+  .pricing--dark .plan--featured :is(h3, .plan__period, .plan__points svg) { color: inherit; }
+  .pricing--dark .plan--featured .plan__badge { background: var(--ink); color: #fff; }
+  .pricing--dark .plan--custom { background: none; color: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink), #fff 35%); }
+  .pricing--dark .plan:not(.plan--custom) .btn--line { border-color: var(--ink); color: var(--ink); }
+  .pricing--dark .plan:not(.plan--custom) :focus-visible { outline-color: var(--ink); }
+  .pricing--dark .plans__note { color: var(--on-dark-dim); }
+  .pricing--dark .plans__note :is(.text-link, summary) { color: #fff; }
+
+  /* "Compare packs" goes under the packs, away from the buttons of the block above. Phones keep it next to the heading. */
+  @media (min-width: 641px) {
+    .plans__box:has(.plans__head .btn) { display: flex; flex-direction: column; }
+    .plans__box:has(.plans__head .btn) .plans__head { display: contents; }
+    .plans__box:has(.plans__head .btn) h2 { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+    .plans__head .btn { order: 1; align-self: flex-start; margin-top: 1.5rem; }
+  }
+  /* Phones: one pack per screen, swipe for the next. */
+  @media (max-width: 640px) {
+    .plans__head { align-items: center; flex-wrap: nowrap; gap: 1rem; margin-bottom: 1rem; }
+    .plans__head .btn { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+    .plans { gap: 0.6rem; }
+    .plan { width: 88%; max-width: 350px; padding: 0.9rem 1rem; }
+    .plan__top { min-height: 0; }
+    .plan h3 { font-size: 1.45rem; }
+    .plan__for { margin-top: 0.2rem; line-height: 1.35; }
+    .plan__price { margin-top: 0.6rem; }
+    .plan__perad { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-block: 0.2rem 0.6rem; line-height: 1.4; }
+    .plan__perad br { display: none; }
+    .plan__points { padding: 0.7rem 0 0.9rem; gap: 0.4rem; font-size: 0.93rem; line-height: 1.3; }
+    .plans__note { margin-top: 0.25rem; }
+    .plans__note--wide { display: none; }
+    .plans__note--phone { display: block; }
+    .plans__note summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-weight: 650; cursor: pointer; }
+    .plans__note summary::-webkit-details-marker { display: none; }
+    .plans__note summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; }
+    .plans__note[open] summary::after { content: '–'; }
   }
 </style>
