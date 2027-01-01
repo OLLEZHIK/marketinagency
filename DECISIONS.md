@@ -311,3 +311,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Hook block:** the video on the left, the three buttons, the text and "Play full ad" on the right. The timeline strip is left out on phones; the text above says the same.
 - **Sample ads and packs** are a row to swipe, with the next card showing at the edge. The note under the packs is folded on phones under its first sentence, "You don’t pay when you order."
 - **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
+- **The packs come right after "Why order from Plimvy"** on the home page, asked for by the owner. "How it works" and the promises follow further down.
