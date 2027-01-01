@@ -25,7 +25,7 @@ const reel = [
     </div>
   </div>
 
-  <div class="reel" aria-label="Our work">
+  <div class="reel" role="group" aria-label="Our work" data-reel>
     <div class="reel__track">
       {[0, 1].map((copy) => (
         <ul class="reel__set" aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1}>
@@ -39,8 +39,127 @@ const reel = [
       ))}
     </div>
   </div>
-  <p class="container reel__label reel__note">Sample ads. We invented these brands to show our work.</p>
+  <div class="container reel__foot">
+    <p class="reel__label">Sample ads. We invented these brands to show our work.</p>
+    <div class="reel__arrows">
+      <button type="button" data-reel-step="-1" aria-label="Previous ads"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+      <button type="button" data-reel-step="1" aria-label="Next ads"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+    </div>
+  </div>
 </section>
+
+<script>
+  /* The ribbon runs as a CSS animation. Dragging, the arrows and a sideways wheel move that same animation
+     along its time line, so it loops in both directions and carries on from where the visitor left it. */
+  const reel = document.querySelector<HTMLElement>('[data-reel]');
+  const track = reel?.querySelector<HTMLElement>('.reel__track');
+  if (reel && track) {
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    /** Missing with reduced motion: then the ribbon is an ordinary row to scroll. */
+    const anim = () => track.getAnimations()[0];
+    const held = { hover: false, focus: false, drag: false, glide: false };
+    let frame = 0;
+    let wait = 0;
+
+    const sync = () => {
+      const a = anim();
+      if (!a) return;
+      if (Object.values(held).some(Boolean)) a.pause(); else a.play();
+    };
+    /** Moves the ribbon by `px`: positive shows the next ads. */
+    const move = (px: number) => {
+      const a = anim();
+      if (!a) return;
+      const loop = Number(a.effect!.getTiming().duration);
+      const t = Number(a.currentTime ?? 0) + (px / (track.offsetWidth / 2)) * loop;
+      a.currentTime = ((t % loop) + loop) % loop;
+    };
+    const stopGlide = () => { cancelAnimationFrame(frame); clearTimeout(wait); held.glide = false; };
+    /** Slides `px` further and slows down, then the ribbon runs on by itself after `rest` ms. */
+    const glide = (px: number, rest: number) => {
+      stopGlide();
+      held.glide = true;
+      sync();
+      let from = 0;
+      let done = 0;
+      const step = (now: number) => {
+        from ||= now;
+        const p = Math.min((now - from) / 450, 1);
+        const at = px * (1 - (1 - p) ** 3);
+        move(at - done);
+        done = at;
+        if (p < 1) frame = requestAnimationFrame(step);
+        else wait = window.setTimeout(() => { held.glide = false; sync(); }, rest);
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-reel-step]').forEach((b) => b.addEventListener('click', () => {
+      const [one, two] = track.querySelectorAll<HTMLElement>('.reel__item');
+      const px = Number(b.dataset.reelStep) * (two.offsetLeft - one.offsetLeft) * (innerWidth > 640 ? 2 : 1);
+      if (anim()) glide(px, 2500); else reel.scrollBy({ left: px });
+    }));
+
+    let id = -1;
+    let startX = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let speed = 0;
+    let dragged = false;
+    reel.addEventListener('pointerdown', (e) => {
+      dragged = false;
+      if (e.button !== 0 || !e.isPrimary || !anim()) return;
+      id = e.pointerId;
+      startX = lastX = e.clientX;
+      lastT = e.timeStamp;
+      speed = 0;
+      stopGlide();
+      held.drag = true;
+      sync();
+    });
+    addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id) return;
+      if (!dragged) {
+        if (Math.abs(e.clientX - startX) < 6) return;
+        dragged = true;
+        reel.setPointerCapture(id);
+        reel.classList.add('is-dragged');
+      }
+      const dx = lastX - e.clientX;
+      move(dx);
+      speed = 0.6 * (dx / Math.max(e.timeStamp - lastT, 1)) + 0.4 * speed;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+    });
+    const end = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      held.drag = false;
+      reel.classList.remove('is-dragged');
+      if (dragged) glide(e.timeStamp - lastT < 80 ? Math.max(-500, Math.min(500, speed * 150)) : 0, 1500);
+      else sync();
+      setTimeout(() => { dragged = false; });
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+    /* A drag that ends on a card must not open it. */
+    reel.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+    reel.addEventListener('dragstart', (e) => e.preventDefault());
+    reel.addEventListener('wheel', (e) => {
+      if (!anim() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      stopGlide();
+      move(e.deltaX);
+      glide(0, 1500);
+    }, { passive: false });
+
+    /* Mouse only: after a tap, phones keep the hover on. */
+    reel.addEventListener('pointerenter', (e) => { if (fine.matches && e.pointerType === 'mouse') { held.hover = true; sync(); } });
+    reel.addEventListener('pointerleave', () => { held.hover = false; sync(); });
+    reel.addEventListener('focusin', () => { held.focus = reel.matches(':has(:focus-visible)'); sync(); });
+    reel.addEventListener('focusout', () => { held.focus = false; sync(); });
+  }
+</script>
 
 <style>
   .hero { background: var(--ink); color: #fff; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
@@ -50,7 +169,8 @@ const reel = [
   .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
 
   /* Ribbon of work: moves on its own, pauses on hover or focus, stops for reduced motion. */
-  .reel { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .reel { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .reel.is-dragged, .reel.is-dragged :global(a) { cursor: grabbing; }
   /* Cards fade out at the edges, so no caption is cut mid-word. Overlays, not a mask: a mask over moving video is slow on phones. */
   .reel::before, .reel::after {
     content: ''; position: absolute; inset-block: 0; left: 0; z-index: 3; width: clamp(28px, 8vw, 130px); pointer-events: none;
@@ -64,14 +184,21 @@ const reel = [
   .reel__set { display: flex; gap: clamp(0.75rem, 1.5vw, 1.25rem); padding: 0 clamp(0.375rem, 0.75vw, 0.625rem); list-style: none; margin: 0; }
   .reel__item { width: clamp(150px, 15vw, 228px); flex: none; display: grid; gap: 0.6rem; }
   .reel__label { font-size: 0.85rem; color: var(--on-dark-dim); line-height: 1.3; }
-  .reel__note { margin-top: 1.25rem; }
+  .reel__foot { margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .reel__arrows { display: flex; gap: 0.5rem; }
+  .reel__arrows button {
+    width: 44px; height: 44px; padding: 0; display: grid; place-items: center; cursor: pointer;
+    border: 2px solid color-mix(in srgb, var(--ink), #fff 45%); border-radius: var(--r); background: none; color: #fff;
+  }
+  @media (hover: hover) { .reel__arrows button:hover { background: #fff; border-color: #fff; color: var(--ink); } }
+  @media (scripting: none) { .reel__arrows { display: none; } }
   .reel__label strong { color: #fff; font-weight: 700; }
   /* Wide screens: nine cards must still be wider than the window, or the loop shows a gap. */
   @media (min-width: 2000px) { .reel__item { width: 12vw; } }
   @keyframes reel { to { transform: translateX(-50%); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .reel { overflow-x: auto; padding-inline: var(--gutter); }
+    .reel { touch-action: auto; overflow-x: auto; padding-inline: var(--gutter); }
     .reel::before, .reel::after { display: none; }
     .reel__track { animation: none; }
     .reel__set[aria-hidden] { display: none; }
@@ -83,10 +210,10 @@ const reel = [
     .hero__actions { flex-wrap: nowrap; gap: 0.6rem; }
     .hero__actions .btn { min-height: 50px; padding-inline: 1rem; font-size: 1rem; }
     .reel { margin-top: 1.25rem; }
-    .reel__note { margin-top: 0.75rem; }
+    .reel__foot { margin-top: 0.6rem; }
     .reel__label { font-size: 0.8rem; }
     /* The ribbon takes the height that is left under the text. */
-    .reel__item { width: clamp(104px, calc((var(--room) - 328px) * 9 / 16), 180px); }
+    .reel__item { width: clamp(104px, calc((var(--room) - 348px) * 9 / 16), 180px); }
     .reel__track { animation-duration: 36s; }
   }
 </style>

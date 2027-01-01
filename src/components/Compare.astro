@@ -52,8 +52,10 @@ const icon: Record<Mark, { d: string; t: string }> = {
       </tbody>
     </table>
     <div class="cmp__cta">
-      <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
-      {more && <a class="btn btn--line btn--lg" href="/why-plimvy">Compare in detail</a>}
+      {/* Home page: one button only, the packs with their own buttons come right after. */}
+      {more
+        ? <a class="btn btn--line btn--lg" href="/why-plimvy">Compare in detail</a>
+        : <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>}
     </div>
   </div>
 </section>

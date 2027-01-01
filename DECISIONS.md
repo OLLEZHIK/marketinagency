@@ -312,3 +312,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Sample ads and packs** are a row to swipe, with the next card showing at the edge. The note under the packs is folded on phones under its first sentence, "You don’t pay when you order."
 - **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
 - **The packs come right after "Why order from Plimvy"** on the home page, asked for by the owner. "How it works" and the promises follow further down.
+
+## Home page: packs on forest, a ribbon to drag, 1 January 2027
+- **The packs stand on the forest ground** on the home page (`<Pricing dark />`), because the owner saw the comparison and the packs run into each other. The first order is the lime card, so here lime is also a large surface. `/pricing` keeps the light version: no block above it competes.
+- **Fewer buttons where the two blocks meet:** the comparison on the home page has one button, and "Compare packs" sits under the packs. Phones keep it next to the heading, to stay on one screen.
+- **The ribbon on the first screen still runs by itself** and can be dragged with a finger or a mouse, moved with two arrows or scrolled sideways on a trackpad. It loops both ways and carries on by itself after a pause of 1.5 to 2.5 seconds. With reduced motion it is an ordinary row to scroll.
