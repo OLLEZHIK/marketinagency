@@ -1,16 +1,18 @@
 ---
 /*
- * Plimvy vs. the usual alternatives. Qualitative on purpose: no invented
+ * Plimvy vs. the usual alternatives. Used on the home page and on /why-plimvy. Qualitative on purpose: no invented
  * prices or timings for other people's services.
  */
-import { FREE_AD_PATH } from '../config';
+import { FREE_AD_PATH, WELCOME } from '../config';
+interface Props { title?: string; more?: boolean; plain?: boolean }
+const { title = 'Plimvy and the alternatives', more = false, plain = false } = Astro.props;
 type Mark = 'yes' | 'part' | 'no';
 const cols = ['Plimvy', 'AI tools', 'Freelancer', 'Agency'];
 const rows: { k: string; v: [Mark, string][] }[] = [
   { k: 'Who does the work', v: [['yes', 'We do, start to finish'], ['no', 'You, with a tool'], ['yes', 'The freelancer'], ['yes', 'A team']] },
   { k: 'Your product', v: [['yes', 'Checked in every frame'], ['no', 'Often a lookalike'], ['yes', 'Yes'], ['yes', 'Yes']] },
   { k: 'Hooks', v: [['yes', '3 per ad, included'], ['no', 'You make them'], ['part', 'Usually extra'], ['part', 'Usually extra']] },
-  { k: 'You pay', v: [['yes', 'Fixed price, most of it after you see the ads'], ['part', 'Credits'], ['part', 'Per hour or project'], ['part', 'Retainer']] },
+  { k: 'You pay', v: [['yes', WELCOME.on ? 'Fixed price, after a free first ad' : 'Fixed price, most of it after you see the ads'], ['part', 'Credits'], ['part', 'Per hour or project'], ['part', 'Retainer']] },
   { k: 'Your time', v: [['yes', 'Send a link'], ['no', 'You do the work'], ['part', 'Briefs and reviews'], ['part', 'Calls and approvals']] },
 ];
 const icon: Record<Mark, { d: string; t: string }> = {
@@ -19,9 +21,9 @@ const icon: Record<Mark, { d: string; t: string }> = {
   no: { d: 'M7 7l10 10M17 7L7 17', t: 'No' },
 };
 ---
-<section class="section compare" aria-labelledby="compare-title" data-compare data-vs="1">
+<section class:list={['section compare', { 'compare--plain': plain }]} aria-labelledby="compare-title" data-compare data-vs="1">
   <div class="container">
-    <h2 id="compare-title">Plimvy and the alternatives</h2>
+    <h2 id="compare-title">{title}</h2>
     <div class="cmp__pick" role="group" aria-label="Compare Plimvy with" hidden>
       {cols.slice(1).map((c, i) => <button type="button" data-vs-pick={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
     </div>
@@ -49,7 +51,10 @@ const icon: Record<Mark, { d: string; t: string }> = {
         ))}
       </tbody>
     </table>
-    <a class="btn btn--primary btn--lg cmp__cta" href={FREE_AD_PATH}>Get a free test ad</a>
+    <div class="cmp__cta">
+      <a class="btn btn--primary btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
+      {more && <a class="btn btn--line btn--lg" href="/why-plimvy">Compare in detail</a>}
+    </div>
   </div>
 </section>
 
@@ -67,6 +72,8 @@ const icon: Record<Mark, { d: string; t: string }> = {
 
 <style>
   .compare { background: var(--mist); }
+  /* Home page: the next block is already on the pale green. */
+  .compare--plain { background: none; }
   .cmp__pick { display: none; }
   .cmp { width: 100%; margin-top: clamp(3rem, 5vw, 4.5rem); border-collapse: separate; border-spacing: 0; table-layout: fixed; }
   .cmp th, .cmp td { text-align: left; vertical-align: middle; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--line); line-height: 1.35; }
@@ -87,7 +94,7 @@ const icon: Record<Mark, { d: string; t: string }> = {
   .cmp tbody tr:last-child .c0::after { top: 100%; border-radius: 0 0 16px 16px; }
   .cmp tbody tr:last-child > * { border-bottom-color: transparent; }
   .cmp tbody tr:last-child .c0 { border-bottom-color: var(--ink); }
-  .cmp__cta { margin-top: 3.25rem; }
+  .cmp__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 3.25rem; }
 
   /* Phones: Plimvy against one alternative at a time. */
   @media (max-width: 900px) {

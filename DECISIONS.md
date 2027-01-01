@@ -299,3 +299,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Starter lost its "Recommended" badge** while the offer is on. At $80 per ad next to about $33 it can't be the first thing we recommend.
 - **No watermark step in the welcome offer**, because the $100 is paid before the two ads are made. It is refundable until the client approves the scripts.
 - **The home page headline** is now "We turn your image ads into video ads." Many brands on the outreach list run mostly still ads, so it names what they already have. A product link alone is still enough. `public/og.png` is redrawn to match.
+
+## Home page: comparison and hero, 1 January 2027
+- **The comparison table is back on the home page**, asked for by the owner, right after the hook block, because the table uses the word "hook" and that block explains it. It is the same component as on `/why-plimvy`, with its own heading and a link to the full page.
+- **No paragraph under the home page headline.** The owner asked to remove it. The headline and the two buttons stay.
+- **The "You pay" row** says "after a free first ad" while the welcome offer is on, because the $100 is paid before the two paid ads are made. With the offer off, the old words come back.

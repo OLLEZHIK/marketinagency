@@ -1,7 +1,7 @@
 ---
 import PhoneVideo from './PhoneVideo.astro';
 import { projectBySlug } from '../data/work';
-import { FREE_AD_PATH, FREE_AD_TIME, WELCOME, formatPrice } from '../config';
+import { FREE_AD_PATH } from '../config';
 
 /* Ribbon: single ads and the products with three hooks, mixed so the same product never
    comes twice in a row, also where the loop starts again. */
@@ -18,12 +18,9 @@ const reel = [
 <section class="hero on-dark" aria-labelledby="hero-title">
   <div class="container hero__copy">
     <h1 id="hero-title">We turn your image ads into video ads.</h1>
-    <div class="hero__row">
-      <p class="hero__lead">For e-commerce brands on Meta and TikTok. Send an ad you already run, or just a product link. AI makes the shots, people check every ad. Your first ad is free and takes {FREE_AD_TIME}.{WELCOME.on && ` Like it? Two more are ${formatPrice(WELCOME.price)}.`}</p>
-      <div class="hero__actions">
-        <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
-        <a class="btn btn--line btn--lg" href="#work">See the work</a>
-      </div>
+    <div class="hero__actions">
+      <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
+      <a class="btn btn--line btn--lg" href="#work">See the work</a>
     </div>
   </div>
 
@@ -48,8 +45,6 @@ const reel = [
   .hero { background: var(--ink); color: #fff; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
   .hero h1 { color: #fff; max-width: 21ch; font-size: clamp(2.4rem, 1.3rem + 4.2vw, 5.1rem); line-height: 0.98; }
   .hero__copy { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
-  .hero__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; }
-  .hero__lead { font-size: var(--step-1); line-height: 1.45; color: var(--on-dark); max-width: 44ch; }
   .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
 
   /* Ribbon of work: moves on its own, pauses on hover or focus, stops for reduced motion. */
@@ -80,7 +75,6 @@ const reel = [
     .reel__set[aria-hidden] { display: none; }
   }
   @media (max-width: 640px) {
-    .hero__lead { font-size: 1.05rem; }
     .reel__item { width: 42vw; max-width: 180px; }
     .reel__track { animation-duration: 36s; }
   }

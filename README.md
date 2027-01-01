@@ -26,6 +26,7 @@ People on `/team` are in `src/data/team.ts`, their photos in `public/team/`. Whi
 | `/faq` and the question blocks on other pages | `src/data/faq.ts`; pages pick questions by `id` |
 | `/performance` | `src/data/performance.ts` (facts, numbers and their sources) and the page file |
 | `/how-it-works`, `/why-plimvy` | the page files in `src/pages` |
+| The comparison table on the home page and `/why-plimvy` | `src/components/Compare.astro` |
 | `/work`, `/work/<slug>` | `src/data/work.ts` |
 
 Old `/industries/*` addresses redirect to `/work` in `worker/index.ts`, next to `/sitemap.xml` and `/contact`.
@@ -39,6 +40,7 @@ Everything lives in **`src/config.ts`**. Nothing else needs editing.
 | Setting | What it does |
 |---|---|
 | `PRICES`, `ADS_PER_PLAN` | Plan prices and ad counts. Per-ad prices on the pricing cards are computed from these. |
+| `WELCOME` | The welcome offer: a brand's first 3 ads for $100. `on: false` brings back the regular pilot on every page, in the terms and in the emails. |
 | `FREE_AD_TIME` | When the free ad arrives ("2 business days"). Used everywhere it is promised. |
 | `AD_LENGTH` | Length of a paid ad ("10 to 30 seconds"). Used in the FAQ and the terms. |
 | `FREE_AD_FORM_URL` | Paste the Tally share link (`https://tally.so/r/XXXX`). Empty = `/free-ad` shows an email button with a prefilled subject instead of the form. |
