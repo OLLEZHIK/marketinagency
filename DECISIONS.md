@@ -311,6 +311,7 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Hook block:** the video on the left, the three buttons, the text and "Play full ad" on the right. The timeline strip is left out on phones; the text above says the same.
 - **Sample ads and packs** are a row to swipe, with the next card showing at the edge. The note under the packs is folded on phones under its first sentence, "You don’t pay when you order."
 - **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
+- **The packs come right after "Why order from Plimvy"** on the home page, asked for by the owner. "How it works" and the promises follow further down.
 
 ## Online stores and local services, 1 January 2027
 - **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right under the top.
