@@ -9,15 +9,15 @@ const details = companyDetails();
   <p>These terms cover the video work {BRAND} makes for you. “We” means {company}{details && COMPANY_LEGAL_NAME ? ` (${details})` : ''}. “You” means the business ordering the work. We’ve kept them short and plain. If anything is unclear, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> before you order.</p>
 
   <h2>1. What we make</h2>
-  <p>An “ad” is one creative concept, {AD_LENGTH} long depending on the type of ad, delivered with three visually different opening hooks and in three aspect ratios (9:16, 4:5 and 1:1). We also deliver the hook, body and call to action as separate files. Every ad is generated with AI from the product photos and information you give us; there are no human actors or shoots.</p>
+  <p>An “ad” is one creative concept, {AD_LENGTH} long depending on the type of ad, delivered with three visually different opening hooks and in three aspect ratios (9:16, 4:5 and 1:1). We also deliver the hook, body and call to action as separate files. Every ad is generated with AI from the photos and information you give us; there are no human actors or shoots.</p>
   <p>The free 10-second ad is a sample. It is free, you are not obliged to buy anything, and you may use it.</p>
-  {WELCOME.on && <p><strong>Welcome offer.</strong> On its first order, a brand can get {ADS_PER_PLAN.pilot} ads for {formatPrice(WELCOME.price)}: the free 10-second sample and two more ads, {WELCOME.adLength} each. The offer can be used once per brand. After that the Pilot price is {formatPrice(PRICES.pilot)}. Hooks, aspect ratios, separate files and revisions apply to the two paid ads, not to the sample.</p>}
+  {WELCOME.on && <p><strong>Welcome offer.</strong> On its first order, a business can get {ADS_PER_PLAN.pilot} ads for {formatPrice(WELCOME.price)}: the free 10-second sample and two more ads, {WELCOME.adLength} each. The offer can be used once per business. After that the Pilot price is {formatPrice(PRICES.pilot)}. Hooks, aspect ratios, separate files and revisions apply to the two paid ads, not to the sample.</p>}
 
   <h2>2. Delivery</h2>
   <ul>
     <li>Free sample: within {FREE_AD_TIME} of receiving what we need. We make a limited number each week; if the week is full, we reply with a later date.</li>
-    {WELCOME.on && <li>Welcome offer: the two paid ads to review within 5 business days of your payment and receiving your product materials.</li>}
-    <li>Pilot: finished ads to review within 5 business days of your first payment and receiving your product materials.</li>
+    {WELCOME.on && <li>Welcome offer: the two paid ads to review within 5 business days of your payment and receiving your materials.</li>}
+    <li>Pilot: finished ads to review within 5 business days of your first payment and receiving your materials.</li>
     <li>Packs of 10 and 20 ads: finished ads to review in two equal halves, on dates we confirm by email before you pay.</li>
     <li>Clean files: within one business day of the payment for them.</li>
   </ul>
@@ -36,14 +36,14 @@ const details = companyDetails();
   </ul>
   <p><strong>Refund of the first payment.</strong> We send the scripts before we make the ads. You can cancel until you approve them, and we refund the first payment in full. After approval it covers the work and is not refunded.</p>
   <p><strong>Finished ads.</strong> We show you finished ads with a watermark. If you decide not to take them, you do not owe the rest. We keep the first payment and the ads stay ours. If we do not hear from you within 14 days of showing you the ads or your changes, the order closes in the same way.</p>
-  <p><strong>If your product does not look right.</strong> If we cannot make your product look right in an ad, you do not pay for that ad, and we refund its share of the first payment.</p>
+  <p><strong>If your product or work does not look right.</strong> If we cannot make your product, or the work in your photos, look right in an ad, you do not pay for that ad, and we refund its share of the first payment.</p>
   <p><strong>Packs of 10 and 20 ads.</strong> You approve and pay for each half separately. You can stop after the first half. If you stop before approving the scripts for the second half, we refund the part of the first payment that belongs to it.</p>
 
   <h2>5. Usage rights</h2>
   <p>Once an ad is fully paid for, its files and all the rights we hold in it are yours. You can use, edit and publish it worldwide, for paid and organic purposes, with no time limit. Music and AI voiceovers we include are licensed for advertising use. Until an ad is fully paid for, it remains ours. You may use the watermarked version only to review it. You may not publish it, run it as an ad, edit it, remove the watermark or give it to others to use. We may show your ads in our portfolio only with your written permission. Checking the portfolio box in our request form counts as that permission.</p>
 
   <h2>6. Your materials and your claims</h2>
-  <p>You confirm that you have the right to give us the product photos, logos and other materials you send. You are responsible for the claims your ads make (for example health, performance or pricing claims) and for approving them before you run them. Tell us anything you cannot claim; we follow your instructions.</p>
+  <p>You confirm that you have the right to give us the photos, logos and other materials you send. You are responsible for the claims your ads make (for example health, performance, licensing or pricing claims) and for approving them before you run them. Tell us anything you cannot claim; we follow your instructions.</p>
 
   <h2>7. AI disclosure and labeling</h2>
   <p>All ads are AI-generated. Our AI presenters demonstrate your product; they never pretend to be real customers or give testimonials. Platforms such as Meta and TikTok may require you to label AI-generated content; we tell you where a label is likely needed, and you are responsible for applying it when you publish.</p>

@@ -1,4 +1,5 @@
 import { WELCOME, FREE_AD_TIME, PRICES, DEPOSIT_PERCENT, PARTS, ADS_PER_PLAN, formatPrice } from '../config';
+import type { Audience } from './audiences';
 
 export interface Plan {
   key: keyof typeof PRICES;
@@ -53,6 +54,7 @@ const welcomePilot: Plan = {
   extras: null, featured: true, badge: 'Welcome offer', order: `Get ${ADS_PER_PLAN.pilot} ads for ${formatPrice(WELCOME.price)}`,
 };
 
+/** Packs for online stores. Local services get the same packs and prices in their own words, see plansFor. */
 export const plans: Plan[] = [
   WELCOME.on ? welcomePilot : {
     key: 'pilot', name: 'Pilot', price: formatPrice(PRICES.pilot), priceLong: formatPrice(PRICES.pilot), period: 'total',
@@ -77,3 +79,10 @@ export const plans: Plan[] = [
     extras: 'Free new hooks for the 3 ads that do worst', featured: false, badge: null, order: `Order ${ADS_PER_PLAN.growth} ads`,
   },
 ];
+
+const forServices: Record<Plan['key'], string> = {
+  pilot: WELCOME.on ? plans[0].for : 'Try us on one service.',
+  starter: 'For a few services, or one big season.',
+  growth: 'For companies with many services or areas.',
+};
+export const plansFor = (a: Audience): Plan[] => (a === 'stores' ? plans : plans.map((p) => ({ ...p, for: forServices[p.key] })));

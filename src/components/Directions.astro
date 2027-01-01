@@ -1,0 +1,41 @@
+---
+/** Home: the visitor picks a page, online stores or local services. */
+import { audiences, audienceKeys } from '../data/audiences';
+---
+<section class="section" id="who" aria-labelledby="who-title">
+  <div class="container">
+    <h2 id="who-title">What do you run?</h2>
+    <ul class="dir">
+      {audienceKeys.map((a) => {
+        const { name, href, card } = audiences[a];
+        return (
+          <li class={`is-card dir--${a}`}>
+            <h3><a class="card-link" href={href}>{name}</a></h3>
+            <p class="dir__text">{card.text}</p>
+            <dl>
+              <div><dt>You send</dt><dd>{card.send}</dd></div>
+              <div><dt>The ad shows</dt><dd>{card.goal}</dd></div>
+            </dl>
+            <span class={`btn ${a === 'stores' ? 'btn--hook' : 'btn--primary'}`} aria-hidden="true">See ads for {name.toLowerCase()}</span>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dir { list-style: none; padding: 0; margin-top: clamp(1.75rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .dir li { display: grid; gap: 1rem; align-content: start; justify-items: start; grid-template-rows: auto auto 1fr auto; padding: clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 16px; }
+  .dir--stores { background: var(--ink); color: #fff; }
+  .dir--services { background: var(--pink); }
+  .dir h3 { font-size: var(--step-3); line-height: 1.05; color: inherit; }
+  .dir__text { font-size: var(--step-1); line-height: 1.45; max-width: 30ch; }
+  .dir dl { width: 100%; margin-block: 0.5rem 1rem; }
+  .dir dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 0.8rem 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .dir dt { font-weight: 700; }
+  .dir dd { margin: 0; }
+  .dir--stores :focus-visible { outline-color: var(--hook); }
+  @media (max-width: 760px) { .dir { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 420px) { .dir dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

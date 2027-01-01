@@ -2,7 +2,7 @@
  * Emails about a new lead, sent with the Cloudflare `send_email` binding.
  * Runs after the lead is saved and never throws: a failed email leaves a log line and `leads.email_status`.
  */
-import { WELCOME, formatPrice, BRAND, CONTACT_EMAIL, DEPOSIT_PERCENT, DOMAIN, FREE_AD_TIME, payUrl } from '../src/config';
+import { WELCOME, formatPrice, BRAND, CONTACT_EMAIL, DEPOSIT_PERCENT, DOMAIN, FREE_AD_TIME, LOCAL_PREFIX, payUrl } from '../src/config';
 
 export interface Lead {
   id: number;
@@ -72,7 +72,7 @@ async function notifyOwner(env: EmailEnv, lead: Lead) {
     ['Name', lead.name],
     ['Email', lead.email],
     ['Website', lead.website],
-    ['Product', lead.product_url],
+    [lead.plan.startsWith(LOCAL_PREFIX) ? 'Photos' : 'Product', lead.product_url],
     ['Ad platforms', lead.platforms],
     ['Monthly ad spend', lead.ad_spend],
     ['May show in portfolio', lead.portfolio_ok ? 'yes' : 'no'],
@@ -91,17 +91,19 @@ async function notifyOwner(env: EmailEnv, lead: Lead) {
 
 /** Repeats only the links, not the free text, so the form can't be used to send someone else's message. */
 function confirmToLead(env: EmailEnv, lead: Lead) {
-  const order = lead.plan !== 'free';
+  const local = lead.plan.startsWith(LOCAL_PREFIX);
+  const plan = lead.plan.replace(LOCAL_PREFIX, '');
+  const order = plan !== 'free';
   const pay = payUrl(lead.plan, lead.email, lead.id);
-  const welcome = WELCOME.on && lead.plan === 'pilot';
+  const welcome = WELCOME.on && plan === 'pilot';
   return env.EMAIL.send({
     from: FROM,
     to: lead.email,
     replyTo: CONTACT_EMAIL,
-    subject: order ? `We got your ${lead.plan} request` : 'We got your product',
+    subject: order ? `We got your ${plan} request` : local ? 'We got your request' : 'We got your product',
     text: [
       'Thank you. This is what we received:',
-      `Website: ${lead.website}\nProduct: ${lead.product_url}`,
+      `Website: ${lead.website}${lead.product_url && `\n${local ? 'Photos' : 'Product'}: ${lead.product_url}`}`,
       pay
         ? `If you haven’t paid yet, this is your payment page:\n${pay}\nPrefer a bank transfer? Reply and we’ll send an invoice.`
         : '',

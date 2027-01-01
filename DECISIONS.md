@@ -304,3 +304,14 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The comparison table is back on the home page**, asked for by the owner, right after the hook block, because the table uses the word "hook" and that block explains it. It is the same component as on `/why-plimvy`, with its own heading and a link to the full page.
 - **No paragraph under the home page headline.** The owner asked to remove it. The headline and the two buttons stay.
 - **The "You pay" row** says "after a free first ad" while the welcome offer is on, because the $100 is paid before the two paid ads are made. With the offer off, the old words come back.
+
+## Online stores and local services, 1 January 2027
+- **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right under the top.
+- **Not to be published before there are sample ads for services.** The owner doesn't want empty pages on the live site. An ad with `audience: 'services'` in `src/data/work.ts` appears at the top of `/local-services` by itself.
+- **The headline about image ads moved to `/online-stores`.** A roofer rarely has image ads to turn into video. The home page says "Video ads for your business."
+- **Same packs and prices for both**, shown separately: each page has its own set, the home page and `/pricing` have a switch. Only the line under the price, the order links and the form differ.
+- **Forms for services** ask for a website or business page, the service, the area, and an optional link to photos. Order pages live under `/local-services/`, and a switch above every form leads to the other kind.
+- **No new database columns.** Leads from services have `plan` starting with `local-` and the service and area as the first lines of the note. This way the release needs no database change that could be forgotten and lose leads.
+- **Services menu became "Online stores"**, because the three ad types are about products. `/services` keeps its address.
+- **No made-up finished jobs:** the FAQ says shots of finished work are built from the client's photos.
+- **Phone menu below 1080 px** (was 980), because the top menu has one more item.

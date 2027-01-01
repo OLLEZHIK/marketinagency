@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoToAd from '../components/PhotoToAd.astro';
+import WhatYouGet from '../components/WhatYouGet.astro';
+import WhatWeMake from '../components/WhatWeMake.astro';
+import Steps from '../components/Steps.astro';
+import Pricing from '../components/Pricing.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { FREE_AD_TIME } from '../config';
+---
+<Base
+  title="Video ads for online stores — Plimvy"
+  description={`We turn your image ads and product photos into video ads for Meta and TikTok. Three hooks in every ad, fixed prices, a free test ad in ${FREE_AD_TIME}.`}
+  image="/og/online-stores.png"
+>
+  <PageHero
+    title="We turn your image ads into video ads."
+    lead="Send an ad you already run, or just a product link. AI makes the shots, people check every ad."
+    second={{ href: '/work', label: 'See the work' }}
+    projects={['dewlin', 'tundro']}
+  />
+  <PhotoToAd />
+  <WhatWeMake />
+  <WhatYouGet />
+  <Steps audience="stores" />
+  <Pricing title="Packs for online stores" audience="stores" more />
+  <FAQ ids={['my-product', 'one-ad', 'need', 'products', 'usage', 'refund']} />
+  <CTA audience="stores" />
+</Base>

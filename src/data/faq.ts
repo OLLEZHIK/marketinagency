@@ -57,7 +57,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'process', title: 'Working together',
     items: [
       { id: 'need', q: 'What do you need from me?', a: [
-        'A link to the product, your photos, your current offer, and any claims you can’t make. Ads you like are welcome but not required.',
+        'A link to your product or your website, your photos, your current offer, and any claims you can’t make. Ads you like are welcome but not required.',
       ] },
       { id: 'scripts', q: 'Do you write the scripts?', a: [
         'Yes. You approve them before we make anything. If you or your agency already have a strategy, we follow it.',
@@ -73,11 +73,29 @@ export const faqGroups: FaqGroup[] = [
       { id: 'late', q: 'What if you are late?', a: [
         'If your ads aren’t ready to watch on the agreed date because of us, we add 2 extra ads at no charge. If your materials or approval come late, the date moves by the same amount.',
       ] },
-      { id: 'call', q: 'Do we need a call?', a: ['No. You can send a product link today and do the rest by email.'] },
+      { id: 'call', q: 'Do we need a call?', a: ['No. You can send a link today and do the rest by email.'] },
       { id: 'agency', q: 'Can you work with my agency or media buyer?', a: [
         'Yes. They can send the brief and get the files directly. We make the ads and leave the media plan to them.',
       ] },
       { id: 'run-ads', q: 'Do you run the ads too?', a: ['No. We make the ads. You or your media buyer publish them and manage the budget.'] },
+    ],
+  },
+  {
+    id: 'local', title: 'Local services',
+    items: [
+      { id: 'local-real', q: 'Will the ad show my real work?', a: [
+        'Yes, if you send photos. We build the shots from them: your finished jobs, your van, your uniform. The scenes around them are made with AI.',
+        'We don’t make up a finished job and present it as yours.',
+      ] },
+      { id: 'local-photos', q: 'What if I don’t have good photos?', a: [
+        'Phone photos taken in daylight are fine. If you have none, the ad can show the problem you fix and your offer instead.',
+      ] },
+      { id: 'local-website', q: 'I don’t have a website. Can I still order?', a: [
+        'Yes. Send a link to your Facebook page, Instagram or Google Business Profile.',
+      ] },
+      { id: 'local-claims', q: 'Can the ad say I’m licensed and insured?', a: [
+        'Yes, if you are. Tell us in the form. You approve every claim in the script before we make the ad.',
+      ] },
     ],
   },
   {
@@ -91,7 +109,7 @@ export const faqGroups: FaqGroup[] = [
       ...(WELCOME.on ? [{ id: 'welcome', q: 'How does the welcome offer work?', a: [
         `You get ${ADS_PER_PLAN.pilot} ads for ${first} on your first order. The first one is the free 10-second test ad. Watch it, and if you like it, pay ${first} and we make two more.`,
         `Those two are ${WELCOME.adLength} each. Both come with three hooks, three formats, separate files and one round of changes, ready in ${plan('pilot').delivery}.`,
-        `It’s one per brand. After that a pilot of ${ADS_PER_PLAN.pilot} ads is ${formatPrice(PRICES.pilot)}.`,
+        `It’s one per business. After that a pilot of ${ADS_PER_PLAN.pilot} ads is ${formatPrice(PRICES.pilot)}.`,
       ] }] : []),
       { id: 'which-plan', q: 'Which pack should I start with?', a: [
         `Start with the pilot if you want to see how we work on a real order: ${plan('pilot').ads} for ${plan('pilot').price}${WELCOME.on ? ' the first time' : ''}.`,
