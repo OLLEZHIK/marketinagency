@@ -49,4 +49,11 @@ const steps = [
     .steps li { border-top: 0; padding: 0 0 2rem 1.75rem; }
     .steps li::before { top: 2px; left: -10px; }
   }
+  @media (max-width: 640px) {
+    .how__head { align-items: center; flex-wrap: nowrap; gap: 1rem; margin-bottom: 1.25rem; }
+    .how__head .btn { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+    .steps li { gap: 0.2rem; padding-bottom: clamp(0.8rem, 2.6svh, 1.75rem); }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps p { line-height: 1.4; }
+  }
 </style>

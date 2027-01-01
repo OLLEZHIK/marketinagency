@@ -305,6 +305,13 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **No paragraph under the home page headline.** The owner asked to remove it. The headline and the two buttons stay.
 - **The "You pay" row** says "after a free first ad" while the welcome offer is on, because the $100 is paid before the two paid ads are made. With the offer off, the old words come back.
 
+## Phones: one block, one screen, 1 January 2027
+- **The owner's main rule for phones:** a block of the home page fits on one screen, below the sticky header. `--room` in `global.css` is that height; blocks size their pictures from it. It uses `svh`, the height with the browser bars showing, so nothing jumps on scroll.
+- **Measured** at 360×640, 390×664 and 412×780: every home page block fits. On the smallest iPhones (375×553 visible) the first screen, the comparison table and the pricing cards are 20 to 60 px taller than the screen.
+- **Hook block:** the video on the left, the three buttons, the text and "Play full ad" on the right. The timeline strip is left out on phones; the text above says the same.
+- **Sample ads and packs** are a row to swipe, with the next card showing at the edge. The note under the packs is folded on phones under its first sentence, "You don’t pay when you order."
+- **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
+
 ## Online stores and local services, 1 January 2027
 - **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right under the top.
 - **Not to be published before there are sample ads for services.** The owner doesn't want empty pages on the live site. An ad with `audience: 'services'` in `src/data/work.ts` appears at the top of `/local-services` by itself.
@@ -315,3 +322,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Services menu became "Online stores"**, because the three ad types are about products. `/services` keeps its address.
 - **No made-up finished jobs:** the FAQ says shots of finished work are built from the client's photos.
 - **Phone menu below 1080 px** (was 980), because the top menu has one more item.
+- **Phones:** the new blocks follow the one-screen rule. The two direction cards show only the name, one line and a button. In the home page pricing block the switch replaces "Compare packs". The lists on `/local-services` are cards to swipe.

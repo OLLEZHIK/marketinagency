@@ -37,5 +37,11 @@ import { audiences, audienceKeys } from '../data/audiences';
   .dir dd { margin: 0; }
   .dir--stores :focus-visible { outline-color: var(--hook); }
   @media (max-width: 760px) { .dir { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 420px) { .dir dl div { grid-template-columns: minmax(0, 1fr); } }
+  /* Phones: both cards on one screen, so the details are left to the pages. */
+  @media (max-width: 640px) {
+    .dir { margin-top: 1rem; }
+    .dir li { gap: 0.6rem; grid-template-rows: none; padding: clamp(0.9rem, 3svh, 1.5rem) 1.25rem; }
+    .dir__text { font-size: 1.05rem; line-height: 1.35; }
+    .dir dl { display: none; }
+  }
 </style>

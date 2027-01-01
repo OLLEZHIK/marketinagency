@@ -38,7 +38,7 @@ const us = ['The idea and the script', 'Three openings for every ad', 'The shots
   <section class="split" aria-labelledby="split-title">
     <div class="container">
       <h2 id="split-title">You do the job. We make the ads.</h2>
-      <div class="split__grid">
+      <div class="split__grid swipe">
         <div class="split__you"><h3>You send</h3><ul>{you.map((x) => <li>{x}</li>)}</ul></div>
         <div class="split__us"><h3>We do</h3><ul>{us.map((x) => <li>{x}</li>)}</ul></div>
       </div>
@@ -74,4 +74,18 @@ const us = ['The idea and the script', 'Three openings for every ad', 'The shots
   @media (max-width: 900px) { .ideas { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 720px) { .split__grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .ideas dl div { grid-template-columns: minmax(0, 1fr); } }
+  /* Phones: one block, one screen. The two lists are cards to swipe. */
+  @media (max-width: 640px) {
+    .ideas { gap: 1rem; }
+    .ideas__head { gap: 0.5rem; }
+    .ideas__head p { font-size: 1rem; max-width: none; }
+    .ideas dl div { gap: 0.1rem; padding: 0.6rem 0; }
+    .ideas dt { font-size: 1.05rem; }
+    .ideas dd { font-size: 0.93rem; line-height: 1.35; }
+    .split__grid { gap: 0.6rem; margin-top: 1rem; border-radius: 0; }
+    .split__grid > div { width: 86%; max-width: 350px; padding: 1.1rem 1.25rem; border-radius: 16px; }
+    .split h3 { margin-bottom: 0.5rem; }
+    .split li { padding: 0.55rem 0; line-height: 1.35; }
+    .split__note { margin-top: 1rem; font-size: 1rem; }
+  }
 </style>
