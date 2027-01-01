@@ -298,3 +298,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **One switch:** `WELCOME` in `src/config.ts`. `on: false` brings back the $300 pilot on every page, in the terms and in the emails.
 - **Starter lost its "Recommended" badge** while the offer is on. At $80 per ad next to about $33 it can't be the first thing we recommend.
 - **No watermark step in the welcome offer**, because the $100 is paid before the two ads are made. It is refundable until the client approves the scripts.
+- **The home page headline** is now "We turn your image ads into video ads." Many brands on the outreach list run mostly still ads, so it names what they already have. A product link alone is still enough. `public/og.png` is redrawn to match.
