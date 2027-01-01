@@ -313,6 +313,11 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The welcome offer is on the first screen**, one line between the headline and the buttons, at every width. The amount comes from `WELCOME`.
 - **The packs come right after "Why order from Plimvy"** on the home page, asked for by the owner. "How it works" and the promises follow further down.
 
+## Home page: packs on forest, a ribbon to drag, 1 January 2027
+- **The packs stand on the forest ground** on the home page (`<Pricing dark />`), because the owner saw the comparison and the packs run into each other. The first order is the lime card, so here lime is also a large surface. `/pricing` keeps the light version: no block above it competes.
+- **Fewer buttons where the two blocks meet:** the comparison on the home page has one button, and "Compare packs" sits under the packs. Phones keep it next to the heading, to stay on one screen.
+- **The ribbon on the first screen still runs by itself** and can be dragged with a finger or a mouse, moved with two arrows or scrolled sideways on a trackpad. It loops both ways and carries on by itself after a pause of 1.5 to 2.5 seconds. With reduced motion it is an ordinary row to scroll.
+
 ## Online stores and local services, 1 January 2027
 - **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right under the top.
 - **Not to be published before there are sample ads for services.** The owner doesn't want empty pages on the live site. An ad with `audience: 'services'` in `src/data/work.ts` appears at the top of `/local-services` by itself.
@@ -323,4 +328,5 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Services menu became "Online stores"**, because the three ad types are about products. `/services` keeps its address.
 - **No made-up finished jobs:** the FAQ says shots of finished work are built from the client's photos.
 - **Phone menu below 1080 px** (was 980), because the top menu has one more item.
-- **Phones:** the new blocks follow the one-screen rule. The two direction cards show only the name, one line and a button. In the home page pricing block the switch replaces "Compare packs". The lists on `/local-services` are cards to swipe.
+- **Phones:** the new blocks follow the one-screen rule. The two direction cards show only the name, one line and a button. In the home page pricing block the switch takes the place of "Compare packs". The lists on `/local-services` are cards to swipe.
+- **Neighbouring blocks never share a ground.** The packs are on forest on the home page and on both direction pages, and the two direction cards on the home page stand on the pale panel colour.
