@@ -1,0 +1,59 @@
+---
+/** Home: a running line of the shops a product link can come from. Names in our own type, no logos:
+    the platforms are not our clients or partners, and the words before them must not suggest it. */
+const platforms = ['Shopify', 'Amazon', 'TikTok Shop', 'Etsy', 'Walmart', 'eBay', 'WooCommerce', 'BigCommerce'];
+---
+<section class="shops" aria-label="Where your product link can come from">
+  <p class="shops__label">Send a product link from</p>
+  <div class="shops__line">
+    <div class="shops__track">
+      {[0, 1, 2, 3].map((copy) => (
+        <ul class="shops__set" aria-hidden={copy > 0 ? 'true' : undefined}>
+          {platforms.map((name) => <li>{name}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .shops {
+    display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem); overflow: hidden;
+    padding-block: clamp(1.4rem, 2.4vw, 2.1rem); padding-left: max(var(--gutter), calc((100% - var(--container)) / 2));
+    background: var(--ink); color: #fff;
+  }
+  .shops__label { flex: none; color: var(--hook); font-weight: 650; font-size: var(--step-1); line-height: 1.25; }
+  .shops__line { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+  /* Names fade out at the edges, like the cards on the first screen. */
+  .shops__line::before, .shops__line::after {
+    content: ''; position: absolute; inset-block: 0; left: 0; z-index: 1; width: clamp(24px, 6vw, 90px); pointer-events: none;
+    background: linear-gradient(to right, var(--ink), transparent);
+  }
+  .shops__line::after { left: auto; right: 0; transform: scaleX(-1); }
+  /* Four copies, moved by one: no gap at the loop on very wide screens. */
+  .shops__track { display: flex; width: max-content; animation: shops 48s linear infinite; }
+  .shops__set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+  .shops__set li {
+    display: flex; align-items: center; white-space: nowrap;
+    font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.2; letter-spacing: 0.01em;
+  }
+  .shops__set li::after { content: ''; width: 8px; height: 8px; margin-inline: clamp(1.1rem, 2vw, 1.9rem); border-radius: 50%; background: var(--pink); }
+  @keyframes shops { to { transform: translateX(-25%); } }
+  @media (hover: hover) and (pointer: fine) { .shops__line:hover .shops__track { animation-play-state: paused; } }
+
+  @media (max-width: 640px) {
+    .shops { flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 1.25rem 0; }
+    .shops__label { padding-inline: var(--gutter); font-size: 1rem; }
+    .shops__line { flex: none; }
+    .shops__track { animation-duration: 36s; }
+  }
+
+  /* Standing still, the line wraps so every name can be read. */
+  @media (prefers-reduced-motion: reduce) {
+    .shops__line::before, .shops__line::after { display: none; }
+    .shops__track { width: auto; animation: none; }
+    .shops__set { flex: 1; flex-wrap: wrap; row-gap: 0.25rem; }
+    .shops__set[aria-hidden] { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 640px) { .shops__line { padding-inline: var(--gutter); } }
+</style>

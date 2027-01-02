@@ -324,3 +324,9 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **It runs silent by itself** from a small copy (0.7 MB), which loads only when the block is near. The file with sound (2.0 MB) loads on the first press of "Play with sound" and starts over, so the film is heard from its first second. The owner's original is 1080×1920, 6.9 MB; the site has 720×1280.
 - **The free ad and "2 business days" are burned into the film.** If `FREE_AD_TIME` or the offer changes, the film must be replaced too.
 - **The note about Tundro is repeated as text**, because the film says it only in its last seconds.
+
+## Home page: a running line of shops, 2 January 2027
+- **Shopify, Amazon, TikTok Shop and other large shops run in one line** (`Platforms.astro`), asked for by the owner for the feeling of familiar names.
+- **The words are "Send a product link from", not "We work with".** The platforms are not our clients or partners. The names are in our own type, without logos, because the platforms restrict the use of their logos.
+- **It stands after the film, not right under the first screen.** The ribbon of ads already moves there, and two running rows side by side compete. The film has just said "You send a product link", and the line says from where.
+- **Forest ground**, between the pink film and the pale sample ads. It pauses under the mouse; with reduced motion the names stand still and wrap.
