@@ -1,0 +1,27 @@
+---
+/** "Who does what": the customer's part on white, ours on dark. */
+interface Props { title?: string; you: string[]; us: string[]; youTitle?: string; usTitle?: string }
+const { title = 'Who does what', you, us, youTitle = 'You send', usTitle = 'We do' } = Astro.props;
+---
+<section class="split" aria-labelledby="split-title">
+  <div class="container">
+    <h2 id="split-title">{title}</h2>
+    <div class="split__grid">
+      <div class="split__you"><h3>{youTitle}</h3><ul>{you.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="split__us"><h3>{usTitle}</h3><ul>{us.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { background: var(--pink); padding-block: var(--section); }
+  .split__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(1.75rem, 4vw, 3rem); border-radius: 16px; overflow: hidden; }
+  .split__grid > div { padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+  .split__you { background: var(--white); }
+  .split__us { background: var(--ink); color: #fff; }
+  .split h3 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .split__us h3 { color: var(--hook); }
+  .split ul { list-style: none; padding: 0; }
+  .split li { padding: 0.75rem 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-weight: 550; }
+  @media (max-width: 720px) { .split__grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
