@@ -318,8 +318,15 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Fewer buttons where the two blocks meet:** the comparison on the home page has one button, and "Compare packs" sits under the packs. Phones keep it next to the heading, to stay on one screen.
 - **The ribbon on the first screen still runs by itself** and can be dragged with a finger or a mouse, moved with two arrows or scrolled sideways on a trackpad. It loops both ways and carries on by itself after a pause of 1.5 to 2.5 seconds. With reduced motion it is an ordinary row to scroll.
 
+## Home page: the film about Plimvy, 2 January 2027
+- **The owner's 26-second film (version 4) is its own block right after the first screen** (`Film.astro`). The ribbon shows the work, and the film then says who we are and how it goes, before the sample ads. In the first screen itself it would compete with the ribbon.
+- **On the pink ground**, between the forest first screen and the pale sample ads, so the neighbours don't run together.
+- **It runs silent by itself** from a small copy (0.7 MB), which loads only when the block is near. The file with sound (2.0 MB) loads on the first press of "Play with sound" and starts over, so the film is heard from its first second. The owner's original is 1080×1920, 6.9 MB; the site has 720×1280.
+- **The free ad and "2 business days" are burned into the film.** If `FREE_AD_TIME` or the offer changes, the film must be replaced too.
+- **The note about Tundro is repeated as text**, because the film says it only in its last seconds.
+
 ## Online stores and local services, 1 January 2027
-- **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right under the top.
+- **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right after the film.
 - **Not to be published before there are sample ads for services.** The owner doesn't want empty pages on the live site. An ad with `audience: 'services'` in `src/data/work.ts` appears at the top of `/local-services` by itself.
 - **The headline about image ads moved to `/online-stores`.** A roofer rarely has image ads to turn into video. The home page says "Video ads for your business."
 - **Same packs and prices for both**, shown separately: each page has its own set, the home page and `/pricing` have a switch. Only the line under the price, the order links and the form differ.
@@ -330,3 +337,4 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **Phone menu below 1080 px** (was 980), because the top menu has one more item.
 - **Phones:** the new blocks follow the one-screen rule. The two direction cards show only the name, one line and a button. In the home page pricing block the switch takes the place of "Compare packs". The lists on `/local-services` are cards to swipe.
 - **Neighbouring blocks never share a ground.** The packs are on forest on the home page and on both direction pages, and the two direction cards on the home page stand on the pale panel colour.
+- **The film stays on the shared home page**, where the owner put it. It shows a product, so the text next to it says it is the example of an online store.

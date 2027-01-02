@@ -1,0 +1,62 @@
+---
+/** Home: the 26-second film about Plimvy. It runs silent by itself; the first press of "Play with sound" starts it over. */
+import PhoneVideo from './PhoneVideo.astro';
+import { FREE_AD_PATH, FREE_AD_TIME } from '../config';
+---
+<section class="film" aria-labelledby="film-title">
+  <div class="container film__grid" data-film>
+    <h2 id="film-title">Plimvy in 26 seconds</h2>
+    <div class="film__video">
+      <PhoneVideo id="plimvy" file="intro_film_v4" light label="Film about Plimvy: from one product link to a finished ad" sizes="(max-width: 640px) 55vw, 340px" />
+    </div>
+    <div class="film__text">
+      <p class="film__lead">How it works for an online store: you send a product link, we make the video ad with your real product in it.</p>
+      <p>The first ad is free and takes {FREE_AD_TIME}.</p>
+      <p class="film__note">Tundro is a brand we invented. The film is made with AI.</p>
+    </div>
+    <button class="btn btn--line film__sound" type="button" data-film-sound>
+      <span class="film__off">Play with sound</span><span class="film__on">Turn sound off</span>
+    </button>
+    <a class="btn btn--primary film__cta" href={FREE_AD_PATH}>Get a free test ad</a>
+  </div>
+</section>
+
+<script>
+  /* The same switch as the speaker on the video, easier to see. */
+  const film = document.querySelector<HTMLElement>('[data-film]');
+  film?.querySelector('[data-film-sound]')?.addEventListener('click', () => film.querySelector<HTMLButtonElement>('[data-sound]')?.click());
+</script>
+
+<style>
+  .film { background: var(--block); color: var(--on-block); padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+  .film__grid {
+    display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); justify-items: start;
+    grid-template-areas: 'video title title title' 'video text text text' 'video cta sound .'; grid-template-rows: 1fr auto 1fr;
+    gap: 1.5rem 0.75rem;
+  }
+  .film h2 { grid-area: title; align-self: end; }
+  .film__video { grid-area: video; width: clamp(220px, 28vw, 340px); margin-right: clamp(1rem, 7vw, 6.5rem); }
+  .film__text { grid-area: text; display: grid; gap: 0.75rem; max-width: 34rem; }
+  .film__lead { font-size: var(--step-2); line-height: 1.3; font-weight: 650; }
+  .film__note { font-size: 0.9rem; }
+  .film .btn { align-self: start; }
+  .film__cta { grid-area: cta; }
+  .film__sound { grid-area: sound; }
+  .film__grid:not(:has([data-sound][aria-pressed='true'])) .film__on, .film__grid:has([data-sound][aria-pressed='true']) .film__off { display: none; }
+
+  /* Phones: the whole block on one screen. The video takes the height left between the heading and the buttons. */
+  @media (max-width: 640px) {
+    .film { padding-block: var(--section); }
+    .film__grid {
+      grid-template-columns: min(58%, calc((var(--room) - 114px) * 9 / 16)) minmax(0, 1fr);
+      grid-template-areas: 'title title' 'video text' 'actions actions'; grid-template-rows: auto; gap: 0.75rem 1rem;
+    }
+    .film__video { width: 100%; margin: 0; }
+    .film__text { align-self: center; }
+    .film__text p { line-height: 1.35; }
+    .film__lead { font-size: 1.05rem; }
+    .film__cta, .film__sound { grid-area: actions; padding-inline: 0.9rem; }
+    .film__sound { justify-self: end; }
+  }
+  @media (scripting: none) { .film__sound { display: none; } }
+</style>
