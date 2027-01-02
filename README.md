@@ -21,6 +21,7 @@ People on `/team` are in `src/data/team.ts`, their photos in `public/team/`. Whi
 
 | Page | Content comes from |
 | --- | --- |
+| `/online-stores`, `/local-services` | the page files, and `src/data/audiences.ts` for what differs between the two (texts, form addresses, pack links) |
 | `/services`, `/services/<slug>` | `src/data/services.ts` (ad types) |
 | `/pricing` | `src/data/pricing.ts`, prices in `src/config.ts` |
 | `/faq` and the question blocks on other pages | `src/data/faq.ts`; pages pick questions by `id` |
@@ -80,6 +81,8 @@ Each project is one entry in `src/data/work.ts` and gets a card on the home page
 | `dewlin/product.jpg` | Social picture `og.png` (`npm run og`) |
 | `dewlin/format_9x16.jpg`, `_4x5`, `_1x1` | "What you get for one ad": one AI-made photo framed three ways |
 
+**An ad for a local service** needs `audience: 'services'` in its entry. The first two appear at the top of `/local-services`.
+
 **Add a project:** put the `.mp4` and `.jpg` in `public/media/<slug>/`, add an entry to `src/data/work.ts`, then run:
 
 ```bash
@@ -110,9 +113,9 @@ ffmpeg -ss 1 -i out_9x16.mp4 -frames:v 1 -q:v 4 out_9x16.jpg
 
 ## Free-ad and pilot requests (Cloudflare D1)
 
-`/free-ad`, `/pilot`, `/starter` and `/growth` use the site's own form (`FreeAdForm.astro`). It posts to `/api/free-ad` (`worker/index.ts`), which checks the fields, blocks spam (a hidden honeypot field, max 5 requests per hour per IP) and saves the request in the D1 database **`plimvy-leads`** (Western Europe, table `leads`). The IP address itself is never stored, only a salted hash. The form also works without JavaScript.
+`/free-ad`, `/pilot`, `/starter` and `/growth`, and the same pages under `/local-services/`, use the site's own form (`FreeAdForm.astro`). It posts to `/api/free-ad` (`worker/index.ts`), which checks the fields, blocks spam (a hidden honeypot field, max 5 requests per hour per IP) and saves the request in the D1 database **`plimvy-leads`** (Western Europe, table `leads`). The IP address itself is never stored, only a salted hash. The form also works without JavaScript.
 
-Besides the fields people fill in, each lead has `plan` (`free`, `pilot`, `starter` or `growth`), `portfolio_ok` (1 = the ad may be shown in the portfolio) and `source`: the `utm_source` of the link, or the website the visitor came from. Links you share can carry it: `https://plimvy.com/?utm_source=instagram`. The source travels between pages as `?src=`, never in cookies or browser storage.
+Besides the fields people fill in, each lead has `plan` (`free`, `pilot`, `starter` or `growth`; `local-free`, `local-pilot` and so on for local services, whose service and area open `ad_message` and whose `product_url` is a link to photos or empty), `portfolio_ok` (1 = the ad may be shown in the portfolio) and `source`: the `utm_source` of the link, or the website the visitor came from. Links you share can carry it: `https://plimvy.com/?utm_source=instagram`. The source travels between pages as `?src=`, never in cookies or browser storage.
 
 If you'd rather use Tally, set `FREE_AD_FORM_URL` in `src/config.ts` and the page embeds Tally instead.
 

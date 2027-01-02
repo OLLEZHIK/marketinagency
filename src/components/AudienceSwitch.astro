@@ -1,0 +1,9 @@
+---
+/** Above a request form: the same request for the other kind of business. */
+import { audiences, audienceKeys, type Audience } from '../data/audiences';
+interface Props { audience: Audience; page: string }
+const { audience, page } = Astro.props;
+---
+<nav class="who" aria-label="Type of business">
+  {audienceKeys.map((a) => <a href={audiences[a].base + page} aria-current={a === audience ? 'page' : undefined}>{audiences[a].name}</a>)}
+</nav>

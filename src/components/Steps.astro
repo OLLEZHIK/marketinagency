@@ -1,7 +1,11 @@
 ---
+import { audiences, type Audience } from '../data/audiences';
 import { FREE_AD_TIME, WELCOME, formatPrice } from '../config';
+interface Props { audience?: Audience }
+const { audience } = Astro.props;
+const first = audience ? audiences[audience].first : { t: 'Send a link.', d: 'To your product or your website. No call.' };
 const steps = [
-  { when: 'Today', t: 'Send a product link.', d: 'Two minutes, no call.' },
+  { when: 'Today', ...first },
   { when: `Within ${FREE_AD_TIME}`, t: 'Get a free test ad.', d: 'No payment, no card.' },
   ...(WELCOME.on
     ? [

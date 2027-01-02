@@ -3,13 +3,13 @@
  * - http:// and www.plimvy.com → 301 to https://plimvy.com
  * - /industries/* (removed pages) → 301 to /work
  * - POST /api/free-ad → validates the request, stores it in D1 (table `leads`) and emails the owner.
- *   Used by the forms on /free-ad, /pilot, /starter and /growth, with and without JavaScript.
+ *   Used by the forms on /free-ad, /pilot, /starter and /growth, and the same pages under /local-services, with and without JavaScript.
  * - everything else → static site (dist/, Astro build), with byte ranges for video
  * - every response gets the cache and security headers from ./http
  */
 
 import { sendLeadEmails, type EmailEnv } from './email';
-import { payUrl } from '../src/config';
+import { LOCAL_PREFIX, payUrl } from '../src/config';
 import { isEmail, isUrl, normUrl } from '../src/lib/validate';
 import { finish, isRange, withRange } from './http';
 
@@ -34,6 +34,8 @@ const LIMITS = {
 
 /** Known plans and the page each one is requested from. */
 const PLAN_PAGES: Record<string, string> = { free: '/free-ad', pilot: '/pilot', starter: '/starter', growth: '/growth' };
+for (const [plan, page] of Object.entries(PLAN_PAGES)) PLAN_PAGES[LOCAL_PREFIX + plan] = `/local-services${page}`;
+const MAX_LOCAL = 200;
 const MAX_SOURCE = 100;
 const PLATFORMS = new Set(['Meta', 'TikTok', 'Other']);
 const SPEND = new Set(['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not running ads yet']);
@@ -125,18 +127,31 @@ async function handleFreeAd(request: Request, env: Env, ctx: ExecutionContext, u
     source,
   };
 
+  const local = data.plan.startsWith(LOCAL_PREFIX);
+  const service = str(form.get('service'));
+  const area = str(form.get('area'));
+
   if (!Object.hasOwn(PLAN_PAGES, data.plan)) return fail('Unknown plan.');
   if (!data.name) return fail('Please add your name.', 'name');
-  if (!isEmail(data.email)) return fail('Please check your work email.', 'email');
-  if (!isUrl(data.website)) return fail('Please check your brand website.', 'website');
-  if (!isUrl(data.product_url)) return fail('Please check the link to the product.', 'product_url');
-  if (data.plan === 'free' && !data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
+  if (!isEmail(data.email)) return fail(`Please check your ${local ? '' : 'work '}email.`, 'email');
+  if (!isUrl(data.website)) return fail(local ? 'Please check your website or business page.' : 'Please check your brand website.', 'website');
+  if (local) {
+    if (data.product_url && !isUrl(data.product_url)) return fail('Please check the link to your photos.', 'product_url');
+    if (!service) return fail('Please add the service to advertise.', 'service');
+    if (!area) return fail('Please add the area you work in.', 'area');
+    if (service.length > MAX_LOCAL) return fail('This field is too long.', 'service');
+    if (area.length > MAX_LOCAL) return fail('This field is too long.', 'area');
+  } else if (!isUrl(data.product_url)) return fail('Please check the link to the product.', 'product_url');
+  if (data.plan.replace(LOCAL_PREFIX, '') === 'free' && !data.ad_spend) return fail('Please choose your monthly ad spend.', 'ad_spend');
   if (!data.consent) return fail('Please check the box that lets us email you.', 'consent');
   for (const [k, max] of Object.entries(LIMITS)) {
     if ((data as Record<string, unknown>)[k] && String((data as Record<string, unknown>)[k]).length > max) {
       return fail('This field is too long.', k);
     }
   }
+
+  // No columns of their own: the two answers open the note, in the database and in the email.
+  if (local) data.ad_message = [`Service: ${service}`, `Area: ${area}`, data.ad_message].filter(Boolean).join('\n');
 
   const ip = request.headers.get('cf-connecting-ip') ?? '';
   if (!env.IP_SALT) console.warn('IP_SALT is not set: IP hashes use the public default and are easy to reverse.');

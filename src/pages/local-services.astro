@@ -1,0 +1,91 @@
+---
+/* For trades and other local businesses. Sample ads appear at the top once src/data/work.ts has projects with audience 'services'. */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Steps from '../components/Steps.astro';
+import Pricing from '../components/Pricing.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { freeAdPath, serviceAds } from '../data/audiences';
+import { work } from '../data/work';
+import { FREE_AD_TIME } from '../config';
+const samples = work.filter((w) => w.audience === 'services').slice(0, 2).map((w) => w.slug);
+const you = ['Your website or business page', 'Photos of your work, your van or your team', 'The service you want to advertise', 'The area you work in', 'Your offer, if you have one'];
+const us = ['The idea and the script', 'Three openings for every ad', 'The shots, the voice and the music', 'Captions, so it works with the sound off', 'Files ready for Facebook, Instagram and TikTok'];
+---
+<Base
+  title="Video ads for local services — Plimvy"
+  description={`Video ads for roofers, plumbers, electricians, cleaners and other local businesses, made from photos of your work. Fixed prices, a free test ad in ${FREE_AD_TIME}.`}
+>
+  <PageHero
+    title={"Video ads for\nlocal services."}
+    lead="For roofers, plumbers, electricians, cleaners and anyone else people call for help. You send photos of your work, we make the ads."
+    cta={{ href: freeAdPath('services'), label: 'Get a free test ad' }}
+    second={{ href: '#pricing', label: 'See prices' }}
+    projects={samples}
+  />
+
+  <section class="section" aria-labelledby="ideas-title">
+    <div class="container ideas">
+      <div class="ideas__head">
+        <h2 id="ideas-title">What your ad can show</h2>
+        <p>Every ad ends with one thing to do: call, book or ask for a quote.</p>
+      </div>
+      <dl>{serviceAds.map((s) => <div><dt>{s.t}</dt><dd>{s.d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="split-title">
+    <div class="container">
+      <h2 id="split-title">You do the job. We make the ads.</h2>
+      <div class="split__grid swipe">
+        <div class="split__you"><h3>You send</h3><ul>{you.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="split__us"><h3>We do</h3><ul>{us.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <p class="split__note">We make the ads, we don’t run them. You or the person who handles your ads publishes the files.</p>
+    </div>
+  </section>
+
+  <Steps audience="services" />
+  <Pricing title="Packs for local services" audience="services" more dark />
+  <FAQ ids={['local-real', 'local-photos', 'local-website', 'local-claims', 'run-ads', 'results', 'refund']} />
+  <CTA audience="services" />
+</Base>
+
+<style>
+  .ideas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); }
+  .ideas__head { display: grid; gap: 1.25rem; align-content: start; }
+  .ideas__head p { color: var(--grey); font-size: var(--step-1); line-height: 1.45; max-width: 30ch; }
+  .ideas dl { border-top: 2px solid var(--ink); }
+  .ideas dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .ideas dt { font-weight: 700; font-size: var(--step-1); }
+  .ideas dd { margin: 0; color: var(--grey); }
+
+  .split { background: var(--pink); padding-block: var(--section); }
+  .split__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(1.75rem, 4vw, 3rem); border-radius: 16px; overflow: hidden; }
+  .split__grid > div { padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+  .split__you { background: var(--white); }
+  .split__us { background: var(--ink); color: #fff; }
+  .split h3 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .split__us h3 { color: var(--hook); }
+  .split ul { list-style: none; padding: 0; }
+  .split li { padding: 0.75rem 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-weight: 550; }
+  .split__note { margin-top: 1.5rem; font-size: var(--step-1); line-height: 1.45; max-width: 48ch; }
+  @media (max-width: 900px) { .ideas { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .split__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .ideas dl div { grid-template-columns: minmax(0, 1fr); } }
+  /* Phones: one block, one screen. The two lists are cards to swipe. */
+  @media (max-width: 640px) {
+    .ideas { gap: 1rem; }
+    .ideas__head { gap: 0.5rem; }
+    .ideas__head p { font-size: 1rem; max-width: none; }
+    .ideas dl div { gap: 0.1rem; padding: 0.6rem 0; }
+    .ideas dt { font-size: 1.05rem; }
+    .ideas dd { font-size: 0.93rem; line-height: 1.35; }
+    .split__grid { gap: 0.6rem; margin-top: 1rem; border-radius: 0; }
+    .split__grid > div { width: 86%; max-width: 350px; padding: 1.1rem 1.25rem; border-radius: 16px; }
+    .split h3 { margin-bottom: 0.5rem; }
+    .split li { padding: 0.55rem 0; line-height: 1.35; }
+    .split__note { margin-top: 1rem; font-size: 1rem; }
+  }
+</style>

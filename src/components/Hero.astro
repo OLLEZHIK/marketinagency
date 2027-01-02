@@ -1,7 +1,8 @@
 ---
 import PhoneVideo from './PhoneVideo.astro';
 import { projectBySlug } from '../data/work';
-import { FREE_AD_PATH, WELCOME, formatPrice } from '../config';
+import { audiences, audienceKeys } from '../data/audiences';
+import { WELCOME, formatPrice } from '../config';
 
 /* Ribbon: single ads and the products with three hooks, mixed so the same product never
    comes twice in a row, also where the loop starts again. */
@@ -17,11 +18,10 @@ const reel = [
 ---
 <section class="hero on-dark" aria-labelledby="hero-title">
   <div class="container hero__copy">
-    <h1 id="hero-title">We turn your image ads into video ads.</h1>
+    <h1 id="hero-title">Video ads for your business.</h1>
     <p class="hero__offer">First ad free.{WELCOME.on && ` Two more for ${formatPrice(WELCOME.price)}.`}</p>
     <div class="hero__actions">
-      <a class="btn btn--hook btn--lg" href={FREE_AD_PATH}>Get a free test ad</a>
-      <a class="btn btn--line btn--lg" href="#work">See the work</a>
+      {audienceKeys.map((a) => <a class="btn btn--hook btn--lg" href={audiences[a].href}>{audiences[a].name}</a>)}
     </div>
   </div>
 

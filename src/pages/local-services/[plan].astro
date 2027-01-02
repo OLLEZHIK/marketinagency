@@ -1,0 +1,7 @@
+---
+/* Order pages for local services: /local-services/pilot, /starter and /growth. */
+import OrderPage from '../../components/OrderPage.astro';
+import { plansFor } from '../../data/pricing';
+export const getStaticPaths = () => plansFor('services').map((p) => ({ params: { plan: p.key }, props: { p } }));
+---
+<OrderPage audience="services" p={Astro.props.p} />

@@ -35,12 +35,12 @@ const ld = jsonLd || pageLd ? [...(pageLd ? [pageLd] : []), ...(jsonLd ? [
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'AI video ads for e-commerce brands',
+        name: 'AI video ads for online stores and local services',
         serviceType: 'AI-generated video advertising creative',
         provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
         areaServed: ['US', 'GB', 'IE', 'EU'],
         description:
-          'AI-generated video ads for Meta and TikTok, made from your real product photos. Every ad ships with three different hooks in 9:16, 4:5 and 1:1.',
+          'AI-generated video ads for Meta and TikTok, made from your own photos. Every ad ships with three different hooks in 9:16, 4:5 and 1:1.',
         offers: [
           ...(WELCOME.on ? [{ '@type': 'Offer', name: 'Welcome offer (first 3 ads)', price: WELCOME.price, priceCurrency: CURRENCY.code }] : []),
           { '@type': 'Offer', name: 'Pilot (3 ads)', price: PRICES.pilot, priceCurrency: CURRENCY.code },

@@ -1,0 +1,60 @@
+---
+/* One order page. The addresses are in src/pages/[plan].astro and src/pages/local-services/[plan].astro. */
+import Base from '../layouts/Base.astro';
+import RequestPage from './RequestPage.astro';
+import FreeAdForm from './FreeAdForm.astro';
+import FAQ from './FAQ.astro';
+import { WELCOME, FREE_AD_TIME, PRICES, formatPrice, ADS_PER_PLAN, DEPOSIT_PERCENT, PARTS, PAYMENT_LINKS } from '../config';
+import type { Plan } from '../data/pricing';
+import type { Audience } from '../data/audiences';
+import AudienceSwitch from './AudienceSwitch.astro';
+
+interface Props { p: Plan; audience: Audience }
+const { p, audience } = Astro.props;
+const local = audience === 'services';
+const subject = local ? 'your business' : 'your real product';
+const check = local
+  ? { t: 'We look at your business.', no: 'If we can’t make a good ad from what you have, we say so.' }
+  : { t: 'We check your product.', no: 'If we can’t make your product look right, we say so.' };
+const ads = ADS_PER_PLAN[p.key];
+
+const paid = Boolean(PAYMENT_LINKS[p.key]);
+const welcome = WELCOME.on && p.key === 'pilot';
+
+/* Same terms as sections 2, 3 and 4 of /terms. */
+const next = welcome ? [
+  { t: check.t, d: `We reply within one business day. ${check.no}` },
+  { t: 'You watch the first ad, free.', d: `10 seconds, within ${FREE_AD_TIME}, or on the date we give you if this week is full. It’s yours to keep, whatever you decide.` },
+  { t: `You pay ${p.price} if you like it.`, d: 'Once, by card or bank transfer. Then you approve the scripts for the other two. Cancel before that and you get it all back.' },
+  { t: `You watch the other two in ${p.delivery}.`, d: `${WELCOME.adLength[0].toUpperCase()}${WELCOME.adLength.slice(1)} each, with 3 hooks. One round of changes per ad is included. The days count from your payment and photos.` },
+  { t: 'You get the files.', d: 'In 9:16, 4:5 and 1:1. The ads are yours to use.' },
+] : [
+  ...(paid
+    ? [
+        { t: local ? 'You tell us about your business.' : 'You send the product.', d: 'This form. It takes two minutes.' },
+        { t: 'You pay by card.', d: `${p.start} on a secure Stripe page. Nothing renews.` },
+        { t: 'We contact you again.', d: 'By email, within one business day of your payment.' },
+      ]
+    : [
+        { t: check.t, d: `Within one business day we email you the first ideas and the delivery date. ${check.no}` },
+        { t: `You pay ${p.start} to start.`, d: `That’s ${DEPOSIT_PERCENT}%, by card or bank transfer. Cancel before you approve the scripts and you get it all back.` },
+        { t: 'You approve the scripts.', d: 'Nothing is made until you say yes.' },
+      ]),
+  PARTS[p.key] === 1
+    ? { t: `You watch the finished ads in ${p.delivery}.`, d: 'They have a watermark. Ask for changes, one round per ad is included. The days count from your first payment and photos.' }
+    : { t: `You watch the finished ads in two halves, ${ads / 2} and ${ads / 2}.`, d: 'They have a watermark. Ask for changes, one round per ad is included. Late because of us? You get 2 extra ads.' },
+  { t: `You pay the rest, ${p.rest}.`, d: 'You get the clean files in all formats, and the ads are yours to use.' },
+];
+const title = welcome ? `Your first ${ADS_PER_PLAN.pilot} ads for ${p.price}` : p.key === 'pilot' ? 'Start your pilot' : `Order ${p.ads}`;
+const when = p.key === 'pilot' ? `, ready in ${p.delivery}` : `, ${p.perAd} each`;
+---
+<Base
+  title={`${title}${local ? ', local services' : ''} — Plimvy`}
+  description={welcome ? `Welcome offer: the first 10-second ad of ${local ? 'your business' : 'your product'} is free. Like it? Pay ${p.price} and get two more, with three hooks and three formats each.` : `${p.ads} of ${subject}, made with AI, for ${p.price}${when}. No subscription. Three hooks and three formats in every ad.`}
+>
+  <RequestPage heading={title} lead={welcome ? `You watch the first one free, before you pay anything. One welcome offer per business, after that a pilot is ${formatPrice(PRICES.pilot)}.` : `${p.ads} for ${p.price}${when}. No subscription.${paid ? ` Tell us about your ${local ? 'business' : 'product'} first, then pay by card.` : ` Pay ${DEPOSIT_PERCENT}% to start and the rest when you’ve seen the finished ads.`}`} next={next}>
+    <AudienceSwitch audience={audience} page={`/${p.key}`} />
+    <FreeAdForm plan={p.key} audience={audience} />
+  </RequestPage>
+  <FAQ ids={[...(welcome ? ['welcome'] : []), 'refund', 'not-happy', ...(local ? ['local-real', 'local-photos', 'local-claims'] : ['products', 'my-product']), 'scripts', 'revisions']} />
+</Base>

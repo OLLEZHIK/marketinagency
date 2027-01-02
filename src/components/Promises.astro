@@ -5,7 +5,7 @@ import { DEPOSIT_PERCENT, FREE_AD_TIME, WELCOME, formatPrice } from '../config';
  * terms we commit to and can be held to, not invented results.
  */
 const facts = [
-  { n: FREE_AD_TIME.split(' ')[0], d: 'business days from your product link to a free test ad.' },
+  { n: FREE_AD_TIME.split(' ')[0], d: 'business days from your request to a free test ad.' },
   WELCOME.on
     ? { n: formatPrice(WELCOME.price), d: 'for your first 3 ads. You pay after you’ve watched the first one.' }
     : { n: `${DEPOSIT_PERCENT}%`, d: 'to start. The rest when you’ve seen the finished ads.' },

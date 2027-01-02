@@ -1,13 +1,15 @@
 ---
 /**
- * Request form of /free-ad and the order pages (/pilot, /starter, /growth). Posts to /api/free-ad (worker/index.ts), which stores
+ * Request form of /free-ad and the order pages (/pilot, /starter, /growth), and of the same pages under /local-services. Posts to /api/free-ad (worker/index.ts), which stores
  * the request in Cloudflare D1 (table `leads`). Without JS the Worker answers with /thanks or
  * with this form and the error; with JS it submits in place and shows the result.
  */
 import type { Plan } from '../data/pricing';
+import { planId, type Audience } from '../data/audiences';
 import { WELCOME, formatPrice, CONTACT_EMAIL, PAYMENT_LINKS, FREE_AD_MAILTO_SUBJECT, FREE_AD_TIME, mailto, DEPOSIT_PERCENT } from '../config';
-interface Props { plan?: 'free' | Plan['key'] }
-const { plan = 'free' } = Astro.props;
+interface Props { plan?: 'free' | Plan['key']; audience?: Audience }
+const { plan = 'free', audience = 'stores' } = Astro.props;
+const local = audience === 'services';
 const welcome = WELCOME.on && plan === 'pilot';
 const pays = plan !== 'free' && Boolean(PAYMENT_LINKS[plan]);
 const text = {
@@ -27,7 +29,7 @@ const spend = ['Under $5k', '$5k–$20k', '$20k–$100k', 'Over $100k', 'Not run
 const platforms = ['Meta', 'TikTok', 'Other'];
 ---
 <form class="fa" id="form" method="post" action="/api/free-ad" data-free-ad>
-  <input type="hidden" name="plan" value={plan} />
+  <input type="hidden" name="plan" value={planId(audience, plan)} />
   <input type="hidden" name="source" data-source />
   <p class="fa__error" role="alert" hidden data-error></p>
 
@@ -37,23 +39,42 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       <input name="name" autocomplete="name" required maxlength="120" />
     </label>
     <label class="fa__field">
-      <span>Work email</span>
+      <span>{local ? 'Email' : 'Work email'}</span>
       <input name="email" type="email" autocomplete="email" required maxlength="200" />
     </label>
   </div>
   <div class="fa__row">
     <label class="fa__field">
-      <span>Brand website</span>
-      <input name="website" type="text" inputmode="url" placeholder="yourbrand.com" required maxlength="300" />
+      <span>{local ? 'Website or business page' : 'Brand website'}</span>
+      <input name="website" type="text" inputmode="url" placeholder={local ? 'yourcompany.com or facebook.com/…' : 'yourbrand.com'} required maxlength="300" />
     </label>
+    {local ? (
+    <label class="fa__field">
+      <span>Link to photos of your work <em>Optional</em></span>
+      <input name="product_url" type="text" inputmode="url" placeholder="Google Drive, Instagram…" maxlength="500" />
+    </label>
+    ) : (
     <label class="fa__field">
       <span>Link to the product</span>
       <input name="product_url" type="text" inputmode="url" placeholder="yourbrand.com/products/…" required maxlength="500" />
     </label>
+    )}
   </div>
+  {local && (
+  <div class="fa__row">
+    <label class="fa__field">
+      <span>Service to advertise</span>
+      <input name="service" type="text" placeholder="Roof repair" required maxlength="200" />
+    </label>
+    <label class="fa__field">
+      <span>Area you work in</span>
+      <input name="area" type="text" placeholder="Austin, TX and 20 miles around" required maxlength="200" />
+    </label>
+  </div>
+  )}
   <label class="fa__field">
     <span>Anything we should know? <em>Optional</em></span>
-    <textarea name="ad_message" rows="3" maxlength="2000" placeholder="For example: a link to an image ad you run, 20% off this month, grain-free, don’t say it cures allergies"></textarea>
+    <textarea name="ad_message" rows="3" maxlength="2000" placeholder={local ? 'For example: free estimates, licensed and insured, no weekend calls' : 'For example: a link to an image ad you run, 20% off this month, grain-free, don’t say it cures allergies'}></textarea>
   </label>
 
   {plan === 'free' && (<>
@@ -132,7 +153,7 @@ const platforms = ['Meta', 'TikTok', 'Other'];
 
     type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
     const isBox = (el: Field) => el.type === 'checkbox';
-    const labels = (els: Field[]) => els.map((el) => el.closest('label')?.querySelector('span')?.textContent?.trim()).join(', ');
+    const labels = (els: Field[]) => els.map((el) => el.closest('label')?.querySelector('span')?.firstChild?.textContent?.trim()).join(', ');
     const rules: Record<string, (v: string) => boolean> = {
       email: isEmail,
       website: (v) => isUrl(normUrl(v)),
@@ -144,9 +165,10 @@ const platforms = ['Meta', 'TikTok', 'Other'];
       err.hidden = true;
       const required = Array.from(form.querySelectorAll<Field>('[required]'));
       const empty = required.filter((el) => (isBox(el) ? !(el as HTMLInputElement).checked : !el.value.trim()));
-      const wrong = required.filter((el) => !empty.includes(el) && rules[el.name] && !rules[el.name](el.value.trim()));
-      const bad = required.filter((el) => empty.includes(el) || wrong.includes(el));
-      required.forEach((el) => el.setAttribute('aria-invalid', String(bad.includes(el))));
+      const fields = Array.from(form.querySelectorAll<Field>('[name]:not([type=hidden])'));
+      const wrong = fields.filter((el) => el.value.trim() && rules[el.name] && !rules[el.name](el.value.trim()));
+      const bad = fields.filter((el) => empty.includes(el) || wrong.includes(el));
+      fields.forEach((el) => el.setAttribute('aria-invalid', String(bad.includes(el))));
       if (bad.length) {
         const fill = empty.filter((el) => !isBox(el));
         const parts = [];

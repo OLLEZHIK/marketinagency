@@ -324,3 +324,17 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **It runs silent by itself** from a small copy (0.7 MB), which loads only when the block is near. The file with sound (2.0 MB) loads on the first press of "Play with sound" and starts over, so the film is heard from its first second. The owner's original is 1080×1920, 6.9 MB; the site has 720×1280.
 - **The free ad and "2 business days" are burned into the film.** If `FREE_AD_TIME` or the offer changes, the film must be replaced too.
 - **The note about Tundro is repeated as text**, because the film says it only in its last seconds.
+
+## Online stores and local services, 1 January 2027
+- **One home page, two directions**, agreed with the owner: `/online-stores` and `/local-services`. A store wants sales of a product and a plumber wants calls, so one text for both would fit neither. The home page no longer says "e-commerce" and asks "What do you run?" right after the film.
+- **Not to be published before there are sample ads for services.** The owner doesn't want empty pages on the live site. An ad with `audience: 'services'` in `src/data/work.ts` appears at the top of `/local-services` by itself.
+- **The headline about image ads moved to `/online-stores`.** A roofer rarely has image ads to turn into video. The home page says "Video ads for your business."
+- **Same packs and prices for both**, shown separately: each page has its own set, the home page and `/pricing` have a switch. Only the line under the price, the order links and the form differ.
+- **Forms for services** ask for a website or business page, the service, the area, and an optional link to photos. Order pages live under `/local-services/`, and a switch above every form leads to the other kind.
+- **No new database columns.** Leads from services have `plan` starting with `local-` and the service and area as the first lines of the note. This way the release needs no database change that could be forgotten and lose leads.
+- **Services menu became "Online stores"**, because the three ad types are about products. `/services` keeps its address.
+- **No made-up finished jobs:** the FAQ says shots of finished work are built from the client's photos.
+- **Phone menu below 1080 px** (was 980), because the top menu has one more item.
+- **Phones:** the new blocks follow the one-screen rule. The two direction cards show only the name, one line and a button. In the home page pricing block the switch takes the place of "Compare packs". The lists on `/local-services` are cards to swipe.
+- **Neighbouring blocks never share a ground.** The packs are on forest on the home page and on both direction pages, and the two direction cards on the home page stand on the pale panel colour.
+- **The film stays on the shared home page**, where the owner put it. It shows a product, so the text next to it says it is the example of an online store.

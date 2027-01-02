@@ -3,12 +3,10 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Film from '../components/Film.astro';
 import Compare from '../components/Compare.astro';
-import PhotoToAd from '../components/PhotoToAd.astro';
+import Directions from '../components/Directions.astro';
 import HookSwitcher from '../components/HookSwitcher.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import Steps from '../components/Steps.astro';
-import WhatYouGet from '../components/WhatYouGet.astro';
-import WhatWeMake from '../components/WhatWeMake.astro';
 import Pricing from '../components/Pricing.astro';
 import Promises from '../components/Promises.astro';
 import FAQ from '../components/FAQ.astro';
@@ -16,21 +14,19 @@ import CTA from '../components/CTA.astro';
 import { FREE_AD_TIME } from '../config';
 ---
 <Base
-  title="Plimvy — AI video ads for e-commerce brands"
-  description={`We turn your image ads and product photos into video ads. Made with AI, directed by people. Three hooks in every ad, fixed prices, a free test ad in ${FREE_AD_TIME}.`}
+  title="Plimvy — AI video ads for stores and local services"
+  description={`Video ads for online stores and local services, made from your photos with AI and directed by people. Three hooks in every ad, fixed prices, a free test ad in ${FREE_AD_TIME}.`}
   jsonLd
 >
   <Hero />
   <Film />
+  <Directions />
   <WorkGrid />
   <HookSwitcher />
   <Compare title="Why order from Plimvy" more plain />
   <Pricing more dark />
-  <PhotoToAd />
-  <WhatYouGet />
-  <WhatWeMake />
   <Steps />
   <Promises />
-  <FAQ ids={['all-ai', 'my-product', 'one-ad', 'need', 'usage', 'refund']} />
+  <FAQ ids={['all-ai', 'my-product', 'local-real', 'one-ad', 'need', 'usage', 'refund']} />
   <CTA />
 </Base>

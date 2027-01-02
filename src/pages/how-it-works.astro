@@ -9,8 +9,8 @@ import { plans } from '../data/pricing';
 
 /* Times and rules repeat sections 2 and 3 of /terms. */
 const steps = [
-  { t: 'You send a product link', when: 'Two minutes', d: 'The form asks for the product, where you run ads and anything we should know. No call.' },
-  { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds of your real product. No payment, no card, and you keep it either way.' },
+  { t: 'You send a link', when: 'Two minutes', d: 'The form asks for your product or your website, where you run ads and anything we should know. No call.' },
+  { t: 'We make a free test ad', when: `Within ${FREE_AD_TIME}`, d: '10 seconds, made from your own photos. No payment, no card, and you keep it either way.' },
   { t: 'You pick a pack', when: 'When you’re ready', d: `${plans.map((p) => p.ads.replace(' ads', '')).join(', ').replace(/, (\d+)$/, ' or $1')} ads. ${WELCOME.on ? `On your first order the free ad counts as ad 1, and two more are ${formatPrice(WELCOME.price)}. For bigger packs we email you the first ideas and the delivery date, and you pay ${DEPOSIT_PERCENT}% to start.` : `We email you the first ideas and the delivery date, and you pay ${DEPOSIT_PERCENT}% to start if you like them.`}` },
   { t: 'We write and produce', when: `Pilot: ${plans[0].delivery}`, d: 'You approve the scripts first. Then we make the shots, voice, music, captions and three hooks per ad. Packs of 10 and 20 come in two halves.' },
   { t: 'You watch and ask for changes', when: 'Within 7 days', d: 'One round of changes per ad is included. In bigger packs the ads have a watermark until you pay the rest.' },
@@ -23,12 +23,12 @@ const checks = [
   { t: 'Sound off', d: 'The ad still makes sense on mute.' },
   { t: 'Claims', d: 'The ad says nothing you told us to avoid.' },
 ];
-const you = ['A link to the product', 'Photos: front, back and a close-up of the label', 'Your current offer', 'Claims you can’t make, like “cures acne”', 'Ads you like, if you have any'];
+const you = ['A link to the product or your website', 'Photos of your work, or of the product: front, back and a close-up of the label', 'Your current offer', 'Claims you can’t make, like “cures acne”', 'Ads you like, if you have any'];
 const us = ['The idea and the scripts', 'Three hooks for every ad', 'Every shot, the voice and the music', 'Captions and editing', 'Checking each frame before you see it'];
 ---
 <Base
   title="How it works — Plimvy AI video ads"
-  description={`From a product link to finished ads: a free test ad within ${FREE_AD_TIME}, a pilot in ${plans[0].delivery}, one round of revisions and files ready to upload.`}
+  description={`From a link to finished ads: a free test ad within ${FREE_AD_TIME}, a pilot in ${plans[0].delivery}, one round of revisions and files ready to upload.`}
   image="/og/how-it-works.png"
 >
   <PageHero title={"You send a link.\nWe send finished ads."} lead="Six steps, by email, with a free test ad before you pay for anything." second={{ href: '/pricing', label: 'See pricing' }} projects={['chewdy']} />

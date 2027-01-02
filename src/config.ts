@@ -101,6 +101,8 @@ export const mailto = (subject?: string, body?: string) => {
 
 /** Primary CTA destination for the free ad. */
 export const FREE_AD_PATH = '/free-ad';
+/** Requests from local services are saved as "local-free", "local-pilot" and so on. */
+export const LOCAL_PREFIX = 'local-';
 /** Where the pilot is ordered. */
 export const PILOT_PATH = '/pilot';
 
@@ -119,7 +121,8 @@ export const companyLine = () =>
   COMPANY_LEGAL_NAME && `${BRAND} is a brand of ${[COMPANY_LEGAL_NAME, companyDetails()].filter(Boolean).join(', ')}`;
 
 /** Payment page for an order, with the buyer's email and our lead number filled in. '' while no link is set. */
-export function payUrl(plan: string, email: string, leadId: number | string) {
+export function payUrl(planId: string, email: string, leadId: number | string) {
+  const plan = planId.replace(LOCAL_PREFIX, '');
   const link = Object.hasOwn(PAYMENT_LINKS, plan) ? PAYMENT_LINKS[plan as keyof typeof PAYMENT_LINKS] : '';
   if (!link) return '';
   const url = new URL(link);

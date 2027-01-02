@@ -3,7 +3,9 @@
  * Files live in public/media/<id>/: <file>.mp4 and <file>.jpg (poster).
  * After changing scenes run `npm run stills` to cut the scene pictures from the video.
  */
-export type Niche = 'Beauty' | 'Pets' | 'Kitchen';
+import type { Audience } from './audiences';
+
+export type Niche = 'Beauty' | 'Pets' | 'Kitchen' | 'Home services';
 
 export interface Scene {
   /** Seconds in the video. */
@@ -24,6 +26,8 @@ export interface Project {
   brand: string;
   product: string;
   niche: Niche;
+  /** 'services' puts the ad at the top of /local-services. Left out = online stores. */
+  audience?: Audience;
   format: string;
   seconds: number;
   file: string;
