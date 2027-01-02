@@ -76,7 +76,7 @@ Each project is one entry in `src/data/work.ts` and gets a card on the home page
 | `*.webp`, `*_360.webp` | Light copies of every picture, which the pages load first (generated) |
 | `tundro/product.jpg` | "Your product, not a lookalike": AI-made photo of the invented product, next to the Tundro ad |
 | `tundro/tundro_proof_9x16.mp4` + `.jpg` | The Tundro ad from second 2.0 on, for the same block |
-| `plimvy/intro_film_v2.mp4` | The 30-second film about Plimvy on the home page (`src/components/Film.astro`), with sound. `_reel.mp4` is its silent copy, which plays by itself (generated) |
+| `plimvy/intro_film_v4.mp4` | The 26-second film about Plimvy on the home page (`src/components/Film.astro`), with sound. `_reel.mp4` is its silent copy, which plays by itself (generated) |
 | `dewlin/product.jpg` | Social picture `og.png` (`npm run og`) |
 | `dewlin/format_9x16.jpg`, `_4x5`, `_1x1` | "What you get for one ad": one AI-made photo framed three ways |
 

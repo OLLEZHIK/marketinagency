@@ -29,8 +29,8 @@ for (const h of hooks) {
   ff('-i', media(hookProduct.slug, `${h.file}_hook.mp4`), '-frames:v', '1', '-q:v', '4', media(hookProduct.slug, `${h.file}_hook.jpg`));
 }
 
-// The film about Plimvy on the home page: a small silent copy at full length. The picture is from second 1.5, with the question on it.
-const film = media('plimvy', 'intro_film_v2');
+// The film about Plimvy on the home page: a small silent copy at full length. The picture is from second 1.5, with "We made this ad" on it.
+const film = media('plimvy', 'intro_film_v4');
 ff('-i', `${film}.mp4`, '-an', '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow',
   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${film}_reel.mp4`);
 ff('-ss', '1.5', '-i', `${film}.mp4`, '-frames:v', '1', '-vf', 'scale=432:-2', '-q:v', '4', `${film}_reel.jpg`);

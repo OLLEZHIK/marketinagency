@@ -319,8 +319,8 @@ The owner picked "forest and pink". It is now the default and the trial switcher
 - **The ribbon on the first screen still runs by itself** and can be dragged with a finger or a mouse, moved with two arrows or scrolled sideways on a trackpad. It loops both ways and carries on by itself after a pause of 1.5 to 2.5 seconds. With reduced motion it is an ordinary row to scroll.
 
 ## Home page: the film about Plimvy, 2 January 2027
-- **The owner's 30-second film is its own block right after the first screen** (`Film.astro`). The ribbon shows the work, and the film then says who we are and how it goes, before the sample ads. In the first screen itself it would compete with the ribbon.
+- **The owner's 26-second film (version 4) is its own block right after the first screen** (`Film.astro`). The ribbon shows the work, and the film then says who we are and how it goes, before the sample ads. In the first screen itself it would compete with the ribbon.
 - **On the pink ground**, between the forest first screen and the pale sample ads, so the neighbours don't run together.
-- **It runs silent by itself** from a small copy (0.6 MB), which loads only when the block is near. The file with sound (1.9 MB) loads on the first press of "Play with sound" and starts over, so the film is heard from its first second. The owner's original is 1080×1920, 5.8 MB; the site has 720×1280.
+- **It runs silent by itself** from a small copy (0.7 MB), which loads only when the block is near. The file with sound (2.0 MB) loads on the first press of "Play with sound" and starts over, so the film is heard from its first second. The owner's original is 1080×1920, 6.9 MB; the site has 720×1280.
 - **The free ad and "2 business days" are burned into the film.** If `FREE_AD_TIME` or the offer changes, the film must be replaced too.
-- **The note about Tundro is repeated as text**, because the line at the end of the film is too small to read on a phone.
+- **The note about Tundro is repeated as text**, because the film says it only in its last seconds.
